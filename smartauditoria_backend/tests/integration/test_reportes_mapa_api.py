@@ -5,18 +5,20 @@ from app.models import db, Activo, Riesgo, evaluacion_riesgo_activo, niveles_pro
 from app.auth.models import UsuarioAuth, Rol
 from app.models import UsuarioSistema
 
-class TestConfig:
-    TESTING = True
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
-    SECRET_KEY = 'test-secret-key-1234'
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
+TestConfig = build_mariadb_test_config('test-secret-key-1234')
 
 @pytest.fixture
 def app_instance():
     from app import create_app
     app = create_app(TestConfig)
     with app.app_context():
-        db.create_all()
+        reset_mariadb_test_schema(db)
 
         # Seed Rol y Usuario
         rol = Rol.query.filter_by(nombre_rol='ADMIN').first()
@@ -92,7 +94,7 @@ def app_instance():
         db.session.commit()
         
         yield app
-        db.session.remove()
+        teardown_mariadb_test_schema(db)
         db.drop_all()
 
 @pytest.fixture

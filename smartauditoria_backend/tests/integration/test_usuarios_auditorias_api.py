@@ -5,18 +5,20 @@ from flask import current_app
 from app import create_app
 from app.models import db, UsuarioSistema, UsuarioAuth, Auditoria, HallazgoAuditoria
 
-class TestConfig:
-    TESTING = True
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
-    SECRET_KEY = 'secret-key-default-change-me'
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
+TestConfig = build_mariadb_test_config('secret-key-default-change-me')
 
 @pytest.fixture
 def client():
     app = create_app(TestConfig)
     with app.test_client() as client:
         with app.app_context():
-            db.create_all()
+            reset_mariadb_test_schema(db)
             
             from app.auth.models import Rol
             rol = Rol.query.filter_by(nombre_rol='ADMIN').first()
@@ -47,8 +49,7 @@ def client():
             db.session.commit()
             
             yield client
-            db.session.remove()
-            db.drop_all()
+            teardown_mariadb_test_schema(db)
 
 def get_auth_headers(user_id=1, role='ADMIN'):
     token = jwt.encode(

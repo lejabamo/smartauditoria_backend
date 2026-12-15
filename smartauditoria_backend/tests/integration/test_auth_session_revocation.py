@@ -1,15 +1,20 @@
 import pytest
 from datetime import datetime, timedelta
 from app import create_app, db
-from app.models import UsuarioAuth, Rol, SesionUsuario
+from app.models import UsuarioAuth, Rol, SesionUsuario, UsuarioSistema
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
+SessionTestConfig = build_mariadb_test_config("test-jwt-secret-key-12345", "test-jwt-secret-key-12345")
 
 @pytest.fixture
 def test_app():
-    app = create_app()
-    app.config["TESTING"] = True
-    app.config["JWT_SECRET_KEY"] = "test-jwt-secret-key-12345"
+    app = create_app(SessionTestConfig)
     with app.app_context():
-        db.create_all()
+        reset_mariadb_test_schema(db)
         # Ensure role and user exist
         admin_role = Rol.query.filter_by(nombre_rol='ADMIN').first()
         if not admin_role:
@@ -19,9 +24,18 @@ def test_app():
 
         user = UsuarioAuth.query.filter_by(username='admin_session_test').first()
         if not user:
+            u_sis = UsuarioSistema(
+                nombre_completo='Admin Session Test',
+                email_institucional='admin_session_test@smartauditoria.co',
+                puesto_organizacion='Seguridad TI',
+                estado_usuario='Activo'
+            )
+            db.session.add(u_sis)
+            db.session.flush()
+
             user = UsuarioAuth(
                 username='admin_session_test',
-                id_usuario_sistema=999,
+                id_usuario_sistema=u_sis.id_usuario,
                 id_rol=admin_role.id_rol,
                 activo=True
             )
@@ -30,7 +44,7 @@ def test_app():
             db.session.commit()
 
         yield app
-        db.session.remove()
+        teardown_mariadb_test_schema(db)
 
 @pytest.fixture
 def client(test_app):

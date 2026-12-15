@@ -8,11 +8,13 @@ import json
 from datetime import datetime, timedelta
 import jwt
 
-class TestConfig:
-    TESTING = True
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
-    SECRET_KEY = 'test-secret-key-1234'
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
+TestConfig = build_mariadb_test_config('test-secret-key-1234')
 
 @pytest.fixture
 def app_instance():
@@ -20,7 +22,7 @@ def app_instance():
     from app.models import db
     app = create_app(TestConfig)
     with app.app_context():
-        db.create_all()
+        reset_mariadb_test_schema(db)
         from app.auth.models import UsuarioAuth, Rol
         rol = Rol.query.filter_by(nombre_rol='ADMIN').first()
         if not rol:
@@ -50,8 +52,7 @@ def app_instance():
             db.session.add(user)
             db.session.commit()
         yield app
-        db.session.remove()
-        db.drop_all()
+        teardown_mariadb_test_schema(db)
 
 @pytest.fixture
 def client(app_instance):

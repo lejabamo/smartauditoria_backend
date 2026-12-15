@@ -16,17 +16,17 @@ import jwt
 import pytest
 import requests
 
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
 ROOT_DIR = Path(__file__).resolve().parents[3]
 ENGINE_DIR = ROOT_DIR / "smartauditoria_engine"
 ENGINE_PYTHON = ENGINE_DIR / ".venv" / "Scripts" / "python.exe"
-EVIDENCE_OUT = ROOT_DIR / "docs" / "ti3" / "avance_2" / "evidencias" / "vertical_integration_2026_12_15.json"
 
-
-class VerticalTestConfig:
-    TESTING = True
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
-    SECRET_KEY = "test-secret-key-vertical-integration-2026-32bytes"
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+VerticalTestConfig = build_mariadb_test_config("test-secret-key-vertical-integration-2026-32bytes")
 
 
 @pytest.fixture(scope="module")
@@ -78,7 +78,7 @@ def flask_app_and_auth():
 
     app = create_app(VerticalTestConfig)
     with app.app_context():
-        db.create_all()
+        reset_mariadb_test_schema(db)
 
         rol = Rol(nombre_rol="ADMIN", descripcion="Administrador SGSI")
         db.session.add(rol)
@@ -118,11 +118,11 @@ def flask_app_and_auth():
 
         from sqlalchemy import text
         db.session.execute(text(
-            "CREATE VIEW IF NOT EXISTS nivelesprobabilidad AS "
+            "CREATE OR REPLACE VIEW nivelesprobabilidad AS "
             "SELECT ID_NivelProbabilidad, Nombre, Valor AS Valor_Numerico, Descripcion FROM niveles_probabilidad"
         ))
         db.session.execute(text(
-            "CREATE VIEW IF NOT EXISTS nivelesimpacto AS "
+            "CREATE OR REPLACE VIEW nivelesimpacto AS "
             "SELECT ID_NivelImpacto, Nombre, Valor AS Valor_Numerico, Descripcion AS Descripcion_Cualitativa FROM niveles_impacto"
         ))
 
@@ -144,11 +144,10 @@ def flask_app_and_auth():
 
         yield app, app.test_client(), headers, riesgo.ID_Riesgo
 
-        db.session.remove()
-        db.drop_all()
+        teardown_mariadb_test_schema(db)
 
 
-def test_vertical_flow_asset_to_engine_to_persistence_and_fallback(live_engine_server, flask_app_and_auth):
+def test_vertical_flow_asset_to_engine_to_persistence_and_fallback(live_engine_server, flask_app_and_auth, tmp_path):
     """
     Recorrido vertical completo:
     1. Healthcheck real del Motor IA FastAPI (:18001) + rechazo 403 sin X-API-KEY.
@@ -340,6 +339,7 @@ def test_vertical_flow_asset_to_engine_to_persistence_and_fallback(live_engine_s
         "passed": True,
     })
 
-    EVIDENCE_OUT.parent.mkdir(parents=True, exist_ok=True)
-    with open(EVIDENCE_OUT, "w", encoding="utf-8") as f:
+    evidence_out = tmp_path / "vertical_integration_mariadb.json"
+    with open(evidence_out, "w", encoding="utf-8") as f:
         json.dump(evidence, f, indent=2, ensure_ascii=False)
+    assert evidence_out.exists()

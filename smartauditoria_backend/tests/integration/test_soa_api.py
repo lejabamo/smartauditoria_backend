@@ -8,11 +8,13 @@ from datetime import datetime, timedelta
 import jwt
 from sqlalchemy import text
 
-class TestConfig:
-    TESTING = True
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
-    SECRET_KEY = 'test-secret-key-1234'
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
+TestConfig = build_mariadb_test_config('test-secret-key-1234')
 
 @pytest.fixture
 def app_instance():
@@ -20,11 +22,11 @@ def app_instance():
     from app.models import db
     app = create_app(TestConfig)
     with app.app_context():
-        db.create_all()
-        # Crear tabla controles si no existe en sqlite de prueba
+        reset_mariadb_test_schema(db)
+        # Crear tabla controles conforme al esquema MariaDB consultado por SoA
         db.session.execute(text("""
             CREATE TABLE IF NOT EXISTS controles (
-                ID_Control INTEGER PRIMARY KEY AUTOINCREMENT,
+                ID_Control INT AUTO_INCREMENT PRIMARY KEY,
                 codigo_control_iso VARCHAR(20),
                 Nombre VARCHAR(255),
                 Descripcion TEXT,
@@ -35,7 +37,7 @@ def app_instance():
                 justificacion_no_aplicabilidad TEXT,
                 efectividad_control_evaluada VARCHAR(50),
                 documentacion_asociada_ref TEXT
-            )
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """))
         # Insertar controles de muestra
         db.session.execute(text("""
@@ -48,8 +50,7 @@ def app_instance():
         """))
         db.session.commit()
         yield app
-        db.session.remove()
-        db.drop_all()
+        teardown_mariadb_test_schema(db)
 
 @pytest.fixture
 def client(app_instance):

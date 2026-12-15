@@ -7,16 +7,21 @@ import pytest
 import json
 from app import create_app, db
 from app.models import UsuarioSistema, UsuarioAuth, Rol
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
+UsuariosFlowConfig = build_mariadb_test_config("test-jwt-secret-key-12345", "test-jwt-secret-key-12345")
 
 @pytest.fixture(scope="module")
 def test_client():
-    app = create_app()
-    app.config["TESTING"] = True
-    app.config["JWT_SECRET_KEY"] = "test-jwt-secret-key-12345"
+    app = create_app(UsuariosFlowConfig)
     
     with app.test_client() as client:
         with app.app_context():
-            db.create_all()
+            reset_mariadb_test_schema(db)
             # Ensure the 3 standard roles
             for rol_name in ["ADMIN", "OPERADOR", "CONSULTOR"]:
                 r = Rol.query.filter_by(nombre_rol=rol_name).first()
@@ -59,6 +64,8 @@ def test_client():
                 db.session.commit()
 
         yield client
+        with app.app_context():
+            teardown_mariadb_test_schema(db)
 
 def test_user_management_and_password_recovery(test_client):
     # 1. Login as Admin

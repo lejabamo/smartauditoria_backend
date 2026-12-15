@@ -11,11 +11,13 @@ import jwt
 import pytest
 
 
-class AuditRBACConfig:
-    TESTING = True
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
-    SECRET_KEY = "test-secret-key-auditorias-rbac-2026-32b"
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
+AuditRBACConfig = build_mariadb_test_config("test-secret-key-auditorias-rbac-2026-32b")
 
 
 @pytest.fixture
@@ -26,7 +28,7 @@ def audit_ctx():
 
     app = create_app(AuditRBACConfig)
     with app.app_context():
-        db.create_all()
+        reset_mariadb_test_schema(db)
         rol_admin = Rol(nombre_rol="ADMIN", descripcion="Admin")
         rol_consultor = Rol(nombre_rol="CONSULTOR", descripcion="Solo lectura")
         db.session.add_all([rol_admin, rol_consultor])
@@ -51,8 +53,7 @@ def audit_ctx():
             return {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
 
         yield app.test_client(), make_headers(auth_admin, rol_admin), make_headers(auth_cons, rol_consultor)
-        db.session.remove()
-        db.drop_all()
+        teardown_mariadb_test_schema(db)
 
 
 def test_auditoria_get_put_rbac_and_filters(audit_ctx):

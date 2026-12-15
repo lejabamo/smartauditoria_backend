@@ -13,11 +13,13 @@ import openpyxl
 import pytest
 
 
-class BulkTestConfig:
-    TESTING = True
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
-    SECRET_KEY = "test-secret-key-bulk-xlsm-cauca-2026-32b"
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+from tests.mariadb_test_helper import (
+    build_mariadb_test_config,
+    reset_mariadb_test_schema,
+    teardown_mariadb_test_schema,
+)
+
+BulkTestConfig = build_mariadb_test_config("test-secret-key-bulk-xlsm-cauca-2026-32b")
 
 
 @pytest.fixture
@@ -28,7 +30,7 @@ def bulk_client():
 
     app = create_app(BulkTestConfig)
     with app.app_context():
-        db.create_all()
+        reset_mariadb_test_schema(db)
         rol = Rol(nombre_rol="ADMIN", descripcion="Admin")
         db.session.add(rol)
         db.session.flush()
@@ -62,7 +64,7 @@ def bulk_client():
         )
         headers = {"Authorization": f"Bearer {token}"}
         yield app, app.test_client(), headers
-        db.session.remove()
+        teardown_mariadb_test_schema(db)
         db.drop_all()
 
 
