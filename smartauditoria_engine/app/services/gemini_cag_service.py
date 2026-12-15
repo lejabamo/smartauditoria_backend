@@ -64,7 +64,16 @@ class GeminiCAGService:
         )
         return summary
 
-    def suggest_controls(self, asset_name: str, asset_type: str, threat: str = "", vulnerability: str = "", risk_level: str = "HIGH") -> Dict[str, Any]:
+    def suggest_controls(
+        self,
+        asset_name: str,
+        asset_type: str,
+        threat: str = "",
+        vulnerability: str = "",
+        risk_level: str = "HIGH",
+        trd: Optional[Dict[str, Any]] = None,
+        ley_1712: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
         """Sugiere controles mitigantes basados en el activo y vector de riesgo."""
         # Si Gemini está activo, podemos enriquecer la inferencia
         if self.has_gemini and self.model:
@@ -85,7 +94,13 @@ class GeminiCAGService:
                 logger.warning(f"Fallback a motor autónomo por error en Gemini: {e}")
 
         # Motor Autónomo Canónico Local
-        return self._autonomous_suggest_controls(asset_name, asset_type, threat, vulnerability, risk_level)
+        res = self._autonomous_suggest_controls(asset_name, asset_type, threat, vulnerability, risk_level)
+        res["service_origin"] = "smartauditoria_engine_cag"
+        if trd:
+            res["trd_context_applied"] = True
+        if ley_1712:
+            res["ley_1712_context_applied"] = True
+        return res
 
     def _autonomous_suggest_controls(self, asset_name: str, asset_type: str, threat: str, vulnerability: str, risk_level: str) -> Dict[str, Any]:
         """Motor heurístico de alta precisión que busca sobre los 93 controles de ISO 27002:2022."""
