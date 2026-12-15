@@ -75,7 +75,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     { text: "Usuarios", icon: <People />, path: "/usuarios", roles: ["ADMIN"] },
     { text: "Riesgos", icon: <Assessment />, path: "/riesgos", roles: ["ADMIN", "OPERADOR", "CONSULTOR"] },
     { text: "Evaluación", icon: <Star />, path: "/wizard", roles: ["ADMIN", "OPERADOR", "CONSULTOR"] },
-    { text: "Auditoría", icon: <FactCheck />, path: "/auditoria", roles: ["ADMIN", "OPERADOR"] },
+    { text: "Auditoría", icon: <FactCheck />, path: "/auditoria", roles: ["ADMIN", "OPERADOR", "CONSULTOR"] },
     { text: "Reportes", icon: <Report />, path: "/reportes", roles: ["ADMIN", "OPERADOR", "CONSULTOR"] },
   ].filter(item => item.roles.includes(currentUserRole) || currentUserRole === "ADMIN");
 

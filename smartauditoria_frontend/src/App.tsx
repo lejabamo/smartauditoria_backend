@@ -325,12 +325,13 @@ const App: React.FC = () => {
                 <Route
                   path="/auditoria"
                   element={
-                    <ProtectedRoute allowedRoles={["ADMIN", "OPERADOR"]}>
+                    <ProtectedRoute allowedRoles={["ADMIN", "OPERADOR", "CONSULTOR"]}>
                       <AuditControl />
                     </ProtectedRoute>
                   }
                 />
-                <Route path="/" element={<Navigate to="/dashboard" />} />
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                <Route path="*" element={<Navigate to="/dashboard" replace />} />
               </Routes>
             </Suspense>
           </Router>
