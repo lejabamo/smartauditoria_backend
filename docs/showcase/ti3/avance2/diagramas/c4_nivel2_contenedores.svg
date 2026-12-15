@@ -64,5 +64,5 @@
 
   <!-- Footer Note -->
   <rect x="24" y="316" width="935" height="38" rx="8" fill="#E5E5E5"/>
-  <text x="490" y="339" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2E2E2E">Integración verificada hoy (15/12/2026): Flask → HTTP → Engine :18001 (18.37 ms) + Fallback controlado si Engine cae (:19999)</text>
+  <text x="490" y="339" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2E2E2E">Integración verificada hoy (15/12/2026): Flask a HTTP a Engine :18001 (18.37 ms) + Fallback controlado si Engine cae (:19999)</text>
 </svg>

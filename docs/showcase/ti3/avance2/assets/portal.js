@@ -18,7 +18,7 @@
       '    <button type="button" class="lightbox-close" id="saLightboxClose" aria-label="Cerrar vista ampliada">Cerrar (ESC)</button>' +
       '  </div>' +
       '  <div class="lightbox-media"><img id="saLightboxImg" src="" alt="" /></div>' +
-      '  <div class="lightbox-caption"><span id="saLightboxDesc"></span><a id="saLightboxLink" href="#" target="_blank" rel="noopener" style="display:none;color:#9B1D1C;font-weight:700;text-decoration:none;">Abrir fuente externa ↗</a></div>' +
+      '  <div class="lightbox-caption"><span id="saLightboxDesc"></span><a id="saLightboxLink" href="#" target="_blank" rel="noopener" class="inline-ext" style="display:none;color:#9B1D1C;font-weight:700;text-decoration:none;">Abrir fuente externa <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>' +
       '</div>';
     document.body.appendChild(el);
 

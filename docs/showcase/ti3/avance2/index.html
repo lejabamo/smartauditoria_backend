@@ -3,11 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal de Ingeniería Avance 2 — SmartAuditorIA V4.0</title>
+  <title>SmartAuditorIA V4.0 — Trabajo Integrador III</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/portal.css" />
-  
+  <style>
+    .exec-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--uv-red);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2.25rem 1.85rem;
+    }
+    .exec-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.65rem;
+    }
+    .exec-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+    .exec-kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.12s;
+    }
+    .exec-kpi:hover { border-color: var(--uv-red); }
+    .exec-kpi-num { font-size: 1.55rem; font-weight: 800; color: var(--ink-900); line-height: 1.15; }
+    .exec-kpi-num.accent { color: var(--uv-red); }
+    .exec-kpi-lbl { font-size: 0.84rem; font-weight: 700; color: var(--ink-900); margin-top: 0.25rem; }
+    .exec-kpi-sub { font-size: 0.74rem; color: var(--ink-600); margin-top: 0.18rem; }
+    .big-cards {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.05rem;
+    }
+    .big-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.45rem 1.25rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 185px;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .big-card:hover { border-color: var(--uv-red); background: var(--bg); }
+    .big-card h3 { font-size: 1.02rem; font-weight: 800; color: var(--ink-900); margin: 0.8rem 0 0.3rem; }
+    .big-card p { font-size: 0.82rem; color: var(--ink-600); line-height: 1.45; }
+    .docs-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .doc-link-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+      transition: border-color 0.12s;
+    }
+    .doc-link-box:hover { border-color: var(--uv-red); }
+    .doc-link-box strong { font-size: 0.84rem; color: var(--ink-900); }
+    .doc-link-box span { font-size: 0.74rem; color: var(--ink-600); }
+    @media (max-width: 1120px) {
+      .big-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .docs-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .exec-hero { padding: 1.25rem 1rem; }
+      .exec-kpi-row, .big-cards, .docs-strip { grid-template-columns: minmax(0, 1fr); }
+      .big-card { min-height: auto; }
+    }
+  </style>
 </head>
 <body>
   <div class="top-bar">
@@ -19,8 +105,8 @@
       <div class="top-bar-links">
         <a href="../avance1/index.html">Avance 1</a>
         <a href="../../index.html" class="hist-link">Portal TI2 (Histórico)</a>
-        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud ↗</a>
-        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
       </div>
     </div>
   </div>
@@ -36,567 +122,409 @@
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
         <a href="index.html" class="active">Inicio</a>
-        <a href="presentacion.html" class="">Presentación</a>
-        <a href="integracion_ia.html" class="">Arquitectura e IA</a>
-        <a href="trazabilidad.html" class="">Trazabilidad</a>
-        <a href="scrum.html" class="">Scrum y Sprints</a>
+        <a href="presentacion.html">Presentación</a>
+        <a href="integracion_ia.html">Arquitectura e IA</a>
+        <a href="trazabilidad.html">Trazabilidad</a>
+        <a href="scrum.html">Scrum y Sprints</a>
       </nav>
     </div>
   </header>
 
-
-<main class="page-container">
-  <!-- HERO EJECUTIVO -->
-  <section class="section-block hero-surface" aria-label="Resumen ejecutivo">
-    <div class="hero-grid">
-      <div>
-        <span class="hero-eyebrow">Segundo avance de Trabajo Integrador III</span>
-        <h2 class="hero-title">SmartAuditorIA V4.0</h2>
-        <p class="hero-lead">Ingeniería, integración de servicios e inteligencia aplicada a la gestión de riesgos.</p>
-        <p class="hero-sub">Plataforma desacoplada para inventario de activos, evaluación de riesgos TI y auditoría SGSI bajo ISO/IEC 27001/27002:2022 y DAFP V7.</p>
+  <main class="page-container">
+    <!-- ENCABEZADO EJECUTIVO SINTÉTICO -->
+    <section class="section-block exec-hero" aria-label="Resumen ejecutivo">
+      <div class="exec-hero-top">
+        <div>
+          <span class="hero-eyebrow">Trabajo Integrador III · Universidad del Valle</span>
+          <h2 class="hero-title" style="margin-bottom:0.4rem;">SmartAuditorIA V4.0</h2>
+          <p class="hero-lead" style="margin-bottom:0;">Gestión inteligente y auditoría de riesgos de información.</p>
+        </div>
         <div class="hero-actions">
-          <a href="presentacion.html" class="btn btn-primary">Abrir presentación académica →</a>
-          <a href="#evidencias" class="btn btn-secondary">Explorar evidencias visuales</a>
+          <a href="presentacion.html" class="btn btn-primary">Iniciar presentación inmersiva<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="#evidencias" class="btn btn-secondary">Ver evidencias</a>
         </div>
       </div>
-      <div class="hero-preview" role="button" tabindex="0"
-           data-lightbox-src="diagramas/c4_nivel2_contenedores.svg"
-           data-lightbox-title="Arquitectura de Contenedores C4 — SmartAuditorIA V4.0"
-           data-lightbox-meta="15/12/2026 · Fuente: Arquitectura verificada en repositorios"
-           data-lightbox-desc="Servicios integrados: SPA React 19, Core API Flask, Motor IA FastAPI (CAG/RAG), MariaDB 10.11 y ChromaDB 0.5.3."
-           data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md">
-        <img src="diagramas/c4_nivel2_contenedores.svg" alt="Arquitectura C4 Nivel 2 de SmartAuditorIA V4.0" />
-        <div class="hero-preview-cap">
-          <span><strong>Arquitectura C4</strong> · Servicios integrados</span>
-          <span style="color:var(--uv-red);font-weight:700;">Ampliar ↗</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- 5 KPIs Verificados -->
-    <div class="kpi-strip" role="list" aria-label="Indicadores verificados">
-      <div class="kpi-item" role="listitem">
-        <div class="kpi-val green">135 / 135</div>
-        <div class="kpi-lbl">Pruebas locales aprobadas</div>
-        <div class="kpi-meta">Entorno local sintético (51 Back · 35 IA · 49 Front)</div>
-      </div>
-      <div class="kpi-item" role="listitem">
-        <div class="kpi-val blue">28 SP</div>
-        <div class="kpi-lbl">En Testing</div>
-        <div class="kpi-meta">5 historias validadas localmente</div>
-      </div>
-      <div class="kpi-item" role="listitem">
-        <div class="kpi-val amber">18 SP</div>
-        <div class="kpi-lbl">En Code Review</div>
-        <div class="kpi-meta">3 historias con avance vertical</div>
-      </div>
-      <div class="kpi-item" role="listitem">
-        <div class="kpi-val">13 SP</div>
-        <div class="kpi-lbl">Pendientes en Backlog</div>
-        <div class="kpi-meta">2 historias Must-Have (más 18 SP cond.)</div>
-      </div>
-      <div class="kpi-item" role="listitem">
-        <div class="kpi-val red">Sprint 11</div>
-        <div class="kpi-lbl">Activo en Jira</div>
-        <div class="kpi-meta">15 – 20 Dic · Sprint 7 cerrado</div>
-      </div>
-    </div>
-    <p class="kpi-note">
-      Los Story Points representan esfuerzo estimado asociado a historias en cada estado, no porcentaje de funcionalidad completada. Ninguna historia de TI3 se declara <em>Done</em> sin validación operativa en staging.
-    </p>
-  </section>
-
-  <!-- 5 TARJETAS VISUALES DE NAVEGACIÓN -->
-  <section class="section-block" aria-label="Módulos principales">
-    <div class="section-head">
-      <div>
-        <span class="section-kicker">Explorar por dimensión</span>
-        <h2 class="section-title">Acceso directo a los módulos del avance</h2>
-      </div>
-    </div>
-    <div class="nav-cards-grid">
-      <a href="presentacion.html" class="nav-card">
-        <div>
-          <div class="nav-card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Presentación académica</h3>
-          <p>Diez vistas visuales con diagramas legibles, casos trazables y navegación por teclado.</p>
-        </div>
-        <span class="nav-card-cta">Iniciar presentación →</span>
-      </a>
-
-      <a href="integracion_ia.html#arquitectura" class="nav-card">
-        <div>
-          <div class="nav-card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          </div>
-          <h3>Arquitectura e integración</h3>
-          <p>Modelos C4, contratos REST, recorrido vertical vivo Flask–FastAPI–BD y resiliencia.</p>
-        </div>
-        <span class="nav-card-cta">Ver arquitectura →</span>
-      </a>
-
-      <a href="integracion_ia.html#evaluacion-ia" class="nav-card">
-        <div>
-          <div class="nav-card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          </div>
-          <h3>Inteligencia artificial RAG/CAG</h3>
-          <p>Comparativa experimental real, cobertura ChromaDB, motor determinístico y límites.</p>
-        </div>
-        <span class="nav-card-cta">Revisar métricas IA →</span>
-      </a>
-
-      <a href="trazabilidad.html" class="nav-card">
-        <div>
-          <div class="nav-card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <h3>Scrum, Jira y trazabilidad</h3>
-          <p>Filtros por épica y estado, criterios de aceptación, pruebas vinculadas y Sprint 11 activo.</p>
-        </div>
-        <span class="nav-card-cta">Abrir matriz interactiva →</span>
-      </a>
-
-      <a href="#evidencias" class="nav-card">
-        <div>
-          <div class="nav-card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <h3>Evidencias y documentación</h3>
-          <p>Galería ampliable de capturas reales, diagramas fuente y documentos para Confluence.</p>
-        </div>
-        <span class="nav-card-cta">Ver galería y docs →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- RECORRIDO FUNCIONAL DEL PRODUCTO -->
-  <section class="section-block" aria-label="Recorrido funcional del producto">
-    <div class="section-head">
-      <div>
-        <span class="section-kicker">Flujo operativo del aplicativo</span>
-        <h2 class="section-title">Recorrido funcional de SmartAuditorIA</h2>
-        <p class="section-sub">Seleccione cada etapa para consultar su estado verificado y enlace técnico. Flujo funcional de producto, independiente de la gestión Scrum.</p>
-      </div>
-      <a href="diagramas/proceso_sgsi_operativo_v4.bpmn" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.78rem;padding:0.45rem 0.85rem;">Descargar modelo BPMN 2.0 (.bpmn) ↗</a>
-    </div>
-
-    <div class="flow-card">
-      <div class="flow-track" role="tablist" aria-label="Etapas del flujo funcional">
-        <button type="button" class="flow-step active" data-flow="0" role="tab" aria-selected="true">
-          <span class="flow-step-num">1</span>
-          <span class="flow-step-title">Activo de información</span>
-          <span class="flow-step-status b-testing">Testing · ETL 27 cols</span>
-        </button>
-        <button type="button" class="flow-step" data-flow="1" role="tab" aria-selected="false">
-          <span class="flow-step-num">2</span>
-          <span class="flow-step-title">Evaluación de riesgos</span>
-          <span class="flow-step-status b-review">Code Review · 5×5</span>
-        </button>
-        <button type="button" class="flow-step" data-flow="2" role="tab" aria-selected="false">
-          <span class="flow-step-num">3</span>
-          <span class="flow-step-title">Controles inteligentes</span>
-          <span class="flow-step-status b-review">Vivo · CAG 93 ISO</span>
-        </button>
-        <button type="button" class="flow-step" data-flow="3" role="tab" aria-selected="false">
-          <span class="flow-step-num">4</span>
-          <span class="flow-step-title">Tratamiento</span>
-          <span class="flow-step-status b-review">Persistencia BD OK</span>
-        </button>
-        <button type="button" class="flow-step" data-flow="4" role="tab" aria-selected="false">
-          <span class="flow-step-num">5</span>
-          <span class="flow-step-title">Auditoría y reportes</span>
-          <span class="flow-step-status b-testing">RBAC + KPIs</span>
-        </button>
-      </div>
-
-      <div class="flow-detail-panel" id="flowDetailPanel">
-        <div>
-          <h4 id="flowTitle">1. Activo de información — Inventario y carga institucional (.xlsm)</h4>
-          <p id="flowDesc">Ingesta segura de la plantilla institucional de 27 cabeceras reales sin ejecución de macros, normalización CIA 1–5, deduplicación y reporte de errores por fila y columna (probado con 500 activos sintéticos en SCRUM-55; ficha extendida UI pendiente en SCRUM-58).</p>
-        </div>
-        <a id="flowAction" href="trazabilidad.html" class="btn btn-secondary" style="font-size:0.78rem;padding:0.45rem 0.9rem;">Ver trazabilidad →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALERÍA DE EVIDENCIAS VISUALES VERIFICABLES -->
-  <section class="section-block" id="evidencias" aria-label="Galería de evidencias visuales">
-    <div class="section-head">
-      <div>
-        <span class="section-kicker">Verificación visual ampliable</span>
-        <h2 class="section-title">Galería de evidencias auténticas</h2>
-        <p class="section-sub">Haga clic en cualquier tarjeta para inspeccionarla en detalle. Incluye respaldo visual sin login y enlaces directos a Jira y GitHub.</p>
-      </div>
-      <div class="filter-bar" role="group" aria-label="Filtrar evidencias por categoría">
-        <button type="button" class="filter-btn active" data-ev-filter="all">Todas (11)</button>
-        <button type="button" class="filter-btn" data-ev-filter="gestion">Jira y GitHub</button>
-        <button type="button" class="filter-btn" data-ev-filter="app">Aplicativo</button>
-        <button type="button" class="filter-btn" data-ev-filter="arq">Arquitectura y Procesos</button>
-        <button type="button" class="filter-btn" data-ev-filter="ia">IA y Pruebas</button>
-      </div>
-    </div>
-
-    <div class="gallery-grid" id="evidenceGallery">
-      <!-- 1. Jira + Sprint 11 + SCRUM-52..61 -->
-      <article class="ev-card" data-ev-cat="gestion">
-        <div class="ev-thumb contain" role="button" tabindex="0"
-             data-lightbox-src="diagramas/jira_snapshot_sprint11_scrum52_61.svg"
-             data-lightbox-title="Tablero Jira Cloud, Sprint 11 Activo e Historias SCRUM-52 a SCRUM-61"
-             data-lightbox-meta="15/12/2026 11:38 COT · Fuente: API oficial Jira Cloud (smartauditoria.atlassian.net)"
-             data-lightbox-desc="Demuestra el cierre administrativo de Sprint 7, el inicio efectivo de Sprint 11, los Sprints 8–10 en estado futuro y el estado real de las 10 historias sin comentarios duplicados."
-             data-lightbox-url="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1">
-          <img src="diagramas/jira_snapshot_sprint11_scrum52_61.svg" alt="Corte verificado Jira Cloud Sprint 11 e historias SCRUM-52 a SCRUM-61" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>15/12/2026</span><span>API Jira Cloud (sin login)</span></div>
-          <h3>Tablero Jira, Sprint 11 e Historias SCRUM-52..61</h3>
-          <p>Demuestra los estados reales verificados tras la regularización: Sprint 7 cerrado, Sprint 11 activo y trazabilidad con 32 Web Links.</p>
-          <div class="ev-footer">
-            <span class="badge b-active">Sprint 11 activo</span>
-            <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Abrir Jira ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2. GitHub Commits -->
-      <article class="ev-card" data-ev-cat="gestion">
-        <div class="ev-thumb" role="button" tabindex="0"
-             data-lightbox-src="assets/github_commits_ti3.png"
-             data-lightbox-title="Commits Atómicos Verificados en GitHub"
-             data-lightbox-meta="15/12/2026 · Fuente: github.com/lejabamo/smartauditoria_backend"
-             data-lightbox-desc="Captura directa de GitHub acreditando los commits documentales (7de495d, bde0fc7, d921fd2) y funcionales asociados a claves Jira oficiales."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/commits/feature/ti3-avance2-integracion">
-          <img src="assets/github_commits_ti3.png" alt="Captura real de commits en GitHub" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>15/12/2026</span><span>GitHub Público</span></div>
-          <h3>Historial de Commits en GitHub</h3>
-          <p>Acredita entregas atómicas trazables por historia Jira y sincronización documental entre los tres repositorios.</p>
-          <div class="ev-footer">
-            <span class="badge b-done">Sincronizado</span>
-            <a href="https://github.com/lejabamo/smartauditoria_backend/commits/feature/ti3-avance2-integracion" target="_blank" rel="noopener">Ver commits ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. GitHub Actions -->
-      <article class="ev-card" data-ev-cat="gestion">
-        <div class="ev-thumb" role="button" tabindex="0"
-             data-lightbox-src="assets/github_actions_frontend.png"
-             data-lightbox-title="Workflows en GitHub Actions (Publicación Portal)"
-             data-lightbox-meta="15/12/2026 · Fuente: github.com/lejabamo/smartauditoria_frontend/actions"
-             data-lightbox-desc="Captura real de ejecuciones exitosas de pages-build-deployment. La estabilización de ci.yml para backend y engine sigue pendiente en SCRUM-48."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_frontend/actions">
-          <img src="assets/github_actions_frontend.png" alt="Captura real de GitHub Actions" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>15/12/2026</span><span>GitHub Actions</span></div>
-          <h3>Workflows GitHub Actions</h3>
-          <p>Evidencia despliegues exitosos del portal académico; la CI remota de backend/engine figura pendiente en SCRUM-48.</p>
-          <div class="ev-footer">
-            <span class="badge b-review">CI Back/IA pendiente</span>
-            <a href="https://github.com/lejabamo/smartauditoria_frontend/actions" target="_blank" rel="noopener">Abrir Actions ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 4. Resultados de 135 pruebas -->
-      <article class="ev-card" data-ev-cat="ia">
-        <div class="ev-thumb contain" role="button" tabindex="0"
-             data-lightbox-src="diagramas/pruebas_135_ejecucion_local.svg"
-             data-lightbox-title="Resultados de las 135 Pruebas Locales y Recorrido Vertical"
-             data-lightbox-meta="15/12/2026 · Fuente: Pytest (Backend/Engine), Vitest (Frontend) y vertical_integration_2026_12_15.json"
-             data-lightbox-desc="Demuestra 51 pruebas backend, 35 engine y 49 frontend aprobadas localmente, más los 6 pasos del recorrido vivo Flask–FastAPI–BD con contingencia ante caída."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md">
-          <img src="diagramas/pruebas_135_ejecucion_local.svg" alt="Evidencia de 135 pruebas locales y flujo vertical" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>15/12/2026</span><span>Pytest · Vitest</span></div>
-          <h3>Resultados de Pruebas (135/135 Locales)</h3>
-          <p>Consolida la ejecución local en verde de los 3 repositorios y la prueba vertical viva contra FastAPI Engine.</p>
-          <div class="ev-footer">
-            <span class="badge b-done">135 aprobadas</span>
-            <a href="trazabilidad.html">Ver detalle →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 5. Evaluación RAG/CAG -->
-      <article class="ev-card" data-ev-cat="ia">
-        <div class="ev-thumb contain" role="button" tabindex="0"
-             data-lightbox-src="diagramas/benchmark_rag_cag_chart.svg"
-             data-lightbox-title="Evaluación Experimental Comparativa RAG Vectorial vs. CAG Autónomo Local"
-             data-lightbox-meta="15/12/2026 · Fuente: evidencias/benchmark_rag_cag_2026_12_15.json (n = 10 consultas)"
-             data-lightbox-desc="Evidencia cobertura real 36/93 en ChromaDB frente a 93/93 en CAG local, Precision@3 de 0,1667 vs. 0,4333 y latencia p50 de 40,27 ms vs. 1,61 ms. RAGAS (SCRUM-47) pendiente."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/EVALUACION_RAG_CAG_AVANCE2.md">
-          <img src="diagramas/benchmark_rag_cag_chart.svg" alt="Gráfico comparativo RAG vs CAG" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>15/12/2026</span><span>Benchmark JSON (n = 10)</span></div>
-          <h3>Evaluación Experimental RAG / CAG</h3>
-          <p>Sustenta con métricas reales la adopción de CAG como ruta primaria mientras se re-indexa ChromaDB (SCRUM-46).</p>
-          <div class="ev-footer">
-            <span class="badge b-testing">RAGAS pendiente</span>
-            <a href="integracion_ia.html#evaluacion-ia">Ver análisis →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 6. Secuencia Vertical -->
-      <article class="ev-card" data-ev-cat="arq">
-        <div class="ev-thumb contain" role="button" tabindex="0"
-             data-lightbox-src="diagramas/secuencia_flujo_vertical.svg"
-             data-lightbox-title="Diagrama de Secuencia — Integración Vertical Flask, BD y FastAPI"
-             data-lightbox-meta="15/12/2026 · Fuente: test_vertical_service_integration.py (commit 1d4546c)"
-             data-lightbox-desc="Demuestra el intercambio HTTP/JSON autenticado por X-API-KEY, la corrección del contrato suggest_controls y el fallback controlado cuando el Engine no responde."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md">
-          <img src="diagramas/secuencia_flujo_vertical.svg" alt="Secuencia de integración vertical Flask, BD y FastAPI" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>15/12/2026</span><span>Secuencia verificada</span></div>
-          <h3>Secuencia Vertical entre Servicios</h3>
-          <p>Traza extremo a extremo creación de activo, inferencia CAG en vivo, persistencia de evaluación y fallback.</p>
-          <div class="ev-footer">
-            <span class="badge b-done">6/6 pasos OK</span>
-            <a href="integracion_ia.html#secuencias">Explorar →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 7. Proceso SGSI BPMN -->
-      <article class="ev-card" data-ev-cat="arq">
-        <div class="ev-thumb contain" role="button" tabindex="0"
-             data-lightbox-src="diagramas/bpmn_proceso_sgsi_v4.svg"
-             data-lightbox-title="Modelo de Proceso Operativo SGSI (BPMN 2.0 XML)"
-             data-lightbox-meta="15/12/2026 · Fuente: proceso_sgsi_operativo_v4.bpmn (4 carriles)"
-             data-lightbox-desc="Separa explícitamente actividades operativas AS-IS implementadas de objetivos TO-BE (aprobación por custodio y ficha 27 columnas completa)."
-             data-lightbox-url="diagramas/proceso_sgsi_operativo_v4.bpmn">
-          <img src="diagramas/bpmn_proceso_sgsi_v4.svg" alt="Proceso operativo SGSI BPMN 2.0" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>15/12/2026</span><span>BPMN 2.0 XML</span></div>
-          <h3>Modelo de Proceso SGSI (AS-IS / TO-BE)</h3>
-          <p>Representa los 4 carriles operativos del aplicativo sin mezclar procesos de desarrollo Scrum.</p>
-          <div class="ev-footer">
-            <span class="badge b-testing">XML validado</span>
-            <a href="diagramas/proceso_sgsi_operativo_v4.bpmn" target="_blank" rel="noopener">Abrir .bpmn ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 8. App: Dashboard -->
-      <article class="ev-card" data-ev-cat="app">
-        <div class="ev-thumb" role="button" tabindex="0"
-             data-lightbox-src="assets/dashboard_fixed.png"
-             data-lightbox-title="Aplicativo SmartAuditorIA — Dashboard Ejecutivo"
-             data-lightbox-meta="Línea base operativa · Fuente: docs/assets/dashboard_fixed.png"
-             data-lightbox-desc="Muestra la consola ejecutiva de activos y riesgos; en Avance 2 se añadió aislamiento de fallos con Promise.allSettled y 8 categorías homologadas (SCRUM-56)."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816">
-          <img src="assets/dashboard_fixed.png" alt="Captura real del Dashboard de SmartAuditorIA" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>Aplicativo real</span><span>Frontend React</span></div>
-          <h3>SmartAuditorIA — Dashboard Ejecutivo</h3>
-          <p>Visualización consolidada de inventario, criticidad y estado de mitigación con resiliencia por tarjeta.</p>
-          <div class="ev-footer">
-            <span class="badge b-testing">SCRUM-56</span>
-            <a href="https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816" target="_blank" rel="noopener">Commit 63d1816 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 9. App: Activos -->
-      <article class="ev-card" data-ev-cat="app">
-        <div class="ev-thumb" role="button" tabindex="0"
-             data-lightbox-src="assets/activos_fixed.png"
-             data-lightbox-title="Aplicativo SmartAuditorIA — Inventario de Activos"
-             data-lightbox-meta="Línea base operativa · Fuente: docs/assets/activos_fixed.png"
-             data-lightbox-desc="Interfaz de gestión de activos vinculada al servicio ETL .xlsm de 27 cabeceras reales sin ejecución de macros (SCRUM-55)."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/commit/833c7fd">
-          <img src="assets/activos_fixed.png" alt="Captura real del módulo de Activos de SmartAuditorIA" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>Aplicativo real</span><span>Inventario &amp; ETL</span></div>
-          <h3>SmartAuditorIA — Inventario de Activos</h3>
-          <p>Gestión y clasificación CIA de activos respaldada por carga masiva verificada para 500 filas .xlsm.</p>
-          <div class="ev-footer">
-            <span class="badge b-testing">SCRUM-55</span>
-            <a href="https://github.com/lejabamo/smartauditoria_backend/commit/833c7fd" target="_blank" rel="noopener">Commit 833c7fd ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 10. App: Wizard + Copilot -->
-      <article class="ev-card" data-ev-cat="app">
-        <div class="ev-thumb" role="button" tabindex="0"
-             data-lightbox-src="assets/wizard_fixed.png"
-             data-lightbox-title="Aplicativo SmartAuditorIA — Wizard de Riesgos y Copilot IA"
-             data-lightbox-meta="Línea base operativa · Fuente: docs/assets/wizard_fixed.png"
-             data-lightbox-desc="Flujo guiado de evaluación de riesgos con sugerencias normativas ISO 27002:2022 e integración verificada contra FastAPI Engine (SCRUM-60)."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c">
-          <img src="assets/wizard_fixed.png" alt="Captura real del Wizard de evaluación de riesgos" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>Aplicativo real</span><span>Wizard &amp; Copilot IA</span></div>
-          <h3>SmartAuditorIA — Wizard de Riesgos</h3>
-          <p>Evaluación paso a paso conectada al motor CAG/Determinístico con generación de Action Chips normativos.</p>
-          <div class="ev-footer">
-            <span class="badge b-review">SCRUM-60</span>
-            <a href="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c" target="_blank" rel="noopener">Commit 1d4546c ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 11. App: Matriz de Riesgos -->
-      <article class="ev-card" data-ev-cat="app">
-        <div class="ev-thumb" role="button" tabindex="0"
-             data-lightbox-src="assets/riesgos_matrix_section.png"
-             data-lightbox-title="Aplicativo SmartAuditorIA — Matriz de Riesgos"
-             data-lightbox-meta="Línea base operativa · Fuente: docs/assets/riesgos_matrix_section.png"
-             data-lightbox-desc="Vista actual de matriz de calor; la tabla de decisión canónica 5×5 DAFP V7 ya está implementada y probada en SCRUM-57 (pendiente migrar el componente visual)."
-             data-lightbox-url="https://github.com/lejabamo/smartauditoria_frontend/commit/f12efb1">
-          <img src="assets/riesgos_matrix_section.png" alt="Captura real de Matriz de Riesgos" />
-          <span class="ev-zoom-badge">Ampliar</span>
-        </div>
-        <div class="ev-body">
-          <div class="ev-meta"><span>Aplicativo real</span><span>Riesgos DAFP V7</span></div>
-          <h3>SmartAuditorIA — Matriz de Riesgos</h3>
-          <p>Línea base visual; la tabla canónica 5×5 (11 tests parametrizados) está en revisión para unificar vistas.</p>
-          <div class="ev-footer">
-            <span class="badge b-review">SCRUM-57</span>
-            <a href="https://github.com/lejabamo/smartauditoria_frontend/commit/f12efb1" target="_blank" rel="noopener">Commit f12efb1 ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- DOCUMENTACIÓN PREPARADA PARA CONFLUENCE -->
-  <section class="section-block" aria-label="Documentación preparada para Confluence">
-    <div class="card">
-      <div class="section-head" style="margin-bottom:0.85rem;">
-        <div>
-          <span class="section-kicker">Base de conocimiento versionada</span>
-          <h2 class="section-title">Documentación preparada para Confluence</h2>
-          <p class="section-sub">Documentos técnicos canónicos en GitHub listos para importación estructurada.</p>
-        </div>
-        <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/INDICE_DOCUMENTACION_AVANCE2.md" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.8rem;">Abrir índice maestro en GitHub ↗</a>
-      </div>
-      <div class="grid-3">
-        <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md" target="_blank" rel="noopener" class="nav-card" style="padding:1rem;">
-          <div>
-            <h3>Arquitectura y Contratos API</h3>
-            <p>Diagramas C4, secuencias verificadas, flujo ETL de 27 cabeceras y modelo de datos.</p>
-          </div>
-          <span class="nav-card-cta">Ver en GitHub ↗</span>
+      <div class="exec-kpi-row" role="list" aria-label="Indicadores principales">
+        <a href="trazabilidad.html" class="exec-kpi" role="listitem">
+          <div class="exec-kpi-num">10 HU · 59 SP</div>
+          <div class="exec-kpi-lbl">Alcance planificado TI3</div>
+          <div class="exec-kpi-sub">5 Testing (28 SP) · 3 Code Review (18 SP) · 2 Backlog (13 SP)</div>
         </a>
-        <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/EVALUACION_RAG_CAG_AVANCE2.md" target="_blank" rel="noopener" class="nav-card" style="padding:1rem;">
-          <div>
-            <h3>Evaluación Empírica RAG / CAG</h3>
-            <p>Resultados medidos (n = 10), casos borde de seguridad y decisiones técnicas.</p>
-          </div>
-          <span class="nav-card-cta">Ver en GitHub ↗</span>
+        <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md" target="_blank" rel="noopener" class="exec-kpi" role="listitem">
+          <div class="exec-kpi-num">135 / 135</div>
+          <div class="exec-kpi-lbl">Pruebas locales aprobadas<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div>
+          <div class="exec-kpi-sub">Corte 15/12/2026 · Entorno local sintético (51 Back · 35 IA · 49 Front)</div>
         </a>
-        <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/GESTION_AGIL_SCRUM_Y_RELEASE_PLAN_AVANCE2.md" target="_blank" rel="noopener" class="nav-card" style="padding:1rem;">
-          <div>
-            <h3>Scrum, Trazabilidad y Release Plan</h3>
-            <p>Regularización Sprint 7 y Sprint 11 activo, retrospectiva y hoja de ruta Avance 3.</p>
-          </div>
-          <span class="nav-card-cta">Ver en GitHub ↗</span>
+        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener" class="exec-kpi" role="listitem">
+          <div class="exec-kpi-num accent"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#9B1D1C;vertical-align:1px;margin-right:5px;" aria-hidden="true"></span>Sprint 11 activo</div>
+          <div class="exec-kpi-lbl">Abrir tablero en Jira Cloud<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div>
+          <div class="exec-kpi-sub">15 – 20 Dic · Sprint 7 cerrado · Sprints 8–10 futuros</div>
         </a>
       </div>
-    </div>
-  </section>
-</main>
+      <p class="kpi-note">
+        Las 135 pruebas corresponden a ejecución local verificada. Ninguna historia de TI3 ha alcanzado aún el DoD completo (requiere staging y aceptación operativa).
+      </p>
+    </section>
 
+    <!-- 5 TARJETAS GRANDES DE NAVEGACIÓN -->
+    <section class="section-block" aria-label="Áreas principales">
+      <div class="big-cards">
+        <a href="presentacion.html" class="big-card">
+          <div>
+            <div class="nav-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Presentación</h3>
+            <p>Exposición visual inmersiva del avance en diez diapositivas.</p>
+          </div>
+          <span class="nav-card-cta">Abrir modo exposición<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+
+        <a href="integracion_ia.html#arquitectura" class="big-card">
+          <div>
+            <div class="nav-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <h3>Arquitectura</h3>
+            <p>Servicios, diagramas C4, proceso BPMN y modelo de datos.</p>
+          </div>
+          <span class="nav-card-cta">Explorar arquitectura<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+
+        <a href="integracion_ia.html#evaluacion-ia" class="big-card">
+          <div>
+            <div class="nav-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            </div>
+            <h3>Inteligencia artificial</h3>
+            <p>RAG, CAG, motor determinístico y evaluación experimental.</p>
+          </div>
+          <span class="nav-card-cta">Ver resultados IA<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+
+        <a href="trazabilidad.html" class="big-card">
+          <div>
+            <div class="nav-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Scrum y Jira</h3>
+            <p>Sprints reales, historias de usuario y matriz DoD.</p>
+          </div>
+          <span class="nav-card-cta">Consultar trazabilidad<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+
+        <a href="#evidencias" class="big-card">
+          <div>
+            <div class="nav-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>Evidencias</h3>
+            <p>Commits en GitHub, pruebas locales y aplicación funcional.</p>
+          </div>
+          <span class="nav-card-cta">Ir a evidencias<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- RECORRIDO FUNCIONAL SIMPLIFICADO -->
+    <section class="section-block" aria-label="Recorrido funcional">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Flujo operativo del producto</span>
+          <h2 class="section-title">Recorrido funcional SGSI</h2>
+        </div>
+        <a href="diagramas/proceso_sgsi_operativo_v4.bpmn" target="_blank" rel="noopener" class="btn btn-ghost">Fuente BPMN 2.0 (.bpmn)<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+      <div class="flow-card">
+        <div class="flow-track" role="tablist">
+          <button type="button" class="flow-step active" data-flow="0" role="tab" aria-selected="true">
+            <span class="flow-step-num">1</span>
+            <span class="flow-step-title">Activo</span>
+            <span class="flow-step-status b-testing">Testing · 27 cols</span>
+          </button>
+          <button type="button" class="flow-step" data-flow="1" role="tab" aria-selected="false">
+            <span class="flow-step-num">2</span>
+            <span class="flow-step-title">Riesgos</span>
+            <span class="flow-step-status b-review">Code Review · 5×5</span>
+          </button>
+          <button type="button" class="flow-step" data-flow="2" role="tab" aria-selected="false">
+            <span class="flow-step-num">3</span>
+            <span class="flow-step-title">Controles IA</span>
+            <span class="flow-step-status b-review">CAG 93 · Vivo</span>
+          </button>
+          <button type="button" class="flow-step" data-flow="3" role="tab" aria-selected="false">
+            <span class="flow-step-num">4</span>
+            <span class="flow-step-title">Tratamiento</span>
+            <span class="flow-step-status b-review">Persistencia OK</span>
+          </button>
+          <button type="button" class="flow-step" data-flow="4" role="tab" aria-selected="false">
+            <span class="flow-step-num">5</span>
+            <span class="flow-step-title">Auditoría</span>
+            <span class="flow-step-status b-testing">RBAC + KPIs</span>
+          </button>
+        </div>
+        <div class="flow-detail-panel">
+          <div>
+            <h4 id="flowTitle">1. Activo — Carga masiva .xlsm (27 cabeceras) sin macros</h4>
+            <p id="flowDesc">Validado localmente con 500 activos sintéticos (SCRUM-55). Ficha extendida UI pendiente en SCRUM-58.</p>
+          </div>
+          <a id="flowAction" href="https://smartauditoria.atlassian.net/browse/SCRUM-55" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.78rem;padding:0.42rem 0.85rem;">Abrir SCRUM-55 en Jira<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA CONECTADA DE EVIDENCIAS -->
+    <section class="section-block" id="evidencias" aria-label="Galería de evidencias">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Fuentes verificables</span>
+          <h2 class="section-title">Evidencias visuales y enlaces directos</h2>
+        </div>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" data-ev-filter="all">Todas (9)</button>
+          <button type="button" class="filter-btn" data-ev-filter="gestion">Jira y GitHub</button>
+          <button type="button" class="filter-btn" data-ev-filter="ia">Pruebas e IA</button>
+          <button type="button" class="filter-btn" data-ev-filter="arq">Arquitectura</button>
+          <button type="button" class="filter-btn" data-ev-filter="app">Aplicación</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="evidenceGallery">
+        <article class="ev-card" data-ev-cat="gestion">
+          <div class="ev-thumb contain" role="button" tabindex="0"
+               data-lightbox-src="diagramas/jira_snapshot_sprint11_scrum52_61.svg"
+               data-lightbox-title="Representación documental Jira Cloud — Corte 15/12/2026 11:38 COT"
+               data-lightbox-meta="Representación fechada desde API Jira (no es captura fotográfica del navegador)"
+               data-lightbox-desc="Sprint 7 cerrado, Sprints 8–10 futuros, Sprint 11 activo y 10 historias TI3 con 32 Web Links."
+               data-lightbox-url="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1">
+            <img src="diagramas/jira_snapshot_sprint11_scrum52_61.svg" alt="Representación documental Jira Cloud corte 15/12/2026" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>Corte 15/12/2026</span><span>Rep. documental API Jira</span></div>
+            <h3>Tablero Jira y Sprint 11 activo</h3>
+            <p>Respaldo fechado cuando no hay sesión Jira activa. Consulte el estado oficial en el tablero.</p>
+            <div class="ev-footer"><span class="badge b-active">Sprint 11</span><a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Abrir en Jira<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="ev-card" data-ev-cat="gestion">
+          <div class="ev-thumb" role="button" tabindex="0"
+               data-lightbox-src="assets/github_commits_ti3.png"
+               data-lightbox-title="Captura real de commits en GitHub"
+               data-lightbox-meta="15/12/2026 · github.com/lejabamo/smartauditoria_backend"
+               data-lightbox-desc="Historial verificado de commits atómicos vinculados a historias Jira."
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/commits/feature/ti3-avance2-integracion">
+            <img src="assets/github_commits_ti3.png" alt="Commits verificados en GitHub" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>15/12/2026</span><span>Captura GitHub</span></div>
+            <h3>Commits atómicos en GitHub</h3>
+            <p>Trazabilidad verificable por historia y sincronización entre backend, frontend y engine.</p>
+            <div class="ev-footer"><span class="badge b-done">Verificado</span><a href="https://github.com/lejabamo/smartauditoria_backend/commits/feature/ti3-avance2-integracion" target="_blank" rel="noopener">Ver en GitHub<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="ev-card" data-ev-cat="gestion">
+          <div class="ev-thumb" role="button" tabindex="0"
+               data-lightbox-src="assets/github_actions_frontend.png"
+               data-lightbox-title="Captura real de GitHub Actions"
+               data-lightbox-meta="15/12/2026 · github.com/lejabamo/smartauditoria_frontend/actions"
+               data-lightbox-desc="Publicaciones exitosas del portal. CI remota de backend y engine pendiente en SCRUM-48."
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_frontend/actions">
+            <img src="assets/github_actions_frontend.png" alt="Ejecuciones en GitHub Actions" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>15/12/2026</span><span>GitHub Actions</span></div>
+            <h3>Ejecución de GitHub Actions</h3>
+            <p>Despliegues del portal en verde; CI remota de backend/engine pendiente (SCRUM-48).</p>
+            <div class="ev-footer"><span class="badge b-review">CI Back pendiente</span><a href="https://github.com/lejabamo/smartauditoria_frontend/actions" target="_blank" rel="noopener">Abrir Actions<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="ev-card" data-ev-cat="ia">
+          <div class="ev-thumb contain" role="button" tabindex="0"
+               data-lightbox-src="diagramas/pruebas_135_ejecucion_local.svg"
+               data-lightbox-title="Evidencia de 135 pruebas locales y recorrido vertical (15/12/2026)"
+               data-lightbox-meta="Corte 15/12/2026 · Pytest, Vitest y vertical_integration_2026_12_15.json"
+               data-lightbox-desc="51 backend, 35 engine y 49 frontend locales; E2E en staging y validación operativa pendientes."
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md">
+            <img src="diagramas/pruebas_135_ejecucion_local.svg" alt="Evidencia de 135 pruebas locales" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>15/12/2026</span><span>Pytest · Vitest</span></div>
+            <h3>135 pruebas locales e integración viva</h3>
+            <p>Resultados verificados en entorno local sintético con recorrido vivo Flask–FastAPI–BD.</p>
+            <div class="ev-footer"><span class="badge b-done">135 locales</span><a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md" target="_blank" rel="noopener">Evidencia original<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="ev-card" data-ev-cat="ia">
+          <div class="ev-thumb contain" role="button" tabindex="0"
+               data-lightbox-src="diagramas/benchmark_rag_cag_chart.svg"
+               data-lightbox-title="Benchmark experimental RAG vs. CAG local (n = 10)"
+               data-lightbox-meta="15/12/2026 · evidencias/benchmark_rag_cag_2026_12_15.json"
+               data-lightbox-desc="Cobertura 36/93 en ChromaDB vs. 93/93 en CAG local; Precision@3 0,1667 vs. 0,4333. RAGAS (SCRUM-47) pendiente."
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/benchmark_rag_cag_2026_12_15.json">
+            <img src="diagramas/benchmark_rag_cag_chart.svg" alt="Benchmark RAG vs CAG" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>15/12/2026</span><span>JSON experimental</span></div>
+            <h3>Evaluación RAG / CAG (n = 10)</h3>
+            <p>Métricas reales que justifican CAG local primario y re-indexación vectorial (SCRUM-46).</p>
+            <div class="ev-footer"><span class="badge b-testing">RAGAS pendiente</span><a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/benchmark_rag_cag_2026_12_15.json" target="_blank" rel="noopener">Abrir JSON<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="ev-card" data-ev-cat="arq">
+          <div class="ev-thumb contain" role="button" tabindex="0"
+               data-lightbox-src="diagramas/c4_nivel2_contenedores.svg"
+               data-lightbox-title="Diagrama C4 Nivel 2 — Contenedores integrados"
+               data-lightbox-meta="15/12/2026 · Fuente: ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md"
+               data-lightbox-desc="React 19.1 SPA, Flask 3.0 API, FastAPI Engine, MariaDB 10.11 y ChromaDB 0.5.3."
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md">
+            <img src="diagramas/c4_nivel2_contenedores.svg" alt="Arquitectura C4 Contenedores" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>15/12/2026</span><span>C4 SVG</span></div>
+            <h3>Arquitectura de contenedores</h3>
+            <p>Fronteras de seguridad JWT/X-API-KEY, persistencia relacional y motor IA desacoplado.</p>
+            <div class="ev-footer"><span class="badge b-testing">Verificado</span><a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md" target="_blank" rel="noopener">Fuente GitHub<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="ev-card" data-ev-cat="arq">
+          <div class="ev-thumb contain" role="button" tabindex="0"
+               data-lightbox-src="diagramas/bpmn_proceso_sgsi_v4.svg"
+               data-lightbox-title="Modelo operativo SGSI (BPMN 2.0 XML)"
+               data-lightbox-meta="15/12/2026 · Fuente XML: proceso_sgsi_operativo_v4.bpmn"
+               data-lightbox-desc="Cuatro carriles operativos con separación explícita AS-IS y TO-BE."
+               data-lightbox-url="diagramas/proceso_sgsi_operativo_v4.bpmn">
+            <img src="diagramas/bpmn_proceso_sgsi_v4.svg" alt="Proceso SGSI BPMN 2.0" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>15/12/2026</span><span>BPMN 2.0 XML</span></div>
+            <h3>Proceso operativo SGSI</h3>
+            <p>Flujo de negocio de SmartAuditorIA separado de la gestión Scrum, editable en .bpmn.</p>
+            <div class="ev-footer"><span class="badge b-testing">XML formal</span><a href="diagramas/proceso_sgsi_operativo_v4.bpmn" target="_blank" rel="noopener">Abrir .bpmn<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="ev-card" data-ev-cat="app">
+          <div class="ev-thumb" role="button" tabindex="0"
+               data-lightbox-src="assets/dashboard_fixed.png"
+               data-lightbox-title="Aplicación SmartAuditorIA — Dashboard (Línea base operativa)"
+               data-lightbox-meta="Captura verificada · Mejoras SCRUM-56 en validación local"
+               data-lightbox-desc="Consola ejecutiva de activos y riesgos; las mejoras TI3 (Promise.allSettled) permanecen en entorno local hasta staging."
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816">
+            <img src="assets/dashboard_fixed.png" alt="Dashboard SmartAuditorIA" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>Línea base</span><span>Respaldo visual</span></div>
+            <h3>Aplicación: Dashboard ejecutivo</h3>
+            <p>Respaldo visual verificado; mejoras de resiliencia TI3 validadas en rama local.</p>
+            <div class="ev-footer"><span class="badge b-testing">Local TI3</span><a href="https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816" target="_blank" rel="noopener">Commit 63d1816<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+
+        <article class="ev-card" data-ev-cat="app">
+          <div class="ev-thumb" role="button" tabindex="0"
+               data-lightbox-src="assets/wizard_fixed.png"
+               data-lightbox-title="Aplicación SmartAuditorIA — Wizard de Riesgos y Copilot"
+               data-lightbox-meta="Captura verificada · Integración CAG probada localmente (1d4546c)"
+               data-lightbox-desc="Flujo guiado de evaluación asistido por controles ISO 27002:2022."
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c">
+            <img src="assets/wizard_fixed.png" alt="Wizard de Riesgos SmartAuditorIA" />
+            <span class="ev-zoom-badge">Ampliar</span>
+          </div>
+          <div class="ev-body">
+            <div class="ev-meta"><span>Línea base</span><span>Wizard &amp; IA</span></div>
+            <h3>Aplicación: Wizard de riesgos</h3>
+            <p>Evaluación guiada conectada a sugerencias ISO 27002; corrección de contrato en 1d4546c.</p>
+            <div class="ev-footer"><span class="badge b-review">SCRUM-60</span><a href="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c" target="_blank" rel="noopener">Commit 1d4546c<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACCESO COMPACTO A MEMORIA TÉCNICA Y DOCUMENTACIÓN -->
+    <section class="section-block" aria-label="Documentación técnica y Confluence">
+      <div class="card">
+        <div class="section-head" style="margin-bottom:0.9rem;">
+          <div>
+            <span class="section-kicker">Documentación preparada para importación en Confluence</span>
+            <h2 class="section-title">Memoria técnica y fuentes versionadas</h2>
+          </div>
+        </div>
+        <div class="docs-strip">
+          <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/entrega_final/SMARTAUDITORIA_MEMORIA_TECNICA_FINAL.md" target="_blank" rel="noopener" class="doc-link-box">
+            <strong>Memoria Técnica Final<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></strong>
+            <span>10 capítulos canónicos en GitHub</span>
+          </a>
+          <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/entrega_final/INDICE_DOCUMENTAL_CONFLUENCE.md" target="_blank" rel="noopener" class="doc-link-box">
+            <strong>Paquete Confluence (16 págs.)<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></strong>
+            <span>Preparado para importación wiki</span>
+          </a>
+          <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/EVALUACION_RAG_CAG_AVANCE2.md" target="_blank" rel="noopener" class="doc-link-box">
+            <strong>Evaluación RAG / CAG<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></strong>
+            <span>Benchmark n = 10 y decisiones IA</span>
+          </a>
+          <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/GESTION_AGIL_SCRUM_Y_RELEASE_PLAN_AVANCE2.md" target="_blank" rel="noopener" class="doc-link-box">
+            <strong>Scrum y Release Plan<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></strong>
+            <span>Regularización Sprint 7 y Sprint 11</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span><strong>SmartAuditorIA V4.0</strong> · Segundo avance de Trabajo Integrador III · Docente TI3: Luis Yovany Romo Portilla · Universidad del Valle</span>
-      <span>Caso de estudio: Secretaría de Educación del Cauca · Corte documental 15/12/2026</span>
+      <span><strong>SmartAuditorIA V4.0</strong> · Trabajo Integrador III · Docente: Luis Yovany Romo Portilla · Universidad del Valle</span>
+      <span>Corte documental 15/12/2026</span>
     </div>
   </footer>
 
   <script src="assets/portal.js"></script>
   <script>
-(function() {
-  var flowData = [
-    {
-      title: '1. Activo de información — Inventario y carga institucional (.xlsm)',
-      desc: 'Ingesta segura de la plantilla institucional de 27 cabeceras reales sin ejecución de macros, normalización CIA 1–5, deduplicación y reporte de errores por fila y columna (probado con 500 activos sintéticos en SCRUM-55; ficha extendida UI pendiente en SCRUM-58).',
-      href: 'trazabilidad.html',
-      cta: 'Ver SCRUM-55 y SCRUM-58 →'
-    },
-    {
-      title: '2. Evaluación de riesgos — Wizard y tabla canónica DAFP V7 5×5',
-      desc: 'Identificación de amenazas y vulnerabilidades con tabla de decisión compartida 5×5 de 4 zonas (11 tests parametrizados en SCRUM-57) y aislamiento de errores SPA mediante RouteErrorBoundary (SCRUM-54).',
-      href: 'integracion_ia.html#arquitectura',
-      cta: 'Ver arquitectura →'
-    },
-    {
-      title: '3. Controles inteligentes — Integración viva Flask ↔ FastAPI (CAG / RAG)',
-      desc: 'Consulta autenticada por X-API-KEY al motor IA sobre los 93 controles ISO/IEC 27002:2022 (18,37 ms en vivo, bug de contrato trd/ley_1712 corregido en 1d4546c) con degradación controlada ante caída del motor.',
-      href: 'integracion_ia.html#evaluacion-ia',
-      cta: 'Ver métricas RAG/CAG →'
-    },
-    {
-      title: '4. Tratamiento — Persistencia inherente, residual y plan de acción',
-      desc: 'Cálculo y almacenamiento relacional en evaluacion_riesgo_activo (transición inherente → residual verificada en 4,93 ms) junto con controles aplicados y estrategia de tratamiento JSON.',
-      href: 'integracion_ia.html#secuencias',
-      cta: 'Ver secuencia vertical →'
-    },
-    {
-      title: '5. Auditoría y reportes — Seguimiento RBAC y Dashboard resiliente',
-      desc: 'Endpoints REST GET/PUT /api/auditorias/<id> con bloqueo 403 a Consultor (SCRUM-59), Dashboard resiliente con Promise.allSettled y 8 categorías homologadas (SCRUM-56); mejoras de reportes en SCRUM-61.',
-      href: 'scrum.html',
-      cta: 'Ver estado Sprint 11 →'
-    }
-  ];
-
-  var steps = document.querySelectorAll('.flow-step');
-  for (var i = 0; i < steps.length; i++) {
-    steps[i].addEventListener('click', function() {
-      var idx = parseInt(this.getAttribute('data-flow'), 10);
-      for (var j = 0; j < steps.length; j++) {
-        steps[j].classList.toggle('active', j === idx);
-        steps[j].setAttribute('aria-selected', j === idx ? 'true' : 'false');
-      }
-      var d = flowData[idx];
-      document.getElementById('flowTitle').textContent = d.title;
-      document.getElementById('flowDesc').textContent = d.desc;
-      var act = document.getElementById('flowAction');
-      act.href = d.href;
-      act.textContent = d.cta;
-    });
-  }
-
-  var fbtns = document.querySelectorAll('[data-ev-filter]');
-  var cards = document.querySelectorAll('#evidenceGallery .ev-card');
-  for (var k = 0; k < fbtns.length; k++) {
-    fbtns[k].addEventListener('click', function() {
-      var cat = this.getAttribute('data-ev-filter');
-      for (var m = 0; m < fbtns.length; m++) fbtns[m].classList.remove('active');
-      this.classList.add('active');
-      for (var c = 0; c < cards.length; c++) {
-        var match = (cat === 'all' || cards[c].getAttribute('data-ev-cat') === cat);
-        cards[c].classList.toggle('hidden', !match);
-      }
-    });
-  }
-})();
-</script>
+    (function() {
+      var flow = [
+        { t: '1. Activo — Carga masiva .xlsm (27 cabeceras) sin macros', d: 'Validado localmente con 500 activos sintéticos (SCRUM-55). Ficha extendida UI pendiente en SCRUM-58.', u: 'https://smartauditoria.atlassian.net/browse/SCRUM-55', c: 'Abrir SCRUM-55 en Jira' },
+        { t: '2. Riesgos — Tabla canónica DAFP V7 5×5 y SPA resiliente', d: '11 pruebas parametrizadas de matriz 5×5 (SCRUM-57) y ErrorBoundary por ruta (SCRUM-54).', u: 'https://smartauditoria.atlassian.net/browse/SCRUM-57', c: 'Abrir SCRUM-57 en Jira' },
+        { t: '3. Controles IA — Integración viva Flask y FastAPI (CAG 93)', d: 'Respuesta real en 18,37 ms con verificación de origen y fallback controlado ante caída (SCRUM-60).', u: 'https://smartauditoria.atlassian.net/browse/SCRUM-60', c: 'Abrir SCRUM-60 en Jira' },
+        { t: '4. Tratamiento — Persistencia inherente, residual y plan', d: 'Transición inherente a residual y plan JSON persistidos en evaluacion_riesgo_activo (4,93 ms).', u: 'https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/vertical_integration_2026_12_15.json', c: 'Ver evidencia JSON' },
+        { t: '5. Auditoría — API REST RBAC (403) y Dashboard resiliente', d: 'Endpoints GET/PUT con control de rol (SCRUM-59) y tarjetas aisladas Promise.allSettled (SCRUM-56).', u: 'https://smartauditoria.atlassian.net/browse/SCRUM-59', c: 'Abrir SCRUM-59 en Jira' }
+      ];
+      var steps = document.querySelectorAll('.flow-step');
+      steps.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var i = parseInt(this.getAttribute('data-flow'), 10);
+          steps.forEach(function(s, j) { s.classList.toggle('active', j === i); s.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+          document.getElementById('flowTitle').textContent = flow[i].t;
+          document.getElementById('flowDesc').textContent = flow[i].d;
+          var a = document.getElementById('flowAction');
+          a.href = flow[i].u; a.textContent = flow[i].c;
+        });
+      });
+      var fbtns = document.querySelectorAll('[data-ev-filter]');
+      var cards = document.querySelectorAll('#evidenceGallery .ev-card');
+      fbtns.forEach(function(b) {
+        b.addEventListener('click', function() {
+          var cat = this.getAttribute('data-ev-filter');
+          fbtns.forEach(function(x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          cards.forEach(function(c) { c.classList.toggle('hidden', !(cat === 'all' || c.getAttribute('data-ev-cat') === cat)); });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

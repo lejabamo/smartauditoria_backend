@@ -65,7 +65,7 @@
   <text x="349" y="112" class="h">docker-compose.yml (5 contenedores)</text>
 
   <rect x="349" y="124" width="262" height="48" class="box"/>
-  <text x="359" y="142" class="h">smartauditoria_frontend (:5173 → :80)</text>
+  <text x="359" y="142" class="h">smartauditoria_frontend (:5173 a :80)</text>
   <text x="359" y="158" class="ts">Nginx sirviendo SPA compilada</text>
 
   <rect x="349" y="182" width="262" height="48" class="box"/>
@@ -97,7 +97,7 @@
   <rect x="664" y="124" width="262" height="54" class="box"/>
   <text x="674" y="142" class="h">Reverse Proxy TLS / HTTPS (:443)</text>
   <text x="674" y="158" class="ts">Terminación SSL + cabeceras seguridad</text>
-  <text x="674" y="170" class="ts">Enrutamiento /api/* → Backend</text>
+  <text x="674" y="170" class="ts">Enrutamiento /api/* a Backend</text>
 
   <rect x="664" y="188" width="262" height="62" class="box"/>
   <text x="674" y="206" class="h">Servicios Aplicativos Productivos</text>

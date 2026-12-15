@@ -3,586 +3,703 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Presentación Académica — SmartAuditorIA V4.0</title>
+  <title>Presentación Inmersiva — SmartAuditorIA V4.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/portal.css" />
   <style>
-    .deck-bar {
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
       background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
-      padding: 0.45rem 1.5rem;
+      margin: 0;
+      padding: 0;
     }
-    .deck-bar-inner {
-      max-width: 1280px;
-      margin: 0 auto;
+    .deck-shell {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 46px minmax(0, 1fr) 52px;
+      background: #FFFFFF;
+    }
+    /* Franja superior minimalista (sin navbar del portal) */
+    .deck-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      padding: 0 1.5rem;
+      border-bottom: 2px solid var(--uv-red);
+      background: #FFFFFF;
+      gap: 1rem;
     }
-    .slide-pills { display: flex; gap: 0.3rem; flex-wrap: wrap; }
-    .slide-pill {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink-700);
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s;
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
     }
-    .slide-pill:hover { border-color: var(--uv-red); color: var(--uv-red); }
-    .slide-pill.active { background: var(--uv-red); border-color: var(--uv-red); color: #FFFFFF; }
+    .deck-brand img { height: 28px; width: auto; display: block; }
+    .deck-brand strong { font-size: 0.88rem; color: var(--ink-900); font-weight: 800; }
+    .deck-brand span { font-size: 0.74rem; color: var(--ink-600); }
+    .deck-top-right { display: flex; align-items: center; gap: 0.85rem; font-size: 0.76rem; }
+    .deck-top-right a { text-decoration: none; color: var(--ink-600); font-weight: 600; }
+    .deck-top-right a:hover { color: var(--uv-red); text-decoration: underline; }
 
-    .deck-stage {
-      max-width: 1280px;
-      margin: 0.9rem auto 1.25rem;
-      padding: 0 1.25rem;
+    /* Escenario principal 1 diapositiva por pantalla, 0 scroll */
+    .deck-main {
+      position: relative;
+      overflow: hidden;
+      padding: 1rem 2rem 0.75rem;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
     }
     .slide {
       display: none;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem 1.65rem 1.15rem;
-      box-shadow: var(--shadow-md);
-      min-height: 560px;
+      width: 100%;
+      max-width: 1380px;
+      height: 100%;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.65rem;
     }
     .slide.active { display: flex; }
-    .slide-top {
+
+    .s-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: flex-end;
       gap: 1rem;
-      border-bottom: 2px solid var(--bg-subtle);
-      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+      flex-shrink: 0;
     }
-    .slide-kicker {
-      display: inline-block;
-      background: var(--uv-red-soft);
-      color: var(--uv-red);
+    .s-kicker {
       font-size: 0.68rem;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.16rem 0.55rem;
-      border-radius: 4px;
-      margin-bottom: 0.25rem;
+      letter-spacing: 0.08em;
+      color: var(--uv-red);
+      display: block;
+      margin-bottom: 0.12rem;
     }
-    .slide-h2 {
-      font-size: 1.36rem;
+    .s-title {
+      font-size: clamp(1.18rem, 2vw, 1.55rem);
       font-weight: 800;
       color: var(--ink-900);
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.18;
     }
-    .slide-visual {
+    .s-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+    .s-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--uv-red);
+      text-decoration: none;
+      border: 1px solid var(--uv-red-border);
+      background: var(--uv-red-soft);
+      padding: 0.26rem 0.6rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .s-link:hover { background: var(--uv-red); color: #FFFFFF; border-color: var(--uv-red); }
+    .s-link.neutral { color: var(--ink-900); border-color: var(--border-strong); background: var(--bg); }
+    .s-link.neutral:hover { border-color: var(--ink-900); background: var(--ink-900); color: #FFFFFF; }
+
+    .s-body {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
-    .visual-frame {
+    .s-stage {
+      flex: 1;
+      min-height: 0;
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.65rem;
-      text-align: center;
+      border-radius: 10px;
+      padding: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: zoom-in;
-      position: relative;
+      overflow: hidden;
     }
-    .visual-frame img, .visual-frame svg {
+    .s-stage img, .s-stage svg {
       max-width: 100%;
-      max-height: 365px;
+      max-height: 100%;
       width: auto;
       height: auto;
+      object-fit: contain;
       display: block;
-      margin: 0 auto;
     }
-    .takeaway {
+    .s-cues {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+    .s-cue {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--uv-red);
-      border-radius: 8px;
-      padding: 0.72rem 1rem;
-      font-size: 0.86rem;
+      border-radius: 6px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.77rem;
       color: var(--ink-800);
+      line-height: 1.35;
+    }
+    .s-cue strong { color: var(--ink-900); display: block; font-size: 0.75rem; margin-bottom: 0.1rem; }
+    .s-takeaway {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--uv-red);
+      border-radius: 6px;
+      padding: 0.58rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink-900);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
-    .takeaway strong { color: var(--ink-900); }
-    .slide-split {
+
+    /* Árbol interactivo Backlog (Slide 3) */
+    .epic-grid {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 1.15rem;
-      align-items: center;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      flex: 1;
+      min-height: 0;
+      align-content: center;
     }
-    .slide-split-equal {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      align-items: stretch;
-    }
-    .trace-chain {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.6rem;
-    }
-    .trace-node {
+    .epic-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--uv-red);
-      border-radius: 10px;
-      padding: 0.7rem 0.75rem;
-    }
-    .trace-node h4 { font-size: 0.78rem; font-weight: 800; color: var(--uv-red); margin-bottom: 0.2rem; }
-    .trace-node p { font-size: 0.76rem; color: var(--ink-700); line-height: 1.38; }
-    .epic-tree {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-    }
-    .epic-col {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
+      border-radius: 8px;
+      padding: 0.65rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.38rem;
     }
-    .epic-head {
+    .epic-hd {
       background: var(--ink-900);
-      color: #fff;
-      border-radius: 7px;
-      padding: 0.48rem 0.65rem;
-      font-size: 0.78rem;
-      font-weight: 800;
+      color: #FFFFFF;
+      border-radius: 5px;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
-    .epic-head.cond { background: #F7F7F7; color: #1A1A1A; border: 1.5px dashed #626262; }
-    .hu-chip {
-      background: #fff;
+    .epic-hd.cond { background: #FFFFFF; color: var(--ink-900); border: 1.5px dashed var(--ink-600); }
+    .hu-btn {
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.45rem 0.55rem;
-      font-size: 0.74rem;
+      border-radius: 5px;
+      padding: 0.4rem 0.52rem;
+      font-size: 0.73rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--ink-900);
     }
-    .closing-grid {
+    .hu-btn:hover, .hu-btn.selected { border-color: var(--uv-red); background: var(--uv-red-soft); }
+
+    /* Slide 9 Split */
+    .s9-split {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 0.75rem;
+      flex: 1;
+      min-height: 0;
     }
-    .closing-col {
+    .s9-chain {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .s9-step {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
+      border-top: 2px solid var(--uv-red);
+      border-radius: 6px;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.72rem;
+      color: var(--ink-700);
     }
-    .closing-col h3 { font-size: 0.92rem; font-weight: 800; margin-bottom: 0.5rem; }
-    .closing-col ul { padding-left: 1.1rem; font-size: 0.8rem; color: var(--ink-700); display: flex; flex-direction: column; gap: 0.35rem; }
+    .s9-step strong { color: var(--ink-900); display: block; margin-bottom: 0.1rem; }
 
-    @media (max-width: 1366px) {
-      .deck-stage { margin: 0.55rem auto 0.85rem; }
-      .slide { padding: 0.95rem 1.25rem 0.85rem; min-height: 495px; gap: 0.6rem; }
-      .slide-h2 { font-size: 1.18rem; }
-      .visual-frame img, .visual-frame svg { max-height: 305px; }
+    /* Slide 10 Columns */
+    .s10-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
     }
-    @media (max-width: 900px) {
-      .slide-split, .slide-split-equal, .trace-chain, .epic-tree, .closing-grid { grid-template-columns: 1fr; }
+    .s10-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .s10-col h3 { font-size: 0.94rem; font-weight: 800; color: var(--ink-900); }
+    .s10-col ul { padding-left: 1.05rem; font-size: 0.82rem; color: var(--ink-800); display: flex; flex-direction: column; gap: 0.45rem; }
+
+    /* Barra inferior discreta de controles */
+    .deck-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1.5rem;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+      gap: 0.75rem;
+    }
+    .slide-pills { display: flex; gap: 0.28rem; align-items: center; }
+    .slide-pill {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-700);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .slide-pill:hover { border-color: var(--ink-900); color: var(--ink-900); }
+    .slide-pill.active { background: var(--uv-red); border-color: var(--uv-red); color: #FFFFFF; }
+    .ctrl-group { display: flex; align-items: center; gap: 0.45rem; }
+    .ctrl-btn {
+      padding: 0.34rem 0.78rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-900);
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { border-color: var(--ink-900); background: var(--bg); }
+    .ctrl-btn.primary { background: var(--uv-red); border-color: var(--uv-red); color: #FFFFFF; }
+    .ctrl-btn.primary:hover { background: var(--uv-red-dark); }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .kbd-hint { font-size: 0.7rem; color: var(--ink-600); }
+
+    @media (max-width: 1024px) {
+      .deck-main { padding: 0.75rem 1rem 0.5rem; }
+      .kbd-hint { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <div class="top-bar-inner">
-      <div class="top-bar-left">
-        <span class="pill-tag">TI3 · AVANCE 2</span>
-        <span>Universidad del Valle · Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes</span>
-      </div>
-      <div class="top-bar-links">
-        <a href="index.html">Volver al Portal</a>
-        <a href="../avance1/index.html">Avance 1</a>
-        <a href="../../index.html" class="hist-link">Portal TI2</a>
-        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/logoUV_Oficial_Rojo.jpg" alt="Universidad del Valle" class="brand-logo" />
-        <div class="brand-text">
-          <h1>SmartAuditorIA V4.0</h1>
-          <p>Docente TI3: Luis Yovany Romo Portilla · Corte 15 de diciembre de 2026</p>
-        </div>
+  <div class="deck-shell">
+    <!-- FRANJA SUPERIOR MÍNIMA -->
+    <header class="deck-top">
+      <a href="index.html" class="deck-brand">
+        <img src="assets/logoUV_Oficial_Rojo.jpg" alt="Universidad del Valle" />
+        <strong>SmartAuditorIA V4.0</strong>
+        <span>· Trabajo Integrador III · Docente: Luis Yovany Romo Portilla</span>
       </a>
-      <nav class="main-nav" aria-label="Navegación principal">
-        <a href="index.html">Inicio</a>
-        <a href="presentacion.html" class="active">Presentación</a>
-        <a href="integracion_ia.html">Arquitectura e IA</a>
-        <a href="trazabilidad.html">Trazabilidad</a>
-        <a href="scrum.html">Scrum y Sprints</a>
-      </nav>
-    </div>
-  </header>
+      <div class="deck-top-right">
+        <a href="index.html"> Portal</a>
+        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </header>
 
-  <nav class="deck-bar" aria-label="Controles de presentación">
-    <div class="deck-bar-inner">
+    <!-- ESCENARIO INMERSIVO (1 DIAPOSITIVA POR PANTALLA) -->
+    <main class="deck-main">
+
+      <!-- 1. EVOLUCIÓN TI2 a TI3 -->
+      <section class="slide active" data-slide="1" aria-label="Diapositiva 1: SmartAuditorIA V4.0">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">01 · Evolución del producto</span>
+            <h1 class="s-title">SmartAuditorIA V4.0: continuidad TI2 a TI3</h1>
+          </div>
+          <div class="s-actions">
+            <a href="../../index.html" target="_blank" rel="noopener" class="s-link neutral">Portal TI2<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener" class="s-link">Tablero Jira<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s-stage" style="cursor:default;">
+            <svg viewBox="0 0 1000 220" xmlns="http://www.w3.org/2000/svg">
+              <line x1="90" y1="95" x2="910" y2="95" stroke="#CCCCCC" stroke-width="4" stroke-linecap="round"/>
+              <line x1="90" y1="95" x2="640" y2="95" stroke="#9B1D1C" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="110" cy="95" r="28" fill="#1A1A1A"/>
+              <text x="110" y="100" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">TI2</text>
+              <text x="110" y="148" font-size="12.5" font-weight="800" fill="#1A1A1A" text-anchor="middle">Línea Base V3</text>
+              <text x="110" y="168" font-size="10.5" fill="#626262" text-anchor="middle">Sprint 7 cerrado (12/12 Done)</text>
+
+              <circle cx="370" cy="95" r="28" fill="#454545"/>
+              <text x="370" y="100" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">AV1</text>
+              <text x="370" y="148" font-size="12.5" font-weight="800" fill="#1A1A1A" text-anchor="middle">Diagnóstico (20 Nov)</text>
+              <text x="370" y="168" font-size="10.5" fill="#626262" text-anchor="middle">30 hallazgos · 10 HU en Jira</text>
+
+              <circle cx="640" cy="95" r="34" fill="#9B1D1C"/>
+              <text x="640" y="101" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">AV2</text>
+              <text x="640" y="42" font-size="11" font-weight="800" fill="#9B1D1C" text-anchor="middle">CORTE ACTUAL · 15 DIC</text>
+              <text x="640" y="148" font-size="12.5" font-weight="800" fill="#9B1D1C" text-anchor="middle">Servicios Integrados + IA</text>
+              <text x="640" y="168" font-size="10.5" fill="#626262" text-anchor="middle">135 pruebas locales · Sprint 11 activo</text>
+
+              <circle cx="890" cy="95" r="28" fill="#FFFFFF" stroke="#626262" stroke-width="2.5" stroke-dasharray="5,3"/>
+              <text x="890" y="100" font-size="13" font-weight="800" fill="#1A1A1A" text-anchor="middle">AV3</text>
+              <text x="890" y="148" font-size="12.5" font-weight="800" fill="#1A1A1A" text-anchor="middle">Cierre V4.0 (20 Dic)</text>
+              <text x="890" y="168" font-size="10.5" fill="#626262" text-anchor="middle">Staging, operadores y nube</text>
+            </svg>
+          </div>
+          <div class="s-cues">
+            <div class="s-cue"><strong>Integración comprobada</strong>Recorrido vertical vivo Flask–BD–FastAPI en entorno local.</div>
+            <div class="s-cue"><strong>Calidad verificable</strong>135 pruebas locales aprobadas; producción sin alterar.</div>
+            <div class="s-cue"><strong>Rigor DoD</strong>Ninguna historia TI3 declarada Done sin validación operativa.</div>
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Conclusión:</strong> V4.0 consolida la integración real de servicios y la evaluación empírica de IA antes de promover a staging y nube.</span>
+        </div>
+      </section>
+
+      <!-- 2. SCRUM -->
+      <section class="slide" data-slide="2" aria-label="Diapositiva 2: Scrum">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">02 · Gestión ágil</span>
+            <h1 class="s-title">Scrum: línea de tiempo real de sprints en Jira</h1>
+          </div>
+          <div class="s-actions">
+            <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener" class="s-link">Abrir tablero Jira<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://smartauditoria.atlassian.net/browse/SCRUM-44" target="_blank" rel="noopener" class="s-link neutral">Nota SCRUM-44<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s-stage" role="button" tabindex="0"
+               data-lightbox-src="diagramas/scrum_roadmap_ti2_ti3.svg"
+               data-lightbox-title="Representación documental — Roadmap Scrum (Corte 15/12/2026 11:38 COT)"
+               data-lightbox-meta="Fuente: API Jira Cloud · No es captura fotográfica del navegador"
+               data-lightbox-desc="Sprint 7 cerrado, Sprints 8–10 futuros sin simulación histórica y Sprint 11 activo hasta el 20/12/2026."
+               data-lightbox-url="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1">
+            <img src="diagramas/scrum_roadmap_ti2_ti3.svg" alt="Roadmap de sprints Jira" />
+          </div>
+          <div class="s-cues">
+            <div class="s-cue"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>Sprint 7 cerrado</strong>12/12 Done (15/12 11:38 COT, nota en SCRUM-44).</div>
+            <div class="s-cue"><strong>Sprints 8–10 futuros</strong>Sin cierres simulados; respaldo en commits y pruebas.</div>
+            <div class="s-cue"><strong><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#9B1D1C;vertical-align:1px;margin-right:5px;" aria-hidden="true"></span>Sprint 11 activo</strong>15–20 Dic con SCRUM-59 y SCRUM-60 en Code Review.</div>
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Conclusión:</strong> La gestión Scrum refleja el estado real de Jira Cloud (28 SP Testing, 18 SP Code Review, 13 SP Backlog, 0 SP Done TI3).</span>
+        </div>
+      </section>
+
+      <!-- 3. PRODUCT BACKLOG INTERACTIVO -->
+      <section class="slide" data-slide="3" aria-label="Diapositiva 3: Product Backlog">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">03 · Alcance priorizado</span>
+            <h1 class="s-title">Product Backlog: épicas e historias (seleccione una HU)</h1>
+          </div>
+          <div class="s-actions">
+            <a id="s3JiraBtn" href="https://smartauditoria.atlassian.net/browse/SCRUM-60" target="_blank" rel="noopener" class="s-link">Abrir SCRUM-60 en Jira<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a id="s3GitBtn" href="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c" target="_blank" rel="noopener" class="s-link neutral">Commit 1d4546c<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="epic-grid">
+            <div class="epic-box">
+              <div class="epic-hd">EP-07 · SCRUM-49 (28 SP)</div>
+              <button type="button" class="hu-btn" data-hu="SCRUM-52" data-sha="a93c865" data-git="https://github.com/lejabamo/smartauditoria_backend/commit/a93c865" data-note="SCRUM-52 (HU-031, 5 SP, Testing): revocación server-side 401 y modal inactividad 60 s."><span><strong>SCRUM-52</strong> Sesiones</span><span class="badge b-testing">Testing</span></button>
+              <button type="button" class="hu-btn" data-hu="SCRUM-53" data-sha="503b7b8" data-git="https://github.com/lejabamo/smartauditoria_frontend/commit/503b7b8" data-note="SCRUM-53 (HU-032, 5 SP, Testing): saneamiento UTF-8 y 0 warnings esbuild."><span><strong>SCRUM-53</strong> UTF-8</span><span class="badge b-testing">Testing</span></button>
+              <button type="button" class="hu-btn" data-hu="SCRUM-54" data-sha="b1e84b2" data-git="https://github.com/lejabamo/smartauditoria_frontend/commit/b1e84b2" data-note="SCRUM-54 (HU-033, 5 SP, Testing): RouteErrorBoundary y bloqueo Paso 0 Wizard."><span><strong>SCRUM-54</strong> SPA</span><span class="badge b-testing">Testing</span></button>
+              <button type="button" class="hu-btn" data-hu="SCRUM-55" data-sha="833c7fd" data-git="https://github.com/lejabamo/smartauditoria_backend/commit/833c7fd" data-note="SCRUM-55 (HU-034, 8 SP, Testing): ETL .xlsm 27 cabeceras, 500 filas sin macros."><span><strong>SCRUM-55</strong> ETL .xlsm</span><span class="badge b-testing">Testing</span></button>
+              <button type="button" class="hu-btn" data-hu="SCRUM-56" data-sha="63d1816" data-git="https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816" data-note="SCRUM-56 (HU-035, 5 SP, Testing): Dashboard con Promise.allSettled y 8 categorías."><span><strong>SCRUM-56</strong> Dashboard</span><span class="badge b-testing">Testing</span></button>
+            </div>
+            <div class="epic-box">
+              <div class="epic-hd">EP-08 · SCRUM-50 (16 SP)</div>
+              <button type="button" class="hu-btn" data-hu="SCRUM-58" data-sha="" data-git="" data-note="SCRUM-58 (HU-037, 8 SP, Backlog): ficha institucional de 27 cabeceras y Autocomplete pendientes."><span><strong>SCRUM-58</strong> Ficha 27 cols</span><span class="badge b-backlog">Backlog</span></button>
+              <button type="button" class="hu-btn selected" data-hu="SCRUM-60" data-sha="1d4546c" data-git="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c" data-note="SCRUM-60 (HU-039, 8 SP, Code Review · Sprint 11): flujo vertical vivo Flask–Engine–BD; UI pasos 1–6 pendiente."><span><strong>SCRUM-60</strong> Wizard &amp; IA</span><span class="badge b-review">Code Rev.</span></button>
+            </div>
+            <div class="epic-box">
+              <div class="epic-hd">EP-09 · SCRUM-51 (15 SP)</div>
+              <button type="button" class="hu-btn" data-hu="SCRUM-57" data-sha="f12efb1" data-git="https://github.com/lejabamo/smartauditoria_frontend/commit/f12efb1" data-note="SCRUM-57 (HU-036, 5 SP, Code Review): tabla canónica DAFP 5×5 (11 tests); falta migrar UI."><span><strong>SCRUM-57</strong> Matriz 5×5</span><span class="badge b-review">Code Rev.</span></button>
+              <button type="button" class="hu-btn" data-hu="SCRUM-59" data-sha="b948e0d" data-git="https://github.com/lejabamo/smartauditoria_backend/commit/b948e0d" data-note="SCRUM-59 (HU-038, 5 SP, Code Review · Sprint 11): GET/PUT auditorías con RBAC 403; faltan modales UI."><span><strong>SCRUM-59</strong> Auditorías</span><span class="badge b-review">Code Rev.</span></button>
+              <button type="button" class="hu-btn" data-hu="SCRUM-61" data-sha="" data-git="" data-note="SCRUM-61 (HU-040, 5 SP, Backlog): filtros con chips, paginación y tooltips % pendientes."><span><strong>SCRUM-61</strong> Reportes</span><span class="badge b-backlog">Backlog</span></button>
+            </div>
+            <div class="epic-box">
+              <div class="epic-hd cond">EP-06 · Condicionado (18 SP)</div>
+              <button type="button" class="hu-btn" data-hu="SCRUM-46" data-sha="" data-git="" data-note="SCRUM-46 (5 SP, Ready): re-indexación 93 controles ISO 27002 en ChromaDB."><span><strong>SCRUM-46</strong> RAG 93</span><span class="badge b-active">Ready</span></button>
+              <button type="button" class="hu-btn" data-hu="SCRUM-47" data-sha="" data-git="" data-note="SCRUM-47 (8 SP, Backlog): suite automatizada RAGAS pendiente."><span><strong>SCRUM-47</strong> RAGAS</span><span class="badge b-backlog">Backlog</span></button>
+              <button type="button" class="hu-btn" data-hu="SCRUM-48" data-sha="" data-git="" data-note="SCRUM-48 (5 SP, Backlog): estabilización CI remota GitHub Actions y GLPI."><span><strong>SCRUM-48</strong> CI/GLPI</span><span class="badge b-backlog">Backlog</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span id="s3Note"><strong>Selección actual:</strong> SCRUM-60 (HU-039, 8 SP, Code Review · Sprint 11): flujo vertical vivo Flask–Engine–BD; UI pasos 1–6 pendiente.</span>
+        </div>
+      </section>
+
+      <!-- 4. ARQUITECTURA C4 -->
+      <section class="slide" data-slide="4" aria-label="Diapositiva 4: Arquitectura">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">04 · Arquitectura de software</span>
+            <h1 class="s-title">Arquitectura C4: servicios y persistencia desacoplada</h1>
+          </div>
+          <div class="s-actions">
+            <button type="button" class="filter-btn active" onclick="setS4('c4_nivel2_contenedores.svg', this)">Contenedores</button>
+            <button type="button" class="filter-btn" onclick="setS4('c4_nivel1_contexto.svg', this)">Contexto</button>
+            <button type="button" class="filter-btn" onclick="setS4('arquitectura_despliegue.svg', this)">Despliegue</button>
+            <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md" target="_blank" rel="noopener" class="s-link">Fuente GitHub<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s-stage" id="s4Stage" role="button" tabindex="0"
+               data-lightbox-src="diagramas/c4_nivel2_contenedores.svg"
+               data-lightbox-title="Arquitectura C4 — SmartAuditorIA V4.0"
+               data-lightbox-meta="15/12/2026 · Fuente versionada en GitHub"
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md">
+            <img id="s4Img" src="diagramas/c4_nivel2_contenedores.svg" alt="Arquitectura C4 Contenedores" />
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Conclusión:</strong> React 19.1 SPA, Flask 3.0 Core API (JWT + BD) y FastAPI Engine (<code>X-API-KEY</code>) operan con fronteras claras sobre MariaDB 10.11 y ChromaDB 0.5.3.</span>
+        </div>
+      </section>
+
+      <!-- 5. PROCESO DE RIESGOS (BPMN) -->
+      <section class="slide" data-slide="5" aria-label="Diapositiva 5: Proceso de riesgos">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">05 · Proceso operativo SGSI</span>
+            <h1 class="s-title">Proceso de riesgos en BPMN 2.0 (AS-IS vs. TO-BE)</h1>
+          </div>
+          <div class="s-actions">
+            <a href="diagramas/proceso_sgsi_operativo_v4.bpmn" target="_blank" rel="noopener" class="s-link">Descargar .bpmn<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/entrega_final/CATALOGO_DIAGRAMAS_Y_FUENTES.md" target="_blank" rel="noopener" class="s-link neutral">Catálogo fuentes<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s-stage" role="button" tabindex="0"
+               data-lightbox-src="diagramas/bpmn_proceso_sgsi_v4.svg"
+               data-lightbox-title="Proceso Operativo SGSI — BPMN 2.0 XML"
+               data-lightbox-meta="15/12/2026 · Fuente XML: proceso_sgsi_operativo_v4.bpmn"
+               data-lightbox-url="diagramas/proceso_sgsi_operativo_v4.bpmn">
+            <img src="diagramas/bpmn_proceso_sgsi_v4.svg" alt="Proceso funcional BPMN 2.0" />
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Conclusión:</strong> Modela exclusivamente el negocio SGSI en cuatro carriles y diferencia actividades operativas reales (AS-IS) de aprobaciones futuras del Custodio (TO-BE).</span>
+        </div>
+      </section>
+
+      <!-- 6. INTEGRACIÓN -->
+      <section class="slide" data-slide="6" aria-label="Diapositiva 6: Integración">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">06 · Integración de servicios</span>
+            <h1 class="s-title">Integración vertical: React – Flask – BD – FastAPI Engine</h1>
+          </div>
+          <div class="s-actions">
+            <a href="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c" target="_blank" rel="noopener" class="s-link">Commit 1d4546c<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/smartauditoria_backend/tests/integration/test_vertical_service_integration.py" target="_blank" rel="noopener" class="s-link neutral">Test en GitHub<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/vertical_integration_2026_12_15.json" target="_blank" rel="noopener" class="s-link neutral">JSON vivo<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s-stage" role="button" tabindex="0"
+               data-lightbox-src="diagramas/secuencia_flujo_vertical.svg"
+               data-lightbox-title="Secuencia vertical verificada (15/12/2026)"
+               data-lightbox-meta="Fuente: test_vertical_service_integration.py · commit 1d4546c"
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/vertical_integration_2026_12_15.json">
+            <img src="diagramas/secuencia_flujo_vertical.svg" alt="Secuencia vertical de integración" />
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Conclusión:</strong> La integración en vivo (<code>:18001</code>) detectó y corrigió un fallo de contrato en <code>suggest_controls(trd, ley_1712)</code> y comprobó fallback seguro ante caída del motor.</span>
+        </div>
+      </section>
+
+      <!-- 7. INTELIGENCIA ARTIFICIAL -->
+      <section class="slide" data-slide="7" aria-label="Diapositiva 7: Inteligencia artificial">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">07 · Componente inteligente</span>
+            <h1 class="s-title">Inteligencia artificial: RAG vs. CAG determinístico (n = 10)</h1>
+          </div>
+          <div class="s-actions">
+            <button type="button" class="filter-btn active" onclick="setS7('benchmark_rag_cag_chart.svg', this)">Comparativa n = 10</button>
+            <button type="button" class="filter-btn" onclick="setS7('arquitectura_ia_rag_cag.svg', this)">Arquitectura IA</button>
+            <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/benchmark_rag_cag_2026_12_15.json" target="_blank" rel="noopener" class="s-link">JSON Benchmark<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s-stage" id="s7Stage" role="button" tabindex="0"
+               data-lightbox-src="diagramas/benchmark_rag_cag_chart.svg"
+               data-lightbox-title="Benchmark experimental RAG vs. CAG autónomo local (15/12/2026)"
+               data-lightbox-meta="Muestra exploratoria n = 10 · CAG sin invocación activa de Gemini · RAGAS pendiente"
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/EVALUACION_RAG_CAG_AVANCE2.md">
+            <img id="s7Img" src="diagramas/benchmark_rag_cag_chart.svg" alt="Comparativa RAG vs CAG" />
+          </div>
+          <div class="s-cues">
+            <div class="s-cue"><strong>Cobertura real</strong>CAG 93/93 (100 %) frente a ChromaDB 36/93 (38,71 %).</div>
+            <div class="s-cue"><strong>Desempeño (n = 10)</strong>P@3 0,4333 (1,61 ms) vs. RAG 0,1667 (40,27 ms).</div>
+            <div class="s-cue"><strong>Seguridad y límites</strong>Prompt Injection bloqueado; RAGAS (SCRUM-47) pendiente.</div>
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Conclusión:</strong> CAG local opera como ruta primaria por cobertura, latencia y privacidad mientras se re-indexa ChromaDB con embeddings multilingües (<code>SCRUM-46</code>).</span>
+        </div>
+      </section>
+
+      <!-- 8. PRUEBAS -->
+      <section class="slide" data-slide="8" aria-label="Diapositiva 8: Pruebas">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">08 · Validación y calidad</span>
+            <h1 class="s-title">Pruebas: 135 locales aprobadas y niveles de validación</h1>
+          </div>
+          <div class="s-actions">
+            <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md" target="_blank" rel="noopener" class="s-link">Evidencia original<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://github.com/lejabamo/smartauditoria_frontend/actions" target="_blank" rel="noopener" class="s-link neutral">GitHub Actions<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s-stage" role="button" tabindex="0"
+               data-lightbox-src="diagramas/pruebas_135_ejecucion_local.svg"
+               data-lightbox-title="Evidencia de ejecución local: 135/135 pruebas (15/12/2026)"
+               data-lightbox-meta="Pytest (Backend 51, Engine 35) · Vitest (Frontend 49) · Integración vertical 6/6"
+               data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md">
+            <img src="diagramas/pruebas_135_ejecucion_local.svg" alt="Resultados de 135 pruebas locales" />
+          </div>
+          <div class="s-cues">
+            <div class="s-cue"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>Locales e Integración</strong>135 tests + flujo vertical vivo 6/6 en verde.</div>
+            <div class="s-cue"><strong>GitHub Actions</strong>Portal publicado OK; CI backend/engine pendiente (SCRUM-48).</div>
+            <div class="s-cue"><strong>E2E y Operadores</strong>Pendientes en staging antes de declarar historias Done.</div>
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Conclusión:</strong> Las suites aprobadas acreditan solidez técnica local, pero no sustituyen la validación E2E ni la aceptación operativa final.</span>
+        </div>
+      </section>
+
+      <!-- 9. TRAZABILIDAD -->
+      <section class="slide" data-slide="9" aria-label="Diapositiva 9: Trazabilidad">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">09 · Caso trazable completo</span>
+            <h1 class="s-title">Trazabilidad real: SCRUM-60 · Commit · Test · DoD</h1>
+          </div>
+          <div class="s-actions">
+            <a href="https://smartauditoria.atlassian.net/browse/SCRUM-60" target="_blank" rel="noopener" class="s-link">Abrir SCRUM-60 en Jira<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c" target="_blank" rel="noopener" class="s-link neutral">Commit 1d4546c<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/smartauditoria_backend/tests/integration/test_vertical_service_integration.py" target="_blank" rel="noopener" class="s-link neutral">Test vertical<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s9-split">
+            <div class="s-stage" role="button" tabindex="0"
+                 data-lightbox-src="assets/github_commits_ti3.png"
+                 data-lightbox-title="Captura real de commits en GitHub (15/12/2026)"
+                 data-lightbox-meta="github.com/lejabamo/smartauditoria_backend"
+                 data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/commits/feature/ti3-avance2-integracion">
+              <img src="assets/github_commits_ti3.png" alt="Captura real commits GitHub" />
+            </div>
+            <div class="s-stage" role="button" tabindex="0"
+                 data-lightbox-src="diagramas/jira_snapshot_sprint11_scrum52_61.svg"
+                 data-lightbox-title="Representación documental Jira (Corte 15/12/2026 11:38 COT)"
+                 data-lightbox-meta="Fuente: API Jira Cloud · Alternativa cuando no hay sesión autenticada"
+                 data-lightbox-url="https://smartauditoria.atlassian.net/browse/SCRUM-60">
+              <img src="diagramas/jira_snapshot_sprint11_scrum52_61.svg" alt="Representación documental Jira Cloud" />
+            </div>
+          </div>
+          <div class="s9-chain">
+            <div class="s9-step"><strong>1. HU Jira</strong>SCRUM-60 (8 SP · Sprint 11 activo)</div>
+            <div class="s9-step"><strong>2. Hallazgo</strong>Contrato trd/ley_1712 fallaba en silencio</div>
+            <div class="s9-step"><strong>3. Código</strong>Commit 1d4546c + service_origin</div>
+            <div class="s9-step"><strong>4. Test vivo</strong>6/6 pasos OK (18,37 ms) + JSON</div>
+            <div class="s9-step"><strong>5. DoD real</strong>Code Review (pendiente UI pasos 1–6)</div>
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Conclusión:</strong> Las 10 historias TI3 enlazan bidireccionalmente Jira y GitHub con 1 comentario consolidado (0 duplicados) y 32 Web Links verificados.</span>
+        </div>
+      </section>
+
+      <!-- 10. CONCLUSIONES -->
+      <section class="slide" data-slide="10" aria-label="Diapositiva 10: Conclusiones">
+        <div class="s-head">
+          <div>
+            <span class="s-kicker">10 · Síntesis y cierre</span>
+            <h1 class="s-title">Conclusiones: logros, limitaciones y siguiente incremento</h1>
+          </div>
+          <div class="s-actions">
+            <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener" class="s-link">Abrir Jira<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://github.com/lejabamo/smartauditoria_backend/commits/feature/ti3-avance2-integracion" target="_blank" rel="noopener" class="s-link neutral">Commits GitHub<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="index.html#evidencias" class="s-link neutral">Galería<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="s10-cols">
+            <div class="s10-col" style="border-top:3px solid var(--ink-900);">
+              <h3><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>Logros verificados</h3>
+              <ul>
+                <li>135 pruebas locales aprobadas y flujo vertical vivo Flask–BD–FastAPI.</li>
+                <li>ETL <code>.xlsm</code> de 27 cabeceras (500 activos sin macros), sesiones revocables y RBAC.</li>
+                <li>Sprint 7 cerrado, Sprint 11 activo y trazabilidad completa Jira–GitHub.</li>
+              </ul>
+            </div>
+            <div class="s10-col" style="border-top:3px dashed var(--ink-600);">
+              <h3><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Limitaciones explícitas</h3>
+              <ul>
+                <li>ChromaDB cubre 36/93 controles (38,71 %); RAGAS (<code>SCRUM-47</code>) pendiente.</li>
+                <li>CI remota backend/engine (<code>SCRUM-48</code>) y migración BD aún abiertas.</li>
+                <li>0 HU TI3 en <code>Done</code> hasta superar staging y validación operativa.</li>
+              </ul>
+            </div>
+            <div class="s10-col" style="border-top:3px solid var(--uv-red);">
+              <h3 style="color:var(--uv-red);"> a  Siguiente incremento (Avance 3)</h3>
+              <ul>
+                <li>Completar UI de <code>SCRUM-55..61</code> (matriz 5×5, modales, Wizard, ficha 27 cols).</li>
+                <li>Habilitar staging Docker con datos sintéticos y validación de operadores.</li>
+                <li>Re-indexación 93/93 multilingüe (<code>SCRUM-46</code>) y despliegue controlado en la nube.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-takeaway">
+          <span><strong>Cierre:</strong> Todo el avance es verificable directamente en Jira Cloud, GitHub y las evidencias enlazadas desde cada diapositiva.</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BARRA INFERIOR DISCRETA -->
+    <nav class="deck-controls" aria-label="Controles de diapositivas">
       <div class="slide-pills" id="slidePills"></div>
-      <div style="display:flex;gap:0.45rem;align-items:center;">
-        <button type="button" class="btn btn-secondary" style="padding:0.38rem 0.85rem;font-size:0.8rem;" id="btnPrev" onclick="prevSlide()">← Anterior</button>
-        <button type="button" class="btn btn-primary" style="padding:0.38rem 0.85rem;font-size:0.8rem;" id="btnNext" onclick="nextSlide()">Siguiente →</button>
-        <button type="button" class="btn btn-secondary" style="padding:0.38rem 0.85rem;font-size:0.8rem;" onclick="toggleFullScreen()">Pantalla completa</button>
+      <div class="ctrl-group">
+        <span class="kbd-hint">Izq / Der navegar · F pantalla completa · ESC salir</span>
+        <button type="button" class="ctrl-btn" id="btnPrev" onclick="prevSlide()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:3px;"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Anterior</button>
+        <button type="button" class="ctrl-btn primary" id="btnNext" onclick="nextSlide()">Siguiente<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <button type="button" class="ctrl-btn" id="btnFs" onclick="toggleFullScreen()">Pantalla completa</button>
       </div>
-    </div>
-  </nav>
-
-  <main class="deck-stage">
-
-    <!-- 1. EVOLUCIÓN TI2 → TI3 (LÍNEA TEMPORAL) -->
-    <article class="slide active" data-slide="1">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Evolución del producto</span>
-          <h2 class="slide-h2">De la línea base TI2 al incremento integrado V4.0</h2>
-        </div>
-        <span class="badge b-active">Segundo avance TI3</span>
-      </div>
-      <div class="slide-visual">
-        <div class="visual-frame" style="cursor:default;">
-          <svg viewBox="0 0 1000 220" xmlns="http://www.w3.org/2000/svg">
-            <line x1="90" y1="95" x2="910" y2="95" stroke="#CCCCCC" stroke-width="5" stroke-linecap="round"/>
-            <line x1="90" y1="95" x2="640" y2="95" stroke="#9B1D1C" stroke-width="5" stroke-linecap="round"/>
-
-            <circle cx="110" cy="95" r="28" fill="#1A1A1A"/>
-            <text x="110" y="100" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">TI2</text>
-            <text x="110" y="148" font-size="12.5" font-weight="800" fill="#1A1A1A" text-anchor="middle">Línea Base V3</text>
-            <text x="110" y="168" font-size="10.5" fill="#626262" text-anchor="middle">Sprint 7 cerrado (12/12 Done)</text>
-            <text x="110" y="184" font-size="10" fill="#626262" text-anchor="middle">Operación inicial VPS</text>
-
-            <circle cx="370" cy="95" r="28" fill="#454545"/>
-            <text x="370" y="100" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">AV1</text>
-            <text x="370" y="148" font-size="12.5" font-weight="800" fill="#1A1A1A" text-anchor="middle">Diagnóstico (20 Nov)</text>
-            <text x="370" y="168" font-size="10.5" fill="#626262" text-anchor="middle">30 hallazgos de operadores</text>
-            <text x="370" y="184" font-size="10" fill="#626262" text-anchor="middle">Backlog TI3 en Jira (59 SP)</text>
-
-            <circle cx="640" cy="95" r="34" fill="#9B1D1C"/>
-            <text x="640" y="101" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">AV2</text>
-            <text x="640" y="42" font-size="11" font-weight="800" fill="#9B1D1C" text-anchor="middle">CORTE ACTUAL · 15 DIC</text>
-            <text x="640" y="148" font-size="12.5" font-weight="800" fill="#9B1D1C" text-anchor="middle">Servicios Integrados + IA</text>
-            <text x="640" y="168" font-size="10.5" fill="#626262" text-anchor="middle">135 pruebas locales · Flujo vivo</text>
-            <text x="640" y="184" font-size="10" fill="#626262" text-anchor="middle">Benchmark RAG/CAG · Sprint 11</text>
-
-            <circle cx="890" cy="95" r="28" fill="#FFFFFF" stroke="#626262" stroke-width="2.5" stroke-dasharray="5,3"/>
-            <text x="890" y="100" font-size="13" font-weight="800" fill="#1A1A1A" text-anchor="middle">AV3</text>
-            <text x="890" y="148" font-size="12.5" font-weight="800" fill="#1A1A1A" text-anchor="middle">Cierre V4.0 (20 Dic)</text>
-            <text x="890" y="168" font-size="10.5" fill="#626262" text-anchor="middle">UI restante + Staging</text>
-            <text x="890" y="184" font-size="10" fill="#626262" text-anchor="middle">Aceptación operadores y nube</text>
-          </svg>
-        </div>
-        <div class="grid-4">
-          <div class="kpi-item"><div class="kpi-val green">135</div><div class="kpi-lbl">Pruebas locales verdes</div></div>
-          <div class="kpi-item"><div class="kpi-val blue">6 / 6</div><div class="kpi-lbl">Pasos flujo vertical vivo</div></div>
-          <div class="kpi-item"><div class="kpi-val red">Sprint 11</div><div class="kpi-lbl">Activo (15 – 20 Dic)</div></div>
-          <div class="kpi-item"><div class="kpi-val">0</div><div class="kpi-lbl">Cambios sin aprobar en VPS</div></div>
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> El incremento V4.0 consolida integración verificable entre React, Flask, MariaDB y FastAPI sobre datos sintéticos, manteniendo intacta producción hasta superar staging y aceptación.</span>
-      </div>
-    </article>
-
-    <!-- 2. SCRUM REAL (ROADMAP Y ESTADOS DE SPRINTS) -->
-    <article class="slide" data-slide="2">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Gestión ágil verificada</span>
-          <h2 class="slide-h2">Roadmap Scrum y estado real de sprints en Jira Cloud</h2>
-        </div>
-        <a href="scrum.html" class="btn btn-ghost">Abrir selector de sprints →</a>
-      </div>
-      <div class="slide-visual">
-        <div class="visual-frame" role="button" tabindex="0"
-             data-lightbox-src="diagramas/scrum_roadmap_ti2_ti3.svg"
-             data-lightbox-title="Roadmap Scrum TI2 → TI3 Verificado"
-             data-lightbox-meta="15/12/2026 11:38 COT · Fuente: API Jira Cloud"
-             data-lightbox-desc="Sprint 7 cerrado (12/12 Done, nota SCRUM-44), Sprints 8–10 futuros sin simulación histórica y Sprint 11 activo hasta 20/12/2026.">
-          <img src="diagramas/scrum_roadmap_ti2_ti3.svg" alt="Roadmap de Sprints TI2 y TI3" />
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> Sprint 7 quedó cerrado (<code>closed</code>, nota en <code>SCRUM-44</code>) y Sprint 11 activo (<code>active</code>); Sprints 8–10 permanecen <code>future</code> sin inventar ceremonias históricas. Velocidad <code>Done</code> TI3 = 0 SP bajo DoD estricto.</span>
-      </div>
-    </article>
-
-    <!-- 3. PRODUCT BACKLOG VISUAL (ÉPICA → HU) -->
-    <article class="slide" data-slide="3">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Estructura del alcance</span>
-          <h2 class="slide-h2">Product Backlog V4.0: Jerarquía Épicas → Historias Jira</h2>
-        </div>
-        <a href="trazabilidad.html" class="btn btn-ghost">Filtrar historias →</a>
-      </div>
-      <div class="slide-visual">
-        <div class="epic-tree">
-          <div class="epic-col">
-            <div class="epic-head">EP-07 · SCRUM-49 (28 SP)<br><span style="font-weight:500;font-size:0.7rem;color:#CCCCCC;">Estabilidad, ETL y Dashboard</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-52</strong> Sesiones (5)</span><span class="badge b-testing">Testing</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-53</strong> UTF-8 (5)</span><span class="badge b-testing">Testing</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-54</strong> SPA/Wizard (5)</span><span class="badge b-testing">Testing</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-55</strong> ETL .xlsm (8)</span><span class="badge b-testing">Testing</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-56</strong> Dashboard (5)</span><span class="badge b-testing">Testing</span></div>
-          </div>
-          <div class="epic-col">
-            <div class="epic-head">EP-08 · SCRUM-50 (16 SP)<br><span style="font-weight:500;font-size:0.7rem;color:#CCCCCC;">Activos e Integración Wizard</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-58</strong> Ficha 27 cols (8)</span><span class="badge b-backlog">Backlog</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-60</strong> Wizard &amp; IA (8)</span><span class="badge b-review">Code Rev.</span></div>
-          </div>
-          <div class="epic-col">
-            <div class="epic-head">EP-09 · SCRUM-51 (15 SP)<br><span style="font-weight:500;font-size:0.7rem;color:#CCCCCC;">Riesgos, Auditoría y Reportes</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-57</strong> Matriz 5×5 (5)</span><span class="badge b-review">Code Rev.</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-59</strong> Auditorías (5)</span><span class="badge b-review">Code Rev.</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-61</strong> Reportes (5)</span><span class="badge b-backlog">Backlog</span></div>
-          </div>
-          <div class="epic-col">
-            <div class="epic-head cond">EP-06 · Condicionado (18 SP)<br><span style="font-weight:500;font-size:0.7rem;color:#626262;">Deuda IA y CI/CD Heredada</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-46</strong> RAG 93 (5)</span><span class="badge b-active">Ready</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-47</strong> RAGAS (8)</span><span class="badge b-backlog">Backlog</span></div>
-            <div class="hu-chip"><span><strong>SCRUM-48</strong> CI/GLPI (5)</span><span class="badge b-backlog">Backlog</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> 59 SP Must-Have (28 Testing · 18 Code Review · 13 Backlog) trazan los 30 hallazgos de operadores; los 18 SP de EP-06 permanecen separados como alcance condicionado sin doble conteo.</span>
-      </div>
-    </article>
-
-    <!-- 4. ARQUITECTURA C4 (TOGGLE NIVEL 1 / NIVEL 2) -->
-    <article class="slide" data-slide="4">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Arquitectura de software</span>
-          <h2 class="slide-h2">Modelo C4: Contexto y Contenedores Integrados</h2>
-        </div>
-        <div class="filter-bar">
-          <button type="button" class="filter-btn active" onclick="setSlide4('c4_nivel2_contenedores.svg', this)">Nivel 2: Contenedores</button>
-          <button type="button" class="filter-btn" onclick="setSlide4('c4_nivel1_contexto.svg', this)">Nivel 1: Contexto</button>
-          <button type="button" class="filter-btn" onclick="setSlide4('arquitectura_despliegue.svg', this)">Despliegue</button>
-        </div>
-      </div>
-      <div class="slide-visual">
-        <div class="visual-frame" id="s4Frame" role="button" tabindex="0"
-             data-lightbox-src="diagramas/c4_nivel2_contenedores.svg"
-             data-lightbox-title="Arquitectura C4 — SmartAuditorIA V4.0"
-             data-lightbox-meta="15/12/2026 · Verificada contra repositorios">
-          <img id="s4Img" src="diagramas/c4_nivel2_contenedores.svg" alt="Diagrama C4 SmartAuditorIA" />
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> Separación estricta de fronteras: React 19 SPA ↔ Flask 3.0 Core API (JWT + revocación en BD) ↔ FastAPI Engine (<code>X-API-KEY</code>) sobre MariaDB 10.11 y ChromaDB 0.5.3.</span>
-      </div>
-    </article>
-
-    <!-- 5. PROCESO FUNCIONAL (BPMN 2.0) -->
-    <article class="slide" data-slide="5">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Proceso operativo SGSI</span>
-          <h2 class="slide-h2">Flujo funcional del aplicativo (BPMN 2.0 · AS-IS vs. TO-BE)</h2>
-        </div>
-        <a href="diagramas/proceso_sgsi_operativo_v4.bpmn" target="_blank" rel="noopener" class="btn btn-ghost">Descargar .bpmn ↗</a>
-      </div>
-      <div class="slide-visual">
-        <div class="visual-frame" role="button" tabindex="0"
-             data-lightbox-src="diagramas/bpmn_proceso_sgsi_v4.svg"
-             data-lightbox-title="Proceso Operativo SGSI — BPMN 2.0"
-             data-lightbox-meta="Fuente XML: proceso_sgsi_operativo_v4.bpmn (4 carriles, 27 columnas reales)">
-          <img src="diagramas/bpmn_proceso_sgsi_v4.svg" alt="Proceso operativo SGSI BPMN 2.0" />
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> El modelo representa exclusivamente el proceso operativo SGSI en cuatro carriles y separa explícitamente capacidades implementadas (AS-IS) de aprobaciones futuras del Custodio (TO-BE).</span>
-      </div>
-    </article>
-
-    <!-- 6. INTEGRACIÓN VERTICAL (SECUENCIA) -->
-    <article class="slide" data-slide="6">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Integración de servicios en vivo</span>
-          <h2 class="slide-h2">Secuencia vertical React – Flask – BD – FastAPI Engine</h2>
-        </div>
-        <span class="badge b-done">6/6 pasos verificados</span>
-      </div>
-      <div class="slide-visual">
-        <div class="visual-frame" role="button" tabindex="0"
-             data-lightbox-src="diagramas/secuencia_flujo_vertical.svg"
-             data-lightbox-title="Secuencia Vertical Flask – BD – FastAPI Engine"
-             data-lightbox-meta="15/12/2026 · Commit 1d4546c · vertical_integration_2026_12_15.json">
-          <img src="diagramas/secuencia_flujo_vertical.svg" alt="Secuencia vertical de servicios" />
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> La prueba sin mocks contra Engine en vivo (<code>:18001</code>) descubrió y corrigió un fallo silencioso de contrato en <code>suggest_controls(trd, ley_1712)</code> (commit <code>1d4546c</code>), validando también fallback ante caída (<code>:19999</code>).</span>
-      </div>
-    </article>
-
-    <!-- 7. IA: RAG / CAG / DETERMINÍSTICO -->
-    <article class="slide" data-slide="7">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Componente inteligente</span>
-          <h2 class="slide-h2">Evaluación empírica RAG vs. CAG Autónomo Local (n = 10)</h2>
-        </div>
-        <div class="filter-bar">
-          <button type="button" class="filter-btn active" onclick="setSlide7('benchmark_rag_cag_chart.svg', this)">Benchmark n = 10</button>
-          <button type="button" class="filter-btn" onclick="setSlide7('arquitectura_ia_rag_cag.svg', this)">Arquitectura Híbrida IA</button>
-        </div>
-      </div>
-      <div class="slide-visual">
-        <div class="visual-frame" id="s7Frame" role="button" tabindex="0"
-             data-lightbox-src="diagramas/benchmark_rag_cag_chart.svg"
-             data-lightbox-title="Evaluación Experimental RAG vs. CAG (n = 10)"
-             data-lightbox-meta="15/12/2026 · benchmark_rag_cag_2026_12_15.json · CAG en modo autónomo local">
-          <img id="s7Img" src="diagramas/benchmark_rag_cag_chart.svg" alt="Comparativa experimental RAG vs CAG" />
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> CAG local cubre <strong>93/93 controles</strong> (<code>P@3 = 0,4333</code>, <code>p50 = 1,61 ms</code>) frente a ChromaDB actual (<strong>36/93 = 38,71 %</strong>, <code>P@3 = 0,1667</code>). Defensas Prompt Injection y Evidence Lock verificadas; RAGAS (<code>SCRUM-47</code>) pendiente.</span>
-      </div>
-    </article>
-
-    <!-- 8. PRUEBAS Y CADENA DE VERIFICACIÓN -->
-    <article class="slide" data-slide="8">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Calidad y validación</span>
-          <h2 class="slide-h2">Resultados de las 135 pruebas locales y cadena de verificación</h2>
-        </div>
-        <span class="badge b-done">0 errores · Build limpio</span>
-      </div>
-      <div class="slide-visual">
-        <div class="visual-frame" role="button" tabindex="0"
-             data-lightbox-src="diagramas/pruebas_135_ejecucion_local.svg"
-             data-lightbox-title="Ejecución Local Verificada: 135/135 Pruebas Aprobadas"
-             data-lightbox-meta="15/12/2026 · Pytest (Backend/Engine) y Vitest (Frontend)">
-          <img src="diagramas/pruebas_135_ejecucion_local.svg" alt="Resultados de 135 pruebas automatizadas" />
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> 51 Backend + 35 Engine + 49 Frontend aprobadas localmente en 29 s, incluyendo 500 activos <code>.xlsm</code> sin macros, <code>401 SESSION_REVOKED</code> y <code>403 RBAC</code>. CI remota (<code>SCRUM-48</code>) pendiente.</span>
-      </div>
-    </article>
-
-    <!-- 9. EVIDENCIA JIRA–GITHUB–DOD (CASO TRAZABLE EXTREMO A EXTREMO) -->
-    <article class="slide" data-slide="9">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Trazabilidad extremo a extremo</span>
-          <h2 class="slide-h2">Caso trazable completo: SCRUM-60 (HU-039) Jira → GitHub → DoD</h2>
-        </div>
-        <a href="https://github.com/lejabamo/smartauditoria_backend/commits/feature/ti3-avance2-integracion" target="_blank" rel="noopener" class="btn btn-ghost">Abrir GitHub ↗</a>
-      </div>
-      <div class="slide-visual">
-        <div class="slide-split">
-          <div class="visual-frame" role="button" tabindex="0"
-               data-lightbox-src="assets/github_commits_ti3.png"
-               data-lightbox-title="Commits Atómicos Verificados en GitHub"
-               data-lightbox-meta="15/12/2026 · github.com/lejabamo/smartauditoria_backend">
-            <img src="assets/github_commits_ti3.png" alt="Captura real de commits GitHub" />
-          </div>
-          <div class="visual-frame" role="button" tabindex="0"
-               data-lightbox-src="diagramas/jira_snapshot_sprint11_scrum52_61.svg"
-               data-lightbox-title="Estado Jira Cloud — Sprint 11 y SCRUM-52..61"
-               data-lightbox-meta="15/12/2026 11:38 COT · 32 Remote Web Links activos">
-            <img src="diagramas/jira_snapshot_sprint11_scrum52_61.svg" alt="Estado Jira Cloud Sprint 11" />
-          </div>
-        </div>
-        <div class="trace-chain">
-          <div class="trace-node"><h4>1. Issue Jira</h4><p><code>SCRUM-60</code> (8 SP · Sprint 11 activo) con criterios y 4 Web Links.</p></div>
-          <div class="trace-node"><h4>2. Defecto real</h4><p><code>suggest_controls</code> fallaba en silencio ante <code>trd/ley_1712</code>.</p></div>
-          <div class="trace-node"><h4>3. Smart Commit</h4><p><code>1d4546c</code> alinea firma e inyecta <code>service_origin</code>.</p></div>
-          <div class="trace-node"><h4>4. Evidencia viva</h4><p>6/6 pasos OK (<code>18,37 ms</code>) en JSON reproducible.</p></div>
-          <div class="trace-node"><h4>5. Control DoD</h4><p>Permanece en <strong>Code Review</strong> (no Done) hasta cerrar UI pasos 1–6.</p></div>
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Conclusión técnica:</strong> Todas las 10 historias TI3 cuentan con trazabilidad bidireccional Jira ↔ GitHub (1 comentario consolidado sin duplicados y 32 Web Links activos).</span>
-      </div>
-    </article>
-
-    <!-- 10. ESTADO REAL, LIMITACIONES Y PRÓXIMOS INCREMENTOS -->
-    <article class="slide" data-slide="10">
-      <div class="slide-top">
-        <div>
-          <span class="slide-kicker">Cierre y hoja de ruta</span>
-          <h2 class="slide-h2">Estado real, limitaciones y próximos incrementos hacia V4.0</h2>
-        </div>
-        <span class="badge b-active">Sprint 11 hasta 20 Dic</span>
-      </div>
-      <div class="slide-visual">
-        <div class="closing-grid">
-          <div class="closing-col" style="border-top:3px solid var(--ink-900);">
-            <h3 style="color:var(--ink-900);">✓ Verificado en este avance</h3>
-            <ul>
-              <li>135 pruebas locales verdes y build limpio.</li>
-              <li>Flujo vertical vivo Flask ↔ Engine ↔ BD + fallback.</li>
-              <li>ETL <code>.xlsm</code> 27 cabeceras (500 filas sin macros).</li>
-              <li>Sesiones revocables, UTF-8, RBAC auditorías y tabla 5×5.</li>
-              <li>Regularización Jira: Sprint 7 cerrado, Sprint 11 activo.</li>
-            </ul>
-          </div>
-          <div class="closing-col" style="border-top:3px dashed var(--ink-600);">
-            <h3 style="color:var(--ink-900);">△ Limitaciones explícitas</h3>
-            <ul>
-              <li>ChromaDB cubre 36/93 controles (38,71 %) con modelo anglófono.</li>
-              <li>RAGAS (<code>SCRUM-47</code>) y CI remota (<code>SCRUM-48</code>) pendientes.</li>
-              <li>Discrepancia SQL/ORM en tabla de probabilidad.</li>
-              <li>Ninguna HU TI3 marcada <code>Done</code> sin validación operativa.</li>
-              <li>Confluence no aprovisionado (docs listos en GitHub).</li>
-            </ul>
-          </div>
-          <div class="closing-col" style="border-top:3px solid var(--uv-red);">
-            <h3 style="color:var(--uv-red);">→ Próximos incrementos (Avance 3)</h3>
-            <ul>
-              <li>Cerrar UI de <code>SCRUM-55..61</code> (matriz 5×5, modales, Wizard, ficha 27 cols).</li>
-              <li>Migración Alembic unificada y staging Docker con datos sintéticos.</li>
-              <li>Estabilizar <code>ci.yml</code> remota y ejecutar pruebas con operadores.</li>
-              <li>Re-indexación 93/93 multilingüe (<code>SCRUM-46</code>) y suite RAGAS (<code>SCRUM-47</code>).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="takeaway">
-        <span><strong>Siguiente paso en vivo:</strong> Recorrido directo por Jira Cloud, commits en GitHub y evidencias del portal interactivo.</span>
-        <a href="index.html#evidencias" class="btn btn-primary" style="padding:0.4rem 0.9rem;font-size:0.78rem;">Ir a galería de evidencias →</a>
-      </div>
-    </article>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span><strong>SmartAuditorIA V4.0</strong> · Segundo avance de Trabajo Integrador III · Docente TI3: Luis Yovany Romo Portilla · Universidad del Valle</span>
-      <span>Teclado: ← / → cambiar vista · F pantalla completa · ESC cerrar ampliación</span>
-    </div>
-  </footer>
+    </nav>
+  </div>
 
   <script src="assets/portal.js"></script>
   <script>
@@ -593,13 +710,13 @@
       var box = document.getElementById('slidePills');
       box.innerHTML = '';
       for (var i = 1; i <= totalSlides; i++) {
-        (function(num) {
+        (function(n) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.className = 'slide-pill' + (num === currentSlide ? ' active' : '');
-          b.textContent = String(num);
-          b.setAttribute('aria-label', 'Ir a vista ' + num);
-          b.onclick = function() { goToSlide(num); };
+          b.className = 'slide-pill' + (n === currentSlide ? ' active' : '');
+          b.textContent = String(n);
+          b.setAttribute('aria-label', 'Ir a diapositiva ' + n);
+          b.onclick = function() { goToSlide(n); };
           box.appendChild(b);
         })(i);
       }
@@ -607,46 +724,69 @@
 
     function updateDeck() {
       document.querySelectorAll('.slide').forEach(function(s) {
-        var n = parseInt(s.getAttribute('data-slide'), 10);
-        s.classList.toggle('active', n === currentSlide);
+        s.classList.toggle('active', parseInt(s.getAttribute('data-slide'), 10) === currentSlide);
       });
       var pills = document.querySelectorAll('.slide-pill');
-      for (var j = 0; j < pills.length; j++) {
-        pills[j].classList.toggle('active', (j + 1) === currentSlide);
-      }
+      for (var j = 0; j < pills.length; j++) pills[j].classList.toggle('active', (j + 1) === currentSlide);
       document.getElementById('btnPrev').disabled = (currentSlide === 1);
       document.getElementById('btnNext').disabled = (currentSlide === totalSlides);
     }
 
-    function goToSlide(n) {
-      if (n >= 1 && n <= totalSlides) { currentSlide = n; updateDeck(); }
-    }
+    function goToSlide(n) { if (n >= 1 && n <= totalSlides) { currentSlide = n; updateDeck(); } }
     function nextSlide() { goToSlide(currentSlide + 1); }
     function prevSlide() { goToSlide(currentSlide - 1); }
 
     function toggleFullScreen() {
+      var btn = document.getElementById('btnFs');
       if (!document.fullscreenElement) {
-        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().then(function() { btn.textContent = 'Salir (ESC)'; }).catch(function(){});
+        }
       } else if (document.exitFullscreen) {
-        document.exitFullscreen();
+        document.exitFullscreen().then(function() { btn.textContent = 'Pantalla completa'; }).catch(function(){});
       }
     }
+    document.addEventListener('fullscreenchange', function() {
+      var btn = document.getElementById('btnFs');
+      if (btn) btn.textContent = document.fullscreenElement ? 'Salir (ESC)' : 'Pantalla completa';
+    });
 
-    function setSlide4(file, btn) {
+    function setS4(file, btn) {
       btn.parentNode.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
       var src = 'diagramas/' + file;
       document.getElementById('s4Img').src = src;
-      document.getElementById('s4Frame').setAttribute('data-lightbox-src', src);
+      document.getElementById('s4Stage').setAttribute('data-lightbox-src', src);
     }
-
-    function setSlide7(file, btn) {
+    function setS7(file, btn) {
       btn.parentNode.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
       var src = 'diagramas/' + file;
       document.getElementById('s7Img').src = src;
-      document.getElementById('s7Frame').setAttribute('data-lightbox-src', src);
+      document.getElementById('s7Stage').setAttribute('data-lightbox-src', src);
     }
+
+    // Slide 3: selección interactiva de HU -> enlaces directos a Jira y GitHub
+    document.querySelectorAll('.hu-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.hu-btn').forEach(function(x) { x.classList.remove('selected'); });
+        this.classList.add('selected');
+        var hu = this.getAttribute('data-hu');
+        var sha = this.getAttribute('data-sha');
+        var git = this.getAttribute('data-git');
+        var note = this.getAttribute('data-note');
+        var jBtn = document.getElementById('s3JiraBtn');
+        jBtn.href = 'https://smartauditoria.atlassian.net/browse/' + hu;
+        jBtn.textContent = 'Abrir ' + hu + ' en Jira';
+        var gBtn = document.getElementById('s3GitBtn');
+        if (sha && git) {
+          gBtn.href = git; gBtn.textContent = 'Commit ' + sha + ''; gBtn.style.display = 'inline-flex';
+        } else {
+          gBtn.style.display = 'none';
+        }
+        document.getElementById('s3Note').innerHTML = '<strong>Selección actual:</strong> ' + note;
+      });
+    });
 
     document.addEventListener('keydown', function(e) {
       var lb = document.getElementById('saLightbox');

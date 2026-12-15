@@ -35,7 +35,7 @@
   <rect x="45" y="152" width="890" height="68" rx="6" fill="#F7F7F7" stroke="#CCCCCC"/>
   <text x="60" y="169" font-size="9.5" font-weight="800" fill="#065F46">Caso A: Usuario pulsa "Continuar sesión"</text>
   <line x1="297" y1="186" x2="690" y2="186" stroke="#1A1A1A" stroke-width="1.7" marker-end="url(#ar)"/>
-  <text x="495" y="180" text-anchor="middle" font-size="9" fill="#065F46">POST /api/auth/refresh-session → Extiende fecha_expiracion en BD</text>
+  <text x="495" y="180" text-anchor="middle" font-size="9" fill="#065F46">POST /api/auth/refresh-session a Extiende fecha_expiracion en BD</text>
   <line x1="695" y1="206" x2="302" y2="206" stroke="#1A1A1A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
   <text x="495" y="201" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1A1A">200 OK + nuevo token JWT</text>
 

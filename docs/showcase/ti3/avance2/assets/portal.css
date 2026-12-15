@@ -517,36 +517,44 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   background: var(--surface);
   color: var(--ink-900);
 }
+.inline-ext { display: inline-flex; align-items: center; gap: 0.28rem; }
+.badge::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+}
 .b-active {
   background: var(--uv-red-soft);
   color: var(--uv-red);
   border-color: var(--uv-red);
 }
-.b-active::before { content: "●"; font-size: 0.6rem; }
+.b-active::before { border-radius: 50%; background: var(--uv-red); }
 .b-done, .b-closed {
   background: var(--ink-900);
   color: #FFFFFF;
   border-color: var(--ink-900);
 }
-.b-done::before, .b-closed::before { content: "✓"; font-size: 0.68rem; }
+.b-done::before, .b-closed::before { border-radius: 1px; background: #FFFFFF; }
 .b-testing {
   background: var(--bg);
   color: var(--ink-900);
   border-color: var(--ink-900);
 }
-.b-testing::before { content: "◐"; font-size: 0.7rem; }
+.b-testing::before { width: 6px; height: 6px; background: var(--ink-900); transform: rotate(45deg); }
 .b-review {
   background: var(--surface);
   color: var(--ink-900);
   border: 1px dashed var(--ink-600);
 }
-.b-review::before { content: "◒"; font-size: 0.7rem; }
+.b-review::before { border: 1.5px solid var(--ink-900); background: transparent; border-radius: 1px; }
 .b-backlog {
   background: var(--surface);
   color: var(--ink-600);
   border-color: var(--border-strong);
 }
-.b-backlog::before { content: "○"; font-size: 0.68rem; }
+.b-backlog::before { border-radius: 50%; border: 1.5px solid var(--ink-600); background: transparent; }
 
 /* Tarjetas y grillas */
 .card {

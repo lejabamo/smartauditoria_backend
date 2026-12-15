@@ -68,7 +68,7 @@
   <rect x="65" y="398" width="855" height="62" rx="8" fill="#FAF5F5" stroke="#DFBDBD" stroke-width="1.5"/>
   <text x="85" y="416" font-size="10" font-weight="800" fill="#9B1D1C">5. Prueba de Contingencia — Motor IA Inaccesible (Puerto :19999)</text>
   <line x1="370" y1="432" x2="857" y2="432" stroke="#9B1D1C" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#se)"/>
-  <text x="615" y="427" text-anchor="middle" font-size="9" fill="#9B1D1C">Connection refused → RAGClientV2 activa Fallback Local</text>
+  <text x="615" y="427" text-anchor="middle" font-size="9" fill="#9B1D1C">Connection refused a RAGClientV2 activa Fallback Local</text>
   <line x1="370" y1="450" x2="130" y2="450" stroke="#1A1A1A" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sr)"/>
   <text x="248" y="445" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1A1A">200 OK • A.5.15, A.8.24, A.5.12 (sin error 500)</text>
 </svg>

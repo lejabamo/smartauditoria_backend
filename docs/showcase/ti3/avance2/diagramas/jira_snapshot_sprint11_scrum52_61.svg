@@ -41,7 +41,7 @@
 
   <rect x="828" y="72" width="192" height="56" rx="8" fill="#FAF5F5" stroke="#9B1D1C" stroke-width="1.8"/>
   <text x="840" y="92" class="h" style="fill:#9B1D1C;">Sprint 11 (ID 148) · ACTIVO</text>
-  <text x="840" y="108" class="t">15/12 11:38 → 20/12/2026</text>
+  <text x="840" y="108" class="t">15/12 11:38 a 20/12/2026</text>
   <text x="840" y="121" class="t">SCRUM-59, 60 (13 SP)</text>
 
   <!-- Columna 1: Backlog (13 SP) -->

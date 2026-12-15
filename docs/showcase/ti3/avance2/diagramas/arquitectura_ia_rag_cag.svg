@@ -67,7 +67,7 @@
   <text x="832" y="160" class="h" text-anchor="middle" style="font-size:10.5px;">Modo LLM Opcional (Gemini 2.0 Flash)</text>
   <text x="832" y="176" class="ts" text-anchor="middle">Solo si GEMINI_API_KEY activa</text>
   <text x="832" y="191" class="ts" text-anchor="middle">System Instruction precargada (CAG)</text>
-  <text x="832" y="206" class="ts" text-anchor="middle">Si error/timeout → Fallback Determinístico</text>
+  <text x="832" y="206" class="ts" text-anchor="middle">Si error/timeout a Fallback Determinístico</text>
 
   <path d="M 398 183 L 424 183" class="arr"/>
   <path d="M 672 183 L 698 183" class="arr-dash"/>
@@ -80,7 +80,7 @@
   <text x="280" y="310" class="h" text-anchor="middle" style="font-size:10px;">1. Sanitizer</text>
   <text x="280" y="326" class="ts" text-anchor="middle">Blue Team</text>
   <text x="280" y="341" class="ts" text-anchor="middle">9 patrones</text>
-  <text x="280" y="356" class="ts" text-anchor="middle">Prompt Inj.→</text>
+  <text x="280" y="356" class="ts" text-anchor="middle">Prompt Inj. a </text>
   <text x="280" y="370" class="ts" text-anchor="middle" style="fill:#9B1D1C;font-weight:700;">ATACADO</text>
 
   <rect x="352" y="290" width="124" height="94" class="box"/>
@@ -94,7 +94,7 @@
   <text x="548" y="310" class="h" text-anchor="middle" style="font-size:10px;">3. HardFilter</text>
   <text x="548" y="326" class="ts" text-anchor="middle">Dominios de</text>
   <text x="548" y="341" class="ts" text-anchor="middle">control válidos</text>
-  <text x="548" y="356" class="ts" text-anchor="middle">Si vacío →</text>
+  <text x="548" y="356" class="ts" text-anchor="middle">Si vacío  a </text>
   <text x="548" y="370" class="ts" text-anchor="middle" style="font-weight:700;">Evidence Lock</text>
 
   <rect x="620" y="290" width="110" height="94" class="box"/>

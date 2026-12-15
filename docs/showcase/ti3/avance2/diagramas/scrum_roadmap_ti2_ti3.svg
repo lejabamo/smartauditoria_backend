@@ -31,7 +31,7 @@
   <rect class="bg" width="980" height="350"/>
 
   <rect x="0" y="0" width="980" height="44" fill="#1A1A1A"/>
-  <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 12. Evolución Scrum TI2 → TI3 y Estado Real de Historias al Corte 15/12/2026 (Fuente: Jira Cloud API)</text>
+  <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 12. Evolución Scrum TI2 a TI3 y Estado Real de Historias al Corte 15/12/2026 (Fuente: Jira Cloud API)</text>
 
   <!-- Línea base TI2 -->
   <rect x="20" y="64" width="206" height="170" class="box-green"/>
@@ -83,7 +83,7 @@
   <rect x="788" y="64" width="172" height="170" class="box-red"/>
   <rect x="788" y="64" width="172" height="28" fill="#9B1D1C" rx="6"/>
   <text x="874" y="83" class="h-w" text-anchor="middle">Sprint 11 (ID 148)</text>
-  <text x="800" y="108" class="ts">active · 15/12→20/12</text>
+  <text x="800" y="108" class="ts">active · 15/12 a 20/12</text>
   <text x="800" y="126" class="h">13 SP Must-Have</text>
   <text x="800" y="146" class="ts">• SCRUM-59 (5): Code Rev.</text>
   <text x="800" y="164" class="ts">• SCRUM-60 (8): Code Rev.</text>

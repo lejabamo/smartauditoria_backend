@@ -45,7 +45,7 @@
   <rect x="30" y="154" width="222" height="60" class="box"/>
   <text x="38" y="170" class="h" style="font-size:10.5px;">usuarios_auth (10 cols)</text>
   <text x="38" y="185" class="ts">PK id_usuario_auth · email (UQ)</text>
-  <text x="38" y="198" class="ts">FK id_rol → roles_auth · FK id_usuario_sistema</text>
+  <text x="38" y="198" class="ts">FK id_rol a roles_auth · FK id_usuario_sistema</text>
   <text x="38" y="210" class="ts">password_hash (bcrypt) · activo</text>
 
   <rect x="30" y="224" width="222" height="58" class="box"/>
@@ -65,7 +65,7 @@
   <rect x="296" y="156" width="232" height="68" class="box"/>
   <text x="304" y="172" class="h" style="font-size:10.5px;">activos (44 cols — Núcleo SGSI)</text>
   <text x="304" y="187" class="ts">PK ID_Activo · Nombre · Tipo_Activo · CIA</text>
-  <text x="304" y="200" class="ts">FK ID_Propietario, ID_Custodio → usuarios_sistema</text>
+  <text x="304" y="200" class="ts">FK ID_Propietario, ID_Custodio a usuarios_sistema</text>
   <text x="304" y="213" class="ts">TRD, Ley 1712, ICCN, macroproceso, criticidad</text>
 
   <rect x="296" y="234" width="232" height="48" class="box"/>
@@ -83,13 +83,13 @@
 
   <rect x="784" y="90" width="226" height="56" class="box"/>
   <text x="792" y="106" class="h" style="font-size:10.5px;">riesgo_activo (8 cols — N:M)</text>
-  <text x="792" y="121" class="ts">PK id · FK id_riesgo → riesgos</text>
-  <text x="792" y="134" class="ts">FK ID_Activo → activos</text>
+  <text x="792" y="121" class="ts">PK id · FK id_riesgo a riesgos</text>
+  <text x="792" y="134" class="ts">FK ID_Activo a activos</text>
 
   <rect x="572" y="158" width="438" height="84" class="box-red"/>
   <text x="582" y="175" class="h" style="font-size:11px;">evaluacion_riesgo_activo (17 cols · 10 FKs · Persistencia Wizard &amp; IA)</text>
   <text x="582" y="191" class="ts">PK ID_Evaluacion · FK ID_Riesgo · FK ID_Activo · FK id_evaluador_inherente / _residual</text>
-  <text x="582" y="205" class="ts">FKs prob/imp/nivel inherente &amp; residual → niveles_probabilidad, niveles_impacto, nivelesriesgo</text>
+  <text x="582" y="205" class="ts">FKs prob/imp/nivel inherente &amp; residual a niveles_probabilidad, niveles_impacto, nivelesriesgo</text>
   <text x="582" y="219" class="ts">Justificaciones + controles_aplicados (JSON) + estrategia_tratamiento / plan_accion (JSON)</text>
   <text x="582" y="233" class="ts" style="fill:#9B1D1C;">* Brecha documentada: SQL crudo usa nivelesprobabilidad vs ORM niveles_probabilidad</text>
 
@@ -118,7 +118,7 @@
   <rect x="34" y="392" width="222" height="128" class="box"/>
   <text x="44" y="410" class="h" style="font-size:10.5px;">auditorias (11 cols)</text>
   <text x="44" y="426" class="ts">PK id_auditoria</text>
-  <text x="44" y="440" class="ts">FK id_auditor_responsable → usuarios_sistema</text>
+  <text x="44" y="440" class="ts">FK id_auditor_responsable a usuarios_sistema</text>
   <text x="44" y="454" class="ts">nombre · norma_referencia · alcance</text>
   <text x="44" y="468" class="ts">estado (Planificada/En Curso/Finalizada)</text>
   <text x="44" y="482" class="ts">API REST GET/PUT + RBAC (SCRUM-59)</text>
@@ -126,7 +126,7 @@
   <rect x="284" y="392" width="222" height="128" class="box"/>
   <text x="294" y="410" class="h" style="font-size:10.5px;">hallazgos_auditoria (9 cols)</text>
   <text x="294" y="426" class="ts">PK id_hallazgo</text>
-  <text x="294" y="440" class="ts">FK id_auditoria → auditorias (1:N)</text>
+  <text x="294" y="440" class="ts">FK id_auditoria a auditorias (1:N)</text>
   <text x="294" y="454" class="ts">tipo (NC Mayor/Menor/Oportunidad)</text>
   <text x="294" y="468" class="ts">clausula_iso · descripcion · estado</text>
   <text x="294" y="482" class="ts">fecha_deteccion</text>
@@ -134,7 +134,7 @@
   <rect x="534" y="392" width="222" height="128" class="box"/>
   <text x="544" y="410" class="h" style="font-size:10.5px;">planes_accion_correccion (8 cols)</text>
   <text x="544" y="426" class="ts">PK id_plan</text>
-  <text x="544" y="440" class="ts">FK id_hallazgo → hallazgos_auditoria</text>
+  <text x="544" y="440" class="ts">FK id_hallazgo a hallazgos_auditoria</text>
   <text x="544" y="454" class="ts">accion_correctiva · responsable</text>
   <text x="544" y="468" class="ts">fecha_compromiso · avance_pct</text>
   <text x="544" y="482" class="ts">estado_cierre</text>
@@ -142,7 +142,7 @@
   <rect x="784" y="392" width="222" height="128" class="box"/>
   <text x="794" y="410" class="h" style="font-size:10.5px;">documentos_adjuntos (12 cols)</text>
   <text x="794" y="426" class="ts">PK id_documento</text>
-  <text x="794" y="440" class="ts">FK subido_por → usuarios_auth</text>
+  <text x="794" y="440" class="ts">FK subido_por a usuarios_auth</text>
   <text x="794" y="454" class="ts">entidad_tipo · entidad_id (polimórfica)</text>
   <text x="794" y="468" class="ts">nombre_archivo · hash/ruta · mime_type</text>
   <text x="794" y="482" class="ts">Evidencia auditable SGSI</text>

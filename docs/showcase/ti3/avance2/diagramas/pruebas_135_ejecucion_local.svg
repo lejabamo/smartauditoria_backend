@@ -41,11 +41,11 @@
   <rect x="24" y="192" width="952" height="184" class="box"/>
   <text x="38" y="216" class="lbl">Recorrido de Integración Vertical Vivo — test_vertical_service_integration.py (evidencias/vertical_integration_2026_12_15.json)</text>
   <text x="38" y="242" class="ok">[PASS 1/6]</text><text x="122" y="242" class="term">Engine Health (200 RAG-Certified v1.0.0) &amp; Security Barrier sin X-API-KEY (403 Forbidden)</text>
-  <text x="38" y="264" class="ok">[PASS 2/6]</text><text x="122" y="264" class="term">POST /api/activos/ (JWT Bearer) → 201 Created · activo_id=1 · 6.83 ms</text>
-  <text x="38" y="286" class="ok">[PASS 3/6]</text><text x="122" y="286" class="term">POST /api/copilot/evaluate-risk → FastAPI :18001 → 200 OK · Nivel ALTO · 4 chips · 11.49 ms</text>
-  <text x="38" y="308" class="ok">[PASS 4/6]</text><text x="122" y="308" class="term">POST /api/copilot/suggest-controls (trd, ley_1712) → A.8.11, A.5.15, A.5.18, A.8.2 · service_origin=cag</text>
-  <text x="38" y="330" class="ok">[PASS 5/6]</text><text x="122" y="330" class="term">POST /evaluar + /guardar-tratamiento → 201 Created · Inherente=3 → Residual=2 · 4.93 ms</text>
-  <text x="38" y="352" class="ok">[PASS 6/6]</text><text x="122" y="352" class="term">Contingencia Engine caído (:19999) → Fallback local controlado HTTP 200 (A.5.15, A.8.24, A.5.12)</text>
+  <text x="38" y="264" class="ok">[PASS 2/6]</text><text x="122" y="264" class="term">POST /api/activos/ (JWT Bearer) a 201 Created · activo_id=1 · 6.83 ms</text>
+  <text x="38" y="286" class="ok">[PASS 3/6]</text><text x="122" y="286" class="term">POST /api/copilot/evaluate-risk a FastAPI :18001 a 200 OK · Nivel ALTO · 4 chips · 11.49 ms</text>
+  <text x="38" y="308" class="ok">[PASS 4/6]</text><text x="122" y="308" class="term">POST /api/copilot/suggest-controls (trd, ley_1712) a A.8.11, A.5.15, A.5.18, A.8.2 · service_origin=cag</text>
+  <text x="38" y="330" class="ok">[PASS 5/6]</text><text x="122" y="330" class="term">POST /evaluar + /guardar-tratamiento a 201 Created · Inherente=3 a Residual=2 · 4.93 ms</text>
+  <text x="38" y="352" class="ok">[PASS 6/6]</text><text x="122" y="352" class="term">Contingencia Engine caído (:19999) a Fallback local controlado HTTP 200 (A.5.15, A.8.24, A.5.12)</text>
 
   <!-- Nota de límites reales -->
   <rect x="24" y="392" width="952" height="48" rx="8" fill="#2E2E2E" stroke="#454545"/>

@@ -68,11 +68,11 @@
 
   <rect x="748" y="66" width="118" height="46" class="box-amber"/>
   <text x="807" y="84" class="h" text-anchor="middle" style="font-size:9.5px;">6a. Plan de Acción</text>
-  <text x="807" y="99" class="ts" text-anchor="middle">Sí → Mitigar</text>
+  <text x="807" y="99" class="ts" text-anchor="middle">Sí: Mitigar</text>
 
   <rect x="748" y="124" width="118" height="46" class="box-green"/>
   <text x="807" y="142" class="h" text-anchor="middle" style="font-size:9.5px;">6b. Aceptación</text>
-  <text x="807" y="157" class="ts" text-anchor="middle">No → Justificar</text>
+  <text x="807" y="157" class="ts" text-anchor="middle">No: Justificar</text>
 
   <rect x="892" y="84" width="116" height="68" class="box-blue"/>
   <text x="950" y="104" class="h" text-anchor="middle" style="font-size:10px;">7. Consolidar y</text>
@@ -111,27 +111,27 @@
   <text x="39" y="333" class="h" style="fill:#1A1A1A;font-size:10px;" transform="rotate(-90 39 333)" text-anchor="middle">Servicios TI</text>
 
   <rect x="74" y="294" width="150" height="74" class="box"/>
-  <text x="149" y="314" class="h" text-anchor="middle" style="font-size:10px;">⚙ Validar Sesión JWT</text>
+  <text x="149" y="314" class="h" text-anchor="middle" style="font-size:10px;">[Servicio] Validar Sesión JWT</text>
   <text x="149" y="330" class="ts" text-anchor="middle">@require_auth + BD</text>
   <text x="149" y="345" class="ts" text-anchor="middle">HU-031 [Testing]</text>
 
   <rect x="242" y="294" width="166" height="74" class="box"/>
-  <text x="325" y="314" class="h" text-anchor="middle" style="font-size:10px;">⚙ Parser ETL .xlsm</text>
+  <text x="325" y="314" class="h" text-anchor="middle" style="font-size:10px;">[Servicio] Parser ETL .xlsm</text>
   <text x="325" y="330" class="ts" text-anchor="middle">27 cols · sin macros</text>
   <text x="325" y="345" class="ts" text-anchor="middle">HU-034 [Testing]</text>
 
   <rect x="426" y="294" width="180" height="74" class="box-red"/>
-  <text x="516" y="314" class="h" text-anchor="middle" style="font-size:10px;">⚙ Motor IA CAG / RAG</text>
+  <text x="516" y="314" class="h" text-anchor="middle" style="font-size:10px;">[Servicio] Motor IA CAG / RAG</text>
   <text x="516" y="330" class="ts" text-anchor="middle">93 controles ISO + Fallback</text>
   <text x="516" y="345" class="ts" text-anchor="middle">HU-039 [Probado en vivo]</text>
 
   <rect x="624" y="294" width="168" height="74" class="box"/>
-  <text x="708" y="314" class="h" text-anchor="middle" style="font-size:10px;">⚙ Matriz DAFP V7 5×5</text>
+  <text x="708" y="314" class="h" text-anchor="middle" style="font-size:10px;">[Servicio] Matriz DAFP V7 5×5</text>
   <text x="708" y="330" class="ts" text-anchor="middle">riskMatrixDafp.ts (4 zonas)</text>
   <text x="708" y="345" class="ts" text-anchor="middle">HU-036 [Code Review]</text>
 
   <rect x="810" y="294" width="198" height="74" class="box-green"/>
-  <text x="909" y="314" class="h" text-anchor="middle" style="font-size:10px;">⚙ Persistencia Relacional</text>
+  <text x="909" y="314" class="h" text-anchor="middle" style="font-size:10px;">[Servicio] Persistencia Relacional</text>
   <text x="909" y="330" class="ts" text-anchor="middle">evaluacion_riesgo_activo + JSON</text>
   <text x="909" y="345" class="ts" text-anchor="middle">SQLAlchemy [AS-IS Verificado]</text>
 

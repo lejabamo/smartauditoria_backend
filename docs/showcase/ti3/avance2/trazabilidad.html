@@ -3,11 +3,220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trazabilidad y Matriz DoD — SmartAuditorIA V4.0</title>
+  <title>Trazabilidad Integral (Sprints 1 a 11) — SmartAuditorIA V4.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/portal.css" />
-  
+  <style>
+
+    .inline-ext { display: inline-flex; align-items: center; gap: 0.28rem; }
+    .split-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.92fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .split-workspace > * { min-width: 0; }
+    .detail-sticky {
+      position: sticky;
+      top: 5.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--uv-red);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.25rem;
+    }
+    .detail-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--uv-red);
+      margin-bottom: 0.25rem;
+    }
+    .detail-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.3;
+      margin-bottom: 0.65rem;
+    }
+    .detail-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+    .detail-block {
+      border-top: 1px solid var(--border);
+      padding-top: 0.7rem;
+      margin-top: 0.7rem;
+    }
+    .detail-block-lbl {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-600);
+      margin-bottom: 0.25rem;
+    }
+    .detail-block p { font-size: 0.81rem; color: var(--ink-800); line-height: 1.48; }
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.95rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    .controls-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .select-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      flex: 1;
+    }
+    .ctrl-select, .ctrl-input {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.42rem 0.68rem;
+      font-size: 0.8rem;
+      font-family: inherit;
+      color: var(--ink-900);
+    }
+    .search-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 0.65rem;
+      color: var(--ink-600);
+      pointer-events: none;
+    }
+    .search-wrap .ctrl-input { width: 100%; padding-left: 2rem; }
+    tr.story-row { cursor: pointer; transition: background 0.1s; }
+    tr.story-row.selected td { background: var(--uv-red-soft); }
+    tr.story-row.selected td:first-child { box-shadow: inset 3px 0 0 var(--uv-red); }
+    .tag-phase {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 0.12rem 0.44rem;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-900);
+    }
+    .tag-phase.ti3 { border-color: var(--uv-red); color: var(--uv-red); background: var(--uv-red-soft); }
+    .tag-phase.cond { border-style: dashed; color: var(--ink-600); background: var(--surface); }
+    .tag-acc {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-600);
+      margin-top: 0.22rem;
+    }
+    .tag-acc.partial { color: var(--uv-red); font-weight: 700; }
+    .kpi-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .sprint-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1.15rem;
+    }
+    .sprint-node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.75rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .sprint-node:hover { border-color: var(--ink-900); background: var(--bg); }
+    .sprint-node.selected {
+      border-color: var(--uv-red);
+      border-width: 1.5px;
+      background: var(--uv-red-soft);
+    }
+    .sprint-node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .sprint-node-sub {
+      font-size: 0.69rem;
+      color: var(--ink-600);
+      line-height: 1.3;
+    }
+    .sprint-node-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-700);
+      margin-top: 0.15rem;
+    }
+    .notice-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink-900);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.8rem;
+      color: var(--ink-700);
+      margin-bottom: 1.15rem;
+    }
+    .notice-box strong { color: var(--ink-900); }
+    .notice-box.red { border-left-color: var(--uv-red); background: var(--uv-red-soft); }
+    .toast-copy {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--uv-red);
+      margin-left: 0.4rem;
+    }
+    @media (max-width: 1020px) {
+      .split-workspace { grid-template-columns: minmax(0, 1fr); }
+      .detail-sticky { position: static; }
+      .kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .kpi-4 { grid-template-columns: minmax(0, 1fr); }
+      .sprint-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+  </style>
 </head>
 <body>
   <div class="top-bar">
@@ -19,8 +228,8 @@
       <div class="top-bar-links">
         <a href="../avance1/index.html">Avance 1</a>
         <a href="../../index.html" class="hist-link">Portal TI2 (Histórico)</a>
-        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud ↗</a>
-        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener" class="inline-ext">Jira Cloud <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener" class="inline-ext">GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
       </div>
     </div>
   </div>
@@ -35,89 +244,138 @@
         </div>
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
-        <a href="index.html" class="">Inicio</a>
-        <a href="presentacion.html" class="">Presentación</a>
-        <a href="integracion_ia.html" class="">Arquitectura e IA</a>
+        <a href="index.html">Inicio</a>
+        <a href="presentacion.html">Presentación</a>
+        <a href="integracion_ia.html">Arquitectura e IA</a>
         <a href="trazabilidad.html" class="active">Trazabilidad</a>
-        <a href="scrum.html" class="">Scrum y Sprints</a>
+        <a href="scrum.html">Scrum y Sprints</a>
       </nav>
     </div>
   </header>
-
 
 <main class="page-container">
   <section class="section-block">
     <div class="section-head">
       <div>
-        <span class="section-kicker">Matriz interactiva Jira – GitHub – Pruebas – DoD</span>
-        <h2 class="section-title">Trazabilidad completa de historias TI3</h2>
-        <p class="section-sub">Filtre por épica o estado real en Jira y abra el panel de criterios de aceptación, pruebas ejecutadas y pendientes DoD de cualquier historia.</p>
+        <span class="section-kicker">Trazabilidad histórica completa TI2 y TI3 · Jira Cloud, GitHub y DoD</span>
+        <h2 class="section-title">Explorador integral de historias (Sprints 1 a 11)</h2>
+        <p class="section-sub">Recorrido verificado de las 47 historias y tareas únicas del proyecto (266 SP totales sin doble conteo por arrastres), separando el estado histórico Done de TI2 del criterio estricto DoD exigido en TI3.</p>
       </div>
-      <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.8rem;">Abrir matriz Markdown en GitHub ↗</a>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <a href="scrum.html" class="btn btn-secondary" style="font-size:0.8rem;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Ver línea de tiempo Scrum</a>
+        <a href="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.8rem;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Matriz Markdown <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
     </div>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <div>
-          <div style="font-size:0.72rem;font-weight:700;color:var(--ink-500);margin-bottom:0.35rem;">FILTRAR POR ÉPICA</div>
-          <div class="filter-bar" id="epicFilters">
-            <button type="button" class="filter-btn active" data-f-epic="all">Todas</button>
-            <button type="button" class="filter-btn" data-f-epic="EP-07">EP-07 · SCRUM-49</button>
-            <button type="button" class="filter-btn" data-f-epic="EP-08">EP-08 · SCRUM-50</button>
-            <button type="button" class="filter-btn" data-f-epic="EP-09">EP-09 · SCRUM-51</button>
-            <button type="button" class="filter-btn" data-f-epic="EP-06">EP-06 · Condicionado</button>
-          </div>
+    <div class="kpi-4">
+      <div class="kpi-item">
+        <div class="kpi-val">47 ítems · 266 SP</div>
+        <div class="kpi-lbl">Recorrido único Sprints 1 a 11</div>
+        <div class="kpi-meta">9 épicas · 13 contenedores Sprint Jira · 0 SP duplicados</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">189 SP Done (TI2)</div>
+        <div class="kpi-lbl">136 SP aceptados · 53 SP parciales</div>
+        <div class="kpi-meta">8 ítems TI2 con aceptación parcial auditada (no equivalen a cierre total)</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val red">59 SP TI3 · 0 Done</div>
+        <div class="kpi-lbl">28 Testing · 18 Review · 13 Backlog</div>
+        <div class="kpi-meta">Ninguna HU TI3 declarada Done sin validación de operadores</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">18 SP Condicionados</div>
+        <div class="kpi-lbl">EP-06 (SCRUM-46, 47 y 48)</div>
+        <div class="kpi-meta">Deuda técnica IA y CI/CD separada del alcance base TI3</div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>Regla de rigor histórico:</strong> El estado <code>Done</code> histórico de los Sprints 1 a 7 (TI2) refleja el cierre administrativo registrado en Jira, pero la auditoría técnica distingue <strong>136 SP completamente aceptados (26 ítems)</strong> y <strong>53 SP con aceptación parcial (8 ítems: SCRUM-10, 18, 28, 34, 39, 40, 41 y 42)</strong>. En TI3 (V4.0) rige un DoD estricto: <strong>0 SP en Done</strong> al corte del 15/12/2026.
+    </div>
+
+    <div class="controls-panel">
+      <div class="controls-row">
+        <div class="filter-bar" id="phaseBar" role="tablist" aria-label="Filtrar por etapa del proyecto">
+          <button type="button" class="filter-btn active" data-phase="all">Todo el proyecto (47)</button>
+          <button type="button" class="filter-btn" data-phase="TI2">Trabajo Integrador II (34)</button>
+          <button type="button" class="filter-btn" data-phase="TI3">Trabajo Integrador III (10)</button>
+          <button type="button" class="filter-btn" data-phase="Condicionado">Condicionado EP-06 (3)</button>
         </div>
-        <div>
-          <div style="font-size:0.72rem;font-weight:700;color:var(--ink-500);margin-bottom:0.35rem;">FILTRAR POR ESTADO JIRA</div>
-          <div class="filter-bar" id="statusFilters">
-            <button type="button" class="filter-btn active" data-f-status="all">Todos</button>
-            <button type="button" class="filter-btn" data-f-status="Testing">Testing (5)</button>
-            <button type="button" class="filter-btn" data-f-status="Code Review">Code Review (3)</button>
-            <button type="button" class="filter-btn" data-f-status="Backlog">Backlog (4)</button>
-            <button type="button" class="filter-btn" data-f-status="Ready">Ready (1)</button>
-          </div>
+        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="btnResetFilters"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> Limpiar filtros</button>
+          <button type="button" class="btn btn-ghost" id="btnCopyDeepLink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Copiar enlace</button>
+          <span id="copyToast" class="toast-copy" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="select-group">
+          <select id="selSprint" class="ctrl-select" aria-label="Filtrar por sprint">
+            <option value="all">Sprint: Todos (S1 a S11)</option>
+          </select>
+          <select id="selEpic" class="ctrl-select" aria-label="Filtrar por épica">
+            <option value="all">Épica: Todas (EP-01 a EP-09)</option>
+          </select>
+          <select id="selStatus" class="ctrl-select" aria-label="Filtrar por estado Jira">
+            <option value="all">Estado Jira: Todos</option>
+            <option value="Done">Done (histórico TI2)</option>
+            <option value="Testing">Testing (TI3)</option>
+            <option value="Code Review">Code Review (TI3)</option>
+            <option value="Ready">Ready (EP-06)</option>
+            <option value="Backlog">Backlog</option>
+          </select>
+          <label class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="txtSearch" type="search" class="ctrl-input" placeholder="Buscar SCRUM-XX, HU, título, commit o prueba..." aria-label="Buscar historia" />
+          </label>
+        </div>
+        <div id="resultSummary" style="font-size:0.78rem;font-weight:700;color:var(--ink-700);"></div>
+      </div>
+    </div>
+
+    <div class="split-workspace">
+      <div>
+        <div class="table-wrap">
+          <table id="traceTable">
+            <thead>
+              <tr>
+                <th>Jira / HU</th>
+                <th>Etapa y Sprint</th>
+                <th>Historia y Verificación</th>
+                <th style="text-align:center;">SP</th>
+                <th>Estado Jira / Aceptación</th>
+              </tr>
+            </thead>
+            <tbody id="traceBody"></tbody>
+          </table>
         </div>
       </div>
 
-      <div id="filterCount" style="font-size:0.8rem;color:var(--ink-600);margin-bottom:0.65rem;font-weight:600;">Mostrando 13 de 13 historias (59 SP Must-Have + 18 SP condicionados).</div>
-
-      <div class="table-wrap">
-        <table id="huTable">
-          <thead>
-            <tr><th>HU / Jira</th><th>Épica / Sprint</th><th>Alcance y Pruebas Ejecutadas</th><th>SP</th><th>Commit</th><th>Estado Jira</th><th>Detalle</th></tr>
-          </thead>
-          <tbody>
-            <tr data-epic="EP-07" data-status="Testing"><td><strong>HU-031</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-52" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-52 ↗</a></td><td><strong>EP-07</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 8</span></td><td><strong>Seguridad y expiración de sesiones JWT</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">test_auth_session_revocation.py (1) · auth_idle.test.tsx (2) — 3/3 passed (HTTP 401 SESSION_REVOKED).</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td><a href="https://github.com/lejabamo/smartauditoria_backend/commit/a93c865" target="_blank" rel="noopener"><code>a93c865</code> ↗</a></td><td><span class="badge b-testing">Testing</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(0)">Criterios y DoD →</button></td></tr><tr data-epic="EP-07" data-status="Testing"><td><strong>HU-032</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-53" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-53 ↗</a></td><td><strong>EP-07</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 8</span></td><td><strong>Codificación UTF-8 y legibilidad</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">utf8_orthography.test.ts (1) · tsc -b && vite build (0 errores, 0 warnings esbuild).</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td><a href="https://github.com/lejabamo/smartauditoria_frontend/commit/503b7b8" target="_blank" rel="noopener"><code>503b7b8</code> ↗</a></td><td><span class="badge b-testing">Testing</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(1)">Criterios y DoD →</button></td></tr><tr data-epic="EP-07" data-status="Testing"><td><strong>HU-033</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-54" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-54 ↗</a></td><td><strong>EP-07</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 8</span></td><td><strong>Navegación SPA resiliente y Wizard Paso 0</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">RouteErrorBoundary.test.tsx (2) — 2/2 passed; build limpio.</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td><a href="https://github.com/lejabamo/smartauditoria_frontend/commit/b1e84b2" target="_blank" rel="noopener"><code>b1e84b2</code> ↗</a></td><td><span class="badge b-testing">Testing</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(2)">Criterios y DoD →</button></td></tr><tr data-epic="EP-07" data-status="Testing"><td><strong>HU-034</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-55" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-55 ↗</a></td><td><strong>EP-07</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 9</span></td><td><strong>Importación masiva institucional .xlsm (27 cabeceras)</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">test_bulk_upload_xlsm_cauca.py (3) + 6 tests ETL — 9/9 passed (500 creados, macros_executed=False).</span></td><td style="text-align:center;font-weight:700;">8 SP</td><td><a href="https://github.com/lejabamo/smartauditoria_backend/commit/833c7fd" target="_blank" rel="noopener"><code>833c7fd</code> ↗</a></td><td><span class="badge b-testing">Testing</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(3)">Criterios y DoD →</button></td></tr><tr data-epic="EP-07" data-status="Testing"><td><strong>HU-035</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-56" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-56 ↗</a></td><td><strong>EP-07</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 9</span></td><td><strong>Dashboard resiliente y categorías homologadas</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">dashboard_resilience.test.tsx (2) — 2/2 passed.</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td><a href="https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816" target="_blank" rel="noopener"><code>63d1816</code> ↗</a></td><td><span class="badge b-testing">Testing</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(4)">Criterios y DoD →</button></td></tr><tr data-epic="EP-09" data-status="Code Review"><td><strong>HU-036</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-57" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-57 ↗</a></td><td><strong>EP-09</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 10</span></td><td><strong>Consistencia de matriz de riesgos DAFP V7 5×5</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">risk_matrix_dafp.test.ts (11 parametrizados) — 11/11 passed.</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td><a href="https://github.com/lejabamo/smartauditoria_frontend/commit/f12efb1" target="_blank" rel="noopener"><code>f12efb1</code> ↗</a></td><td><span class="badge b-review">Code Review</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(5)">Criterios y DoD →</button></td></tr><tr data-epic="EP-08" data-status="Backlog"><td><strong>HU-037</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-58" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-58 ↗</a></td><td><strong>EP-08</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 10</span></td><td><strong>Ficha institucional de activos (27 cabeceras)</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">Auditoría estructural 27 cols confirmada; test_activos_funcion_publica_api.py (2, línea base).</span></td><td style="text-align:center;font-weight:700;">8 SP</td><td>—</td><td><span class="badge b-backlog">Backlog</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(6)">Criterios y DoD →</button></td></tr><tr data-epic="EP-09" data-status="Code Review"><td><strong>HU-038</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-59" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-59 ↗</a></td><td><strong>EP-09</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 11</span></td><td><strong>Auditorías REST y control de acceso RBAC</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">test_auditorias_crud_rbac_api.py (1 integral) — 1/1 passed (200/403/400/filtros).</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td><a href="https://github.com/lejabamo/smartauditoria_backend/commit/b948e0d" target="_blank" rel="noopener"><code>b948e0d</code> ↗</a></td><td><span class="badge b-review">Code Review</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(7)">Criterios y DoD →</button></td></tr><tr data-epic="EP-08" data-status="Code Review"><td><strong>HU-039</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-60" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-60 ↗</a></td><td><strong>EP-08</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 11</span></td><td><strong>Wizard integral e integración viva Flask ↔ Engine IA</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">test_vertical_service_integration.py (6/6 pasos vivo :18001) + 35 tests Engine — 36/36 passed.</span></td><td style="text-align:center;font-weight:700;">8 SP</td><td><a href="https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c" target="_blank" rel="noopener"><code>1d4546c</code> ↗</a></td><td><span class="badge b-review">Code Review</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(8)">Criterios y DoD →</button></td></tr><tr data-epic="EP-09" data-status="Backlog"><td><strong>HU-040</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-61" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-61 ↗</a></td><td><strong>EP-09</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Sprint 10</span></td><td><strong>Reportes ejecutivos, paginación y tooltips porcentuales</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">test_reportes_mapa_api.py (3, línea base backend).</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td>—</td><td><span class="badge b-backlog">Backlog</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(9)">Criterios y DoD →</button></td></tr><tr data-epic="EP-06" data-status="Ready"><td><strong>HU-028</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-46" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-46 ↗</a></td><td><strong>EP-06</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Condicionado</span></td><td><strong>Optimización de cobertura RAG (36/93 → 93/93)</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">Diagnóstico empírico ejecutado (benchmark_rag_cag_2026_12_15.json: 38,71 % actual).</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td>—</td><td><span class="badge b-active">Ready</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(10)">Criterios y DoD →</button></td></tr><tr data-epic="EP-06" data-status="Backlog"><td><strong>HU-029</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-47" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-47 ↗</a></td><td><strong>EP-06</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Condicionado</span></td><td><strong>Evaluación automatizada RAGAS</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">No implementada (pendiente explícito).</span></td><td style="text-align:center;font-weight:700;">8 SP</td><td>—</td><td><span class="badge b-backlog">Backlog</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(11)">Criterios y DoD →</button></td></tr><tr data-epic="EP-06" data-status="Backlog"><td><strong>HU-030</strong><br><a href="https://smartauditoria.atlassian.net/browse/SCRUM-48" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">SCRUM-48 ↗</a></td><td><strong>EP-06</strong><br><span style="font-size:0.74rem;color:var(--ink-500);">Condicionado</span></td><td><strong>Estabilización CI/CD remota e integraciones</strong><br><span style="font-size:0.76rem;color:var(--ink-600);">Pendiente estabilización de runners remotos.</span></td><td style="text-align:center;font-weight:700;">5 SP</td><td>—</td><td><span class="badge b-backlog">Backlog</span></td><td><button type="button" class="btn btn-ghost" onclick="openHuDetail(12)">Criterios y DoD →</button></td></tr>
-          </tbody>
-        </table>
-      </div>
+      <aside class="detail-sticky" id="storyPanel" aria-live="polite" aria-label="Detalle contextual de la historia">
+        <div class="detail-kicker" id="pKicker">Seleccione una historia</div>
+        <h3 class="detail-title" id="pTitle">Panel contextual de trazabilidad</h3>
+        <div class="detail-badges" id="pBadges"></div>
+        <div class="detail-block">
+          <div class="detail-block-lbl">Épica, Release y Sprints registrados en Jira</div>
+          <p id="pMeta"></p>
+        </div>
+        <div class="detail-block">
+          <div class="detail-block-lbl">Alcance y criterios de aceptación</div>
+          <p id="pCrit"></p>
+        </div>
+        <div class="detail-block">
+          <div class="detail-block-lbl">Pruebas y evidencia verificable</div>
+          <p id="pTests"></p>
+        </div>
+        <div class="detail-block">
+          <div class="detail-block-lbl">Estado de aceptación, desviaciones o pendiente DoD</div>
+          <p id="pPend"></p>
+        </div>
+        <div class="detail-actions" id="pActions"></div>
+      </aside>
     </div>
   </section>
 </main>
-
-<!-- Modal de Detalle de HU -->
-<div class="lightbox-backdrop" id="huModal" role="dialog" aria-modal="true" aria-labelledby="huModalTitle">
-  <div class="lightbox-dialog" style="max-width:740px;">
-    <div class="lightbox-header">
-      <div>
-        <div class="lightbox-title" id="huModalTitle"></div>
-        <div id="huModalSub" style="font-size:0.76rem;color:#626262;"></div>
-      </div>
-      <button type="button" class="lightbox-close" onclick="closeHuModal()">Cerrar (ESC)</button>
-    </div>
-    <div style="padding:1.25rem;display:flex;flex-direction:column;gap:0.9rem;font-size:0.86rem;">
-      <div><strong style="color:var(--uv-red);">Criterios de Aceptación:</strong><p id="huModalCrit" style="margin-top:0.2rem;color:var(--ink-700);"></p></div>
-      <div><strong style="color:var(--ink-900);">Pruebas y Evidencia Real:</strong><p id="huModalTests" style="margin-top:0.2rem;color:var(--ink-700);"></p></div>
-      <div><strong style="color:var(--ink-600);">Pendiente para DoD (Done):</strong><p id="huModalPend" style="margin-top:0.2rem;color:var(--ink-700);"></p></div>
-    </div>
-    <div class="lightbox-caption">
-      <a id="huModalJira" href="#" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;text-decoration:none;">Abrir ticket en Jira Cloud ↗</a>
-      <a id="huModalCommit" href="#" target="_blank" rel="noopener" style="color:var(--ink-900);font-weight:700;text-decoration:none;">Ver commit en GitHub ↗</a>
-    </div>
-  </div>
-</div>
-
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -125,68 +383,200 @@
       <span>Caso de estudio: Secretaría de Educación del Cauca · Corte documental 15/12/2026</span>
     </div>
   </footer>
-
   <script src="assets/portal.js"></script>
-  <script>
-var HU_DATA = [{"hu": "HU-031", "jira": "SCRUM-52", "epic": "EP-07", "sprint": "Sprint 8", "sp": 5, "status": "Testing", "sha": "a93c865", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/a93c865", "title": "Seguridad y expiración de sesiones JWT", "crit": "Backend rechaza token revocado/expirado (401); aviso previo 60 s y cierre sincronizado entre pestañas.", "tests": "test_auth_session_revocation.py (1) · auth_idle.test.tsx (2) — 3/3 passed (HTTP 401 SESSION_REVOKED).", "pend": "Despliegue en staging y validación operativa con operadores.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-52"}, {"hu": "HU-032", "jira": "SCRUM-53", "epic": "EP-07", "sprint": "Sprint 8", "sp": 5, "status": "Testing", "sha": "503b7b8", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/503b7b8", "title": "Codificación UTF-8 y legibilidad", "crit": "Cero mojibake en pantallas y exportaciones; tildes y ñ correctas; encabezados sin recorte.", "tests": "utf8_orthography.test.ts (1) · tsc -b && vite build (0 errores, 0 warnings esbuild).", "pend": "Inspección visual final con operadores en staging.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-53"}, {"hu": "HU-033", "jira": "SCRUM-54", "epic": "EP-07", "sprint": "Sprint 8", "sp": 5, "status": "Testing", "sha": "b1e84b2", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/b1e84b2", "title": "Navegación SPA resiliente y Wizard Paso 0", "crit": "Navegar entre secciones sin F5; bloquear Paso 0 sin activo; aislar fallos de componentes lazy.", "tests": "RouteErrorBoundary.test.tsx (2) — 2/2 passed; build limpio.", "pend": "Prueba E2E continua con operadores en staging.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-54"}, {"hu": "HU-034", "jira": "SCRUM-55", "epic": "EP-07", "sprint": "Sprint 9", "sp": 8, "status": "Testing", "sha": "833c7fd", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/833c7fd", "title": "Importación masiva institucional .xlsm (27 cabeceras)", "crit": "Lote de 500 activos sin 413; reporte por fila y columna; sin ejecución de macros; anti-duplicados.", "tests": "test_bulk_upload_xlsm_cauca.py (3) + 6 tests ETL — 9/9 passed (500 creados, macros_executed=False).", "pend": "Barra de progreso incremental en Activos.tsx y validación con operadores.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-55"}, {"hu": "HU-035", "jira": "SCRUM-56", "epic": "EP-07", "sprint": "Sprint 9", "sp": 5, "status": "Testing", "sha": "63d1816", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816", "title": "Dashboard resiliente y categorías homologadas", "crit": "Paneles aislados con error/vacío sin carga infinita; reintento individual; 8 categorías MIPG/Cauca.", "tests": "dashboard_resilience.test.tsx (2) — 2/2 passed.", "pend": "Conciliación E2E en Riesgos.tsx y validación en staging.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-56"}, {"hu": "HU-036", "jira": "SCRUM-57", "epic": "EP-09", "sprint": "Sprint 10", "sp": 5, "status": "Code Review", "sha": "f12efb1", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/f12efb1", "title": "Consistencia de matriz de riesgos DAFP V7 5×5", "crit": "Tabla de decisión única 5×5 de 4 zonas entre módulos; sin desbordamiento a 1366×768.", "tests": "risk_matrix_dafp.test.ts (11 parametrizados) — 11/11 passed.", "pend": "Reemplazar render 4×5 en RiskMatrix4x5.tsx y verificar 1366×768.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-57"}, {"hu": "HU-037", "jira": "SCRUM-58", "epic": "EP-08", "sprint": "Sprint 10", "sp": 8, "status": "Backlog", "sha": "—", "sha_url": "https://smartauditoria.atlassian.net/browse/SCRUM-58", "title": "Ficha institucional de activos (27 cabeceras)", "crit": "Formulario con 27 cabeceras Cauca, autocompletado de responsables y botón Evaluar Activo con RBAC.", "tests": "Auditoría estructural 27 cols confirmada; test_activos_funcion_publica_api.py (2, línea base).", "pend": "Migración BD controlada, Autocomplete y modal por pestañas.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-58"}, {"hu": "HU-038", "jira": "SCRUM-59", "epic": "EP-09", "sprint": "Sprint 11", "sp": 5, "status": "Code Review", "sha": "b948e0d", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/b948e0d", "title": "Auditorías REST y control de acceso RBAC", "crit": "GET/PUT /api/auditorias/<id>, bloqueo 403 para Consultor, filtros, modales UI y bitácora.", "tests": "test_auditorias_crud_rbac_api.py (1 integral) — 1/1 passed (200/403/400/filtros).", "pend": "Modales Ver Detalle y Editar en AuditControl.tsx y bitácora persistente.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-59"}, {"hu": "HU-039", "jira": "SCRUM-60", "epic": "EP-08", "sprint": "Sprint 11", "sp": 8, "status": "Code Review", "sha": "1d4546c", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c", "title": "Wizard integral e integración viva Flask ↔ Engine IA", "crit": "Flujo coherente 8 pasos, contrato suggest_controls(trd, ley_1712), persistencia y contingencia IA.", "tests": "test_vertical_service_integration.py (6/6 pasos vivo :18001) + 35 tests Engine — 36/36 passed.", "pend": "Bloqueo secuencial pasos 1–6, buscador por Nombre y supresión auto-scroll.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-60"}, {"hu": "HU-040", "jira": "SCRUM-61", "epic": "EP-09", "sprint": "Sprint 10", "sp": 5, "status": "Backlog", "sha": "—", "sha_url": "https://smartauditoria.atlassian.net/browse/SCRUM-61", "title": "Reportes ejecutivos, paginación y tooltips porcentuales", "crit": "Listados paginados con chips de filtros, exportación coherente y leyendas Recharts con %.", "tests": "test_reportes_mapa_api.py (3, línea base backend).", "pend": "Paginación Paso 1 Wizard y mejoras UI en InformeRiesgos y TendenciasSeguridad.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-61"}, {"hu": "HU-028", "jira": "SCRUM-46", "epic": "EP-06", "sprint": "Condicionado", "sp": 5, "status": "Ready", "sha": "—", "sha_url": "https://smartauditoria.atlassian.net/browse/SCRUM-46", "title": "Optimización de cobertura RAG (36/93 → 93/93)", "crit": "Re-indexar 93 controles ISO 27002 en ChromaDB con embeddings multilingües.", "tests": "Diagnóstico empírico ejecutado (benchmark_rag_cag_2026_12_15.json: 38,71 % actual).", "pend": "Re-indexación estructurada y nueva medición Precision@3.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-46"}, {"hu": "HU-029", "jira": "SCRUM-47", "epic": "EP-06", "sprint": "Condicionado", "sp": 8, "status": "Backlog", "sha": "—", "sha_url": "https://smartauditoria.atlassian.net/browse/SCRUM-47", "title": "Evaluación automatizada RAGAS", "crit": "Suite RAGAS (Faithfulness, Relevancy, Context Precision) integrada en CI.", "tests": "No implementada (pendiente explícito).", "pend": "Instalar e integrar pipeline RAGAS en Avance 3.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-47"}, {"hu": "HU-030", "jira": "SCRUM-48", "epic": "EP-06", "sprint": "Condicionado", "sp": 5, "status": "Backlog", "sha": "—", "sha_url": "https://smartauditoria.atlassian.net/browse/SCRUM-48", "title": "Estabilización CI/CD remota e integraciones", "crit": "Workflows ci.yml en verde en GitHub Actions para backend/engine y sincronización GLPI.", "tests": "Pendiente estabilización de runners remotos.", "pend": "Corregir ci.yml en GitHub Actions y validar conector GLPI.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-48"}];
-var activeEpic = 'all', activeStatus = 'all';
 
-function applyFilters() {
-  var rows = document.querySelectorAll('#huTable tbody tr');
-  var visible = 0;
-  for (var i = 0; i < rows.length; i++) {
-    var okE = (activeEpic === 'all' || rows[i].getAttribute('data-epic') === activeEpic);
-    var okS = (activeStatus === 'all' || rows[i].getAttribute('data-status') === activeStatus);
-    rows[i].style.display = (okE && okS) ? '' : 'none';
-    if (okE && okS) visible++;
-  }
-  document.getElementById('filterCount').textContent = 'Mostrando ' + visible + ' de ' + rows.length + ' historias (corte verificado 15/12/2026).';
-}
+<script>
+(function() {
+  'use strict';
+  var STORIES = [{"key": "SCRUM-10", "hu": "HU-001", "summary": "[HU-001] HU1 – Registrar activos de información e integración GLPI en el sistema", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-01", "epic_key": "SCRUM-5", "epic_title": "Gestión de Activos e Interoperabilidad", "phase": "TI2", "release": "V1.0", "origin_sprint": 40, "origin_short": "S1", "jira_sprints": [40, 43], "jira_sprint_labels": ["S1 (ID 40)", "S4 (ID 43)"], "acc": "Aceptación parcial TI2", "is_partial_ti2": true, "sha": "724930d", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/724930d", "crit": "CRUD de activos de información, valoración C-I-D y campo de referencia externa GLPI.", "tests": "Endpoints CRUD de activos operativos en backend; verificación en entorno local y VPS.", "pend": "Parcial TI2 (5 SP): sincronización programada GLPI permanece pendiente en SCRUM-48.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-10"}, {"key": "SCRUM-11", "hu": "HU-002", "summary": "[HU-002] HU2 – Calcular nivel de riesgo inherente y residual (Probabilidad x Impacto)", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-02", "epic_key": "SCRUM-6", "epic_title": "Evaluación y Matriz de Riesgos", "phase": "TI2", "release": "V1.0", "origin_sprint": 40, "origin_short": "S1", "jira_sprints": [40, 43], "jira_sprint_labels": ["S1 (ID 40)", "S4 (ID 43)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "790fce3", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/790fce3", "crit": "Cálculo determinístico de riesgo inherente y residual (RI = P x I).", "tests": "test_entities.py (12 passed) en ejecución local backend.", "pend": "Completada en línea base TI2 (arrastre administrativo hasta S4 en Jira).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-11"}, {"key": "SCRUM-12", "hu": "HU-003", "summary": "[HU-003] HU3 – Configurar entorno base del sistema (Docker Compose & MariaDB)", "issuetype": "Feature", "status": "Done", "sp": 3, "epic": "EP-05", "epic_key": "SCRUM-9", "epic_title": "Infraestructura, Seguridad RBAC/JWT y CI/CD", "phase": "TI2", "release": "V1.0", "origin_sprint": 40, "origin_short": "S1", "jira_sprints": [40, 43], "jira_sprint_labels": ["S1 (ID 40)", "S4 (ID 43)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "953426d", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/953426d", "crit": "Entorno multicontenedor Docker Compose con Flask, React, FastAPI y MariaDB.", "tests": "Despliegue reproducible local y contenedores operativos en VPS.", "pend": "Completada en línea base TI2.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-12"}, {"key": "SCRUM-14", "hu": "HU-004", "summary": "[HU-004] HU4 – Implementar matriz de riesgos 5x5 interactiva", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-02", "epic_key": "SCRUM-6", "epic_title": "Evaluación y Matriz de Riesgos", "phase": "TI2", "release": "V1.0", "origin_sprint": 41, "origin_short": "S2", "jira_sprints": [41, 42], "jira_sprint_labels": ["S2 (ID 41)", "S3 (ID 42)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "68b7cd5", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/68b7cd5", "crit": "Matriz de calor interactiva 5x5 para clasificación visual de riesgos.", "tests": "Componente matriz integrado en módulo de riesgos frontend.", "pend": "Refinamiento de consistencia DAFP V7 asignado a HU-036 (SCRUM-57) en TI3.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-14"}, {"key": "SCRUM-15", "hu": "HU-005", "summary": "[HU-005] HU5 – Almacenar evaluaciones de riesgo en base de datos relacional", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-02", "epic_key": "SCRUM-6", "epic_title": "Evaluación y Matriz de Riesgos", "phase": "TI2", "release": "V1.0", "origin_sprint": 41, "origin_short": "S2", "jira_sprints": [41, 42], "jira_sprint_labels": ["S2 (ID 41)", "S3 (ID 42)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "5078a8f", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/5078a8f", "crit": "Persistencia relacional de evaluaciones de riesgo en MariaDB mediante SQLAlchemy.", "tests": "Persistencia verificada en pruebas de repositorio e integración backend.", "pend": "Completada en línea base TI2.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-15"}, {"key": "SCRUM-16", "hu": "HU-006", "summary": "[HU-006] HU6 – Clasificar automáticamente el nivel de riesgo MSIP/MIPG (C-I-D)", "issuetype": "Feature", "status": "Done", "sp": 3, "epic": "EP-02", "epic_key": "SCRUM-6", "epic_title": "Evaluación y Matriz de Riesgos", "phase": "TI2", "release": "V1.0", "origin_sprint": 41, "origin_short": "S2", "jira_sprints": [41, 42, 43, 44], "jira_sprint_labels": ["S2 (ID 41)", "S3 (ID 42)", "S4 (ID 43)", "S5-Dash (ID 44)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "790fce3", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/790fce3", "crit": "Clasificación automática MSIP/MIPG (C-I-D) y criterios de Ley 1712.", "tests": "test_activo_funcion_publica.py (11 passed).", "pend": "Completada en línea base TI2 (arrastre administrativo registrado hasta S5).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-16"}, {"key": "SCRUM-17", "hu": "HU-007", "summary": "[HU-007] HU7 – Procesar documentos normativos ISO para extracción de texto", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V1.5", "origin_sprint": 42, "origin_short": "S3", "jira_sprints": [42, 43, 44], "jira_sprint_labels": ["S3 (ID 42)", "S4 (ID 43)", "S5-Dash (ID 44)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "0643dd4", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/0643dd4", "crit": "Ingestión y segmentación (chunking) de documentos normativos ISO 27002.", "tests": "test_iso_loader.py (7 passed) en smartauditoria_engine.", "pend": "Completada en línea base TI2.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-17"}, {"key": "SCRUM-18", "hu": "HU-008", "summary": "[HU-008] HU8 – Configurar base de conocimiento vectorial en ChromaDB", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V1.5", "origin_sprint": 42, "origin_short": "S3", "jira_sprints": [42, 43, 44], "jira_sprint_labels": ["S3 (ID 42)", "S4 (ID 43)", "S5-Dash (ID 44)"], "acc": "Aceptación parcial TI2", "is_partial_ti2": true, "sha": "0643dd4", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/0643dd4", "crit": "Base vectorial ChromaDB con recuperación semántica sobre ISO 27002:2022.", "tests": "chroma_adapter.py operativo; auditoría 15/12 confirma 85 chunks = 36/93 controles (38,71 %).", "pend": "Parcial TI2 (8 SP): brecha de cobertura 36/93 vs. 93/93 registrada en SCRUM-46.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-18"}, {"key": "SCRUM-19", "hu": "HU-009", "summary": "[HU-009] HU9 – Implementar búsqueda semántica de controles ISO 27002:2022", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V1.5", "origin_sprint": 42, "origin_short": "S3", "jira_sprints": [42], "jira_sprint_labels": ["S3 (ID 42)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "15eb3e2", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/15eb3e2", "crit": "Búsqueda semántica Top-K con trazabilidad hacia fragmentos normativos.", "tests": "test_rag_retriever.py (4 passed); benchmark 15/12 midió Precision@3 = 13,33 % (10 consultas).", "pend": "Optimización semántica y cobertura condicionada a SCRUM-46.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-19"}, {"key": "SCRUM-20", "hu": "HU-010", "summary": "[HU-010] HU10 – Generar sugerencias automáticas de controles ISO con IA (RAG)", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V1.5", "origin_sprint": 43, "origin_short": "S4", "jira_sprints": [43, 44], "jira_sprint_labels": ["S4 (ID 43)", "S5-Dash (ID 44)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "8e9669c", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/8e9669c", "crit": "Sugerencias automáticas de controles ISO 27002 desde el motor IA.", "tests": "test_api.py (6 passed) e integración HTTP POST /api/v1/suggest-controls.", "pend": "Completada en línea base TI2; evolución de contrato TRD/Ley 1712 en SCRUM-60.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-20"}, {"key": "SCRUM-21", "hu": "HU-011", "summary": "[HU-011] HU11 – Generar justificación normativa contextual asistida (CAG)", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V1.5", "origin_sprint": 43, "origin_short": "S4", "jira_sprints": [43, 44], "jira_sprint_labels": ["S4 (ID 43)", "S5-Dash (ID 44)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "4889a77", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/4889a77", "crit": "Justificación normativa contextualizada mediante servicio CAG.", "tests": "test_copilot_asset_assistant.py (8 passed); CAG autónomo local verificado en benchmark.", "pend": "Completada en línea base TI2.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-21"}, {"key": "SCRUM-22", "hu": "HU-012", "summary": "[HU-012] HU12 – Mostrar sugerencias de controles e interfaz Wizard paso a paso", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V1.5", "origin_sprint": 43, "origin_short": "S4", "jira_sprints": [43, 44], "jira_sprint_labels": ["S4 (ID 43)", "S5-Dash (ID 44)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "2070132", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/2070132", "crit": "Interfaz paso a paso (Wizard) en React para sugerencias de controles.", "tests": "useWizardAI.test.ts (5 passed) y WizardAIMessageService.test.ts (18 passed).", "pend": "Evolución operativa y bloqueo secuencial planificados en SCRUM-54 y SCRUM-60.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-22"}, {"key": "SCRUM-23", "hu": "HU-013", "summary": "[HU-013] HU13 – Visualizar riesgos clasificados por nivel en Dashboard", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-04", "epic_key": "SCRUM-8", "epic_title": "Dashboard Ejecutivo y Reportes", "phase": "TI2", "release": "V2.0", "origin_sprint": 44, "origin_short": "S5-Dash", "jira_sprints": [112, 44, 111], "jira_sprint_labels": ["S7 (ID 112)", "S5-Dash (ID 44)", "S5-2 (ID 111)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "0789839", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/0789839", "crit": "Visualización ejecutiva de riesgos clasificados por nivel en Dashboard.", "tests": "Renderizado verificado en Dashboard.tsx; migrado en Jira S5 (44) -> S5-2 (111) -> S7 (112).", "pend": "Endurecimiento de resiliencia ante errores parciales atendido en SCRUM-56 (TI3).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-23"}, {"key": "SCRUM-24", "hu": "HU-014", "summary": "[HU-014] HU14 – Mostrar indicadores clave de gestión de riesgos (KPIs SGSI)", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-04", "epic_key": "SCRUM-8", "epic_title": "Dashboard Ejecutivo y Reportes", "phase": "TI2", "release": "V2.0", "origin_sprint": 44, "origin_short": "S5-Dash", "jira_sprints": [112, 44, 111], "jira_sprint_labels": ["S7 (ID 112)", "S5-Dash (ID 44)", "S5-2 (ID 111)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "f649ae5", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/f649ae5", "crit": "Indicadores clave de gestión (KPIs SGSI) agregados por estado y criticidad.", "tests": "Indicadores verificados en Dashboard; contabilizado una sola vez en S5 (sin duplicar en S5-2/S7).", "pend": "Categorías homologadas y reintento independiente atendidos en SCRUM-56 (TI3).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-24"}, {"key": "SCRUM-25", "hu": "HU-015", "summary": "[HU-015] HU15 – Filtrar riesgos por activo de información y criticidad", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-04", "epic_key": "SCRUM-8", "epic_title": "Dashboard Ejecutivo y Reportes", "phase": "TI2", "release": "V2.0", "origin_sprint": 44, "origin_short": "S5-Dash", "jira_sprints": [112, 44, 111], "jira_sprint_labels": ["S7 (ID 112)", "S5-Dash (ID 44)", "S5-2 (ID 111)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "68b7cd5", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/68b7cd5", "crit": "Filtros dinámicos de riesgos por activo de información y categoría.", "tests": "Filtros verificados en interfaz web; arrastre administrativo S5 -> S5-2 -> S7 documentado.", "pend": "Completada en línea base TI2.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-25"}, {"key": "SCRUM-26", "hu": "HU-016", "summary": "[HU-016] HU16 – Implementar autenticación segura con tokens JWT", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-05", "epic_key": "SCRUM-9", "epic_title": "Infraestructura, Seguridad RBAC/JWT y CI/CD", "phase": "TI2", "release": "V1.0", "origin_sprint": 45, "origin_short": "S6", "jira_sprints": [45], "jira_sprint_labels": ["S6 (ID 45)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "c767e2b", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/c767e2b", "crit": "Autenticación segura con tokens JWT y protección anti-fuerza bruta.", "tests": "Validación JWT en @require_auth y pruebas de inicio de sesión.", "pend": "Revocación en servidor e inactividad 15 min ampliadas en SCRUM-52 (TI3).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-26"}, {"key": "SCRUM-27", "hu": "HU-017", "summary": "[HU-017] HU17 – Implementar control de acceso basado en roles (RBAC: Admin, Operador, Consultor)", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-05", "epic_key": "SCRUM-9", "epic_title": "Infraestructura, Seguridad RBAC/JWT y CI/CD", "phase": "TI2", "release": "V1.0", "origin_sprint": 45, "origin_short": "S6", "jira_sprints": [45], "jira_sprint_labels": ["S6 (ID 45)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "375f9f5", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/375f9f5", "crit": "Control de acceso basado en roles (ADMIN, OPERADOR, CONSULTOR).", "tests": "test_usuarios_auditorias_api.py (3 passed).", "pend": "Extensión de permisos REST y UI de auditorías en SCRUM-59 (TI3).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-27"}, {"key": "SCRUM-28", "hu": "HU-018", "summary": "[HU-018] HU18 – Configurar pipeline de integración y despliegue continuo (GitHub Actions CI/CD)", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-05", "epic_key": "SCRUM-9", "epic_title": "Infraestructura, Seguridad RBAC/JWT y CI/CD", "phase": "TI2", "release": "V2.0", "origin_sprint": 45, "origin_short": "S6", "jira_sprints": [45], "jira_sprint_labels": ["S6 (ID 45)"], "acc": "Aceptación parcial TI2", "is_partial_ti2": true, "sha": "3b7c6c2", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/3b7c6c2", "crit": "Pipeline básico de integración y despliegue continuo en GitHub Actions.", "tests": "deploy.yml verde en frontend (4/5) y engine (2/4); ci.yml falló 7/7 en backend y engine.", "pend": "Parcial TI2 (5 SP): estabilización de workflows remotos diferida a SCRUM-48.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-28"}, {"key": "SCRUM-29", "hu": "HU-101", "summary": "[HU-101] Aislamiento Contextual Normativo en Motor RAG (Target Isolation)", "issuetype": "Task", "status": "Done", "sp": 5, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V2.0", "origin_sprint": 78, "origin_short": "S5-MLOps", "jira_sprints": [78], "jira_sprint_labels": ["S5-MLOps (ID 78)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "0643dd4", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/0643dd4", "crit": "Aislamiento contextual normativo y sanitización de entradas en motor RAG.", "tests": "test_sanitizer.py (5 passed).", "pend": "Completada en Sprint 5 Hardening MLOps (ID 78).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-29"}, {"key": "SCRUM-30", "hu": "HU-102", "summary": "[HU-102] Trazabilidad Matemática y Forense de Respuestas IA (Data Lineage)", "issuetype": "Task", "status": "Done", "sp": 5, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V2.0", "origin_sprint": 78, "origin_short": "S5-MLOps", "jira_sprints": [78], "jira_sprint_labels": ["S5-MLOps (ID 78)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "15eb3e2", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/15eb3e2", "crit": "Trazabilidad forense (Data Lineage) de respuestas IA con tracer.py.", "tests": "test_pipeline.py (5 passed) y visualización frontend (849cc9f).", "pend": "Completada en Sprint 5 Hardening MLOps (ID 78).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-30"}, {"key": "SCRUM-31", "hu": "HU-103", "summary": "[HU-103] Tolerancia a Fallos Heurísticos y Resiliencia (Fallback SQL)", "issuetype": "Task", "status": "Done", "sp": 3, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V2.0", "origin_sprint": 78, "origin_short": "S5-MLOps", "jira_sprints": [78], "jira_sprint_labels": ["S5-MLOps (ID 78)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "d245275", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/d245275", "crit": "Tolerancia a fallos heurísticos y fallback determinístico SQL/catálogo maestro.", "tests": "test_rag_retriever.py (4 passed) y contingencia verificada en integración vertical.", "pend": "Completada en Sprint 5 Hardening MLOps (ID 78).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-31"}, {"key": "SCRUM-32", "hu": "HU-201", "summary": "[HU-201] Rediseño Tonal de IA Auditora Experta (Auditor Copilot ISO 27002)", "issuetype": "Task", "status": "Done", "sp": 2, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V2.0", "origin_sprint": 78, "origin_short": "S5-MLOps", "jira_sprints": [78], "jira_sprint_labels": ["S5-MLOps (ID 78)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "8e9669c", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/8e9669c", "crit": "Rediseño tonal experto del Auditor Copilot ISO 27002.", "tests": "test_copilot_asset_assistant.py (8 passed).", "pend": "Completada en Sprint 5 Hardening MLOps (ID 78).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-32"}, {"key": "SCRUM-33", "hu": "HU-202", "summary": "[HU-202] Validación Human-In-The-Loop con Chips de Acción Interactivos", "issuetype": "Task", "status": "Done", "sp": 5, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V2.0", "origin_sprint": 78, "origin_short": "S5-MLOps", "jira_sprints": [78], "jira_sprint_labels": ["S5-MLOps (ID 78)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "7df5d51", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/7df5d51", "crit": "Validación Human-In-The-Loop con chips interactivos en interfaz conversacional.", "tests": "ConversationalAuditor.test.tsx (8 passed).", "pend": "Completada en Sprint 5 Hardening MLOps (ID 78).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-33"}, {"key": "SCRUM-34", "hu": "HU-203", "summary": "[HU-203] Medición Visual de Certeza y Métricas RAGAS (Confidence Flagging)", "issuetype": "Task", "status": "Done", "sp": 3, "epic": "EP-03", "epic_key": "SCRUM-7", "epic_title": "Motor Inteligente RAG/CAG ISO 27002", "phase": "TI2", "release": "V2.0", "origin_sprint": 78, "origin_short": "S5-MLOps", "jira_sprints": [78], "jira_sprint_labels": ["S5-MLOps (ID 78)"], "acc": "Aceptación parcial TI2", "is_partial_ti2": true, "sha": "849cc9f", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/849cc9f", "crit": "Indicador visual de certeza en UI y evaluación automatizada RAGAS.", "tests": "Componente visual de confianza presente en frontend; suite Python RAGAS ausente.", "pend": "Parcial TI2 (3 SP): evaluación RAGAS automatizada registrada como pendiente en SCRUM-47.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-34"}, {"key": "SCRUM-35", "hu": "HU-301", "summary": "[HU-301] Despliegue en Producción VPS Cloud con SSL y Validación E2E", "issuetype": "Task", "status": "Done", "sp": 5, "epic": "EP-05", "epic_key": "SCRUM-9", "epic_title": "Infraestructura, Seguridad RBAC/JWT y CI/CD", "phase": "TI2", "release": "V2.0", "origin_sprint": 78, "origin_short": "S5-MLOps", "jira_sprints": [78], "jira_sprint_labels": ["S5-MLOps (ID 78)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "6de9c83", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/6de9c83", "crit": "Despliegue en VPS Cloud con HTTPS y pruebas de smoke/producción.", "tests": "test_production.py y e2e_vps_validation.py; sincronización backend realizada vía SSH.", "pend": "Completada en TI2; despliegue V4.0 sujeto a validación staging y aprobación.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-35"}, {"key": "SCRUM-36", "hu": "HU-019", "summary": "[HU-019] HU19 – Módulo de Gestión de Usuarios, Roles RBAC y Responsables de Activos", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "73ddbfd", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/73ddbfd", "crit": "Módulo de gestión de usuarios, roles RBAC y responsables de activos.", "tests": "test_usuarios_flow.py (passed).", "pend": "Completada en Sprint 7 (cierre administrativo regularizado el 15/12/2026).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-36"}, {"key": "SCRUM-37", "hu": "HU-020", "summary": "[HU-020] HU20 – Autoservicio y Recuperación Segura de Contraseñas con Token JWT", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "e0c4efa", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/e0c4efa", "crit": "Autoservicio de recuperación segura de contraseña con token JWT temporal.", "tests": "test_usuarios_flow.py (passed).", "pend": "Completada en Sprint 7.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-37"}, {"key": "SCRUM-38", "hu": "HU-021", "summary": "[HU-021] HU21 – Alineación Estética e Identidad Gobernación del Cauca y PWA", "issuetype": "Feature", "status": "Done", "sp": 5, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "0a3955b", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/0a3955b", "crit": "Alineación estética institucional Gobernación del Cauca / GOV.CO y PWA.", "tests": "Build frontend desplegado en V3.0.", "pend": "Ajustes UTF-8 y legibilidad consolidados en SCRUM-53 (TI3).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-38"}, {"key": "SCRUM-39", "hu": "HU-022", "summary": "[HU-022] HU22 – Armonización de Catálogos Maestros DAFP V7, Ley 1712 y Escala CIA 1-5", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptación parcial TI2", "is_partial_ti2": true, "sha": "790fce3", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/790fce3", "crit": "Armonización de catálogos maestros DAFP V7 Cap. V y Ley 1712.", "tests": "test_activos_funcion_publica_api.py (2 passed).", "pend": "Parcial TI2 (8 SP): homologación de 27 cabeceras y catálogos completos continuada en SCRUM-58.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-39"}, {"key": "SCRUM-40", "hu": "HU-023", "summary": "[HU-023] HU23 – Evaluación Multidimensional de Riesgos y Declaración de Aplicabilidad (SoA 93 Controles ISO 27002)", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptación parcial TI2", "is_partial_ti2": true, "sha": "921dfb0", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/921dfb0", "crit": "Evaluación multidimensional de riesgos y Declaración de Aplicabilidad SoA (93 controles).", "tests": "test_soa_api.py (2 passed) y test_soa_service.py (4 passed).", "pend": "Parcial TI2 (8 SP): matriz unificada y evaluación N:M atendidas en SCRUM-57 y SCRUM-60.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-40"}, {"key": "SCRUM-41", "hu": "HU-024", "summary": "[HU-024] HU24 – Adaptación del Wizard IA con Auditor Copilot (ISO 27005 & DAFP V7) y Matriz 5x5", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptación parcial TI2", "is_partial_ti2": true, "sha": "a798f19", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/a798f19", "crit": "Adaptación del Wizard IA con Auditor Copilot ISO 27005 y DAFP V7.", "tests": "Pruebas unitarias de hooks Wizard aprobadas; persistencia integral pendiente en TI2.", "pend": "Parcial TI2 (8 SP): recorrido vertical integral continuado en SCRUM-60.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-41"}, {"key": "SCRUM-42", "hu": "HU-025", "summary": "[HU-025] HU25 – Importación/Exportación Masiva Excel (.xlsm/.xlsx) y Mapa Oficial de Riesgos DAFP V7", "issuetype": "Feature", "status": "Done", "sp": 8, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptación parcial TI2", "is_partial_ti2": true, "sha": "5eafd76", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/5eafd76", "crit": "Importación/exportación masiva Excel (.xlsm) y Mapa Oficial DAFP V7.", "tests": "test_reportes_mapa_api.py (3 passed) y test_activos_bulk_api.py (2 passed).", "pend": "Parcial TI2 (8 SP): carga robusta de 500 filas .xlsm sin macros atendida en SCRUM-55.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-42"}, {"key": "SCRUM-44", "hu": "HU-026", "summary": "[HU-026] HU26 – Ceremonia de Retrospectiva de Ciclo Ágil (Sprints 1 a 7), Evaluación RAGAS y Plan de Mejora Continua", "issuetype": "Task", "status": "Done", "sp": 5, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "02d09f2", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/02d09f2", "crit": "Ceremonia de Retrospectiva de Ciclo Ágil y registro formal de cierre administrativo S7.", "tests": "RETROSPECTIVA_PROYECTO.md, informe HTML y nota oficial de cierre S7 el 15/12/2026.", "pend": "Completada en Sprint 7 (contiene la nota oficial de regularización S7/S11).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-44"}, {"key": "SCRUM-45", "hu": "HU-027", "summary": "[HU-027] HU27 – Automatización de Trazabilidad GitHub Actions y Jira Smart Commits y Showcase Académico", "issuetype": "Task", "status": "Done", "sp": 5, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "TI2", "release": "V3.0", "origin_sprint": 112, "origin_short": "S7", "jira_sprints": [112], "jira_sprint_labels": ["S7 (ID 112)"], "acc": "Aceptada TI2", "is_partial_ti2": false, "sha": "db30e2f", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/db30e2f", "crit": "Regla AGENTS.md, workflow pr_title_checker.yml y portal académico en GitHub Pages.", "tests": "Workflow pr_title_checker activo y portal TI2 publicado en gh-pages.", "pend": "Completada en Sprint 7 (no reutilizada para commits nuevos de TI3).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-45"}, {"key": "SCRUM-46", "hu": "HU-028", "summary": "[HU-028] HU28 – [Mejora Retrospectiva 1] Optimización de Latencia Vectorial (<250ms) y Benchmark en ChromaDB", "issuetype": "Feature", "status": "Ready", "sp": 5, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "Condicionado", "release": "Condicionado", "origin_sprint": null, "origin_short": "Backlog", "jira_sprints": [], "jira_sprint_labels": [], "acc": "Pendiente (Condicionado)", "is_partial_ti2": false, "sha": null, "repo": "engine", "sha_url": null, "crit": "Re-indexar los 93 controles ISO 27002:2022 en ChromaDB y elevar Precision@3.", "tests": "Diagnóstico empírico ejecutado el 15/12/2026: 36/93 controles (38,71 %), Precision@3 = 13,33 %.", "pend": "Condicionado a capacidad (5 SP): re-indexación estructurada multilingüe en Avance 3.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-46"}, {"key": "SCRUM-47", "hu": "HU-029", "summary": "[HU-029] HU29 – [Mejora Retrospectiva 2] Suite Automatizada de Evaluación Cuantitativa RAGAS en GitHub Actions", "issuetype": "Feature", "status": "Backlog", "sp": 8, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "Condicionado", "release": "Condicionado", "origin_sprint": null, "origin_short": "Backlog", "jira_sprints": [], "jira_sprint_labels": [], "acc": "Pendiente (Condicionado)", "is_partial_ti2": false, "sha": null, "repo": "engine", "sha_url": null, "crit": "Suite automatizada RAGAS (Faithfulness, Answer Relevancy, Context Precision) en CI.", "tests": "No implementada al corte del 15/12/2026 (pendiente explícito).", "pend": "Condicionado a capacidad (8 SP): implementación y corrida automatizada en Avance 3.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-47"}, {"key": "SCRUM-48", "hu": "HU-030", "summary": "[HU-030] HU30 – [Mejora Retrospectiva 3] Job Programado de Sincronización GLPI en Tiempo Real y Webhooks Jira", "issuetype": "Feature", "status": "Backlog", "sp": 5, "epic": "EP-06", "epic_key": "SCRUM-43", "epic_title": "Homologación Gobernación del Cauca y Cierre TI2", "phase": "Condicionado", "release": "Condicionado", "origin_sprint": null, "origin_short": "Backlog", "jira_sprints": [], "jira_sprint_labels": [], "acc": "Pendiente (Condicionado)", "is_partial_ti2": false, "sha": null, "repo": "backend", "sha_url": null, "crit": "Estabilizar workflows ci.yml remotos en GitHub Actions y job programado GLPI.", "tests": "Pruebas locales verdes (135); runners remotos CI/CD de backend y engine pendientes.", "pend": "Condicionado a capacidad (5 SP): reparación de pipelines remotos e integración GLPI.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-48"}, {"key": "SCRUM-52", "hu": "HU-031", "summary": "[HU-031] Gestión segura de sesiones e invalidación por inactividad", "issuetype": "Feature", "status": "Testing", "sp": 5, "epic": "EP-07", "epic_key": "SCRUM-49", "epic_title": "Estabilidad Operativa y Resiliencia V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 145, "origin_short": "S8", "jira_sprints": [145], "jira_sprint_labels": ["S8 (ID 145)"], "acc": "En validación local TI3", "is_partial_ti2": false, "sha": "a93c865", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/a93c865", "crit": "Backend rechaza token revocado/expirado (HTTP 401 SESSION_REVOKED); aviso 60 s y cierre sincronizado entre pestañas.", "tests": "test_auth_session_revocation.py (1) y auth_idle.test.tsx (2) — 3/3 locales passed.", "pend": "Pendiente DoD: despliegue en staging y validación operativa con operadores (0 SP Done TI3).", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-52"}, {"key": "SCRUM-53", "hu": "HU-032", "summary": "[HU-032] Calidad UTF-8, ortografía y legibilidad institucional", "issuetype": "Feature", "status": "Testing", "sp": 5, "epic": "EP-07", "epic_key": "SCRUM-49", "epic_title": "Estabilidad Operativa y Resiliencia V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 145, "origin_short": "S8", "jira_sprints": [145], "jira_sprint_labels": ["S8 (ID 145)"], "acc": "En validación local TI3", "is_partial_ti2": false, "sha": "503b7b8", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/503b7b8", "crit": "Cero mojibake en pantallas y exportaciones; tildes y ñ correctas; encabezados sin recorte.", "tests": "utf8_orthography.test.ts (1) y compilación tsc -b / vite build (0 errores).", "pend": "Pendiente DoD: verificación visual final con operadores en staging.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-53"}, {"key": "SCRUM-54", "hu": "HU-033", "summary": "[HU-033] Navegación resiliente SPA y validación de pasos del Wizard", "issuetype": "Feature", "status": "Testing", "sp": 5, "epic": "EP-07", "epic_key": "SCRUM-49", "epic_title": "Estabilidad Operativa y Resiliencia V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 145, "origin_short": "S8", "jira_sprints": [145], "jira_sprint_labels": ["S8 (ID 145)"], "acc": "En validación local TI3", "is_partial_ti2": false, "sha": "b1e84b2", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/b1e84b2", "crit": "Navegación SPA sin recarga F5, aislamiento de fallos con RouteErrorBoundary y bloqueo Paso 0 sin activo.", "tests": "RouteErrorBoundary.test.tsx (2/2 locales passed) y build limpio.", "pend": "Pendiente DoD: prueba E2E continua y aceptación con operadores.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-54"}, {"key": "SCRUM-55", "hu": "HU-034", "summary": "[HU-034] Importación masiva institucional XLSX/XLSM robusta", "issuetype": "Feature", "status": "Testing", "sp": 8, "epic": "EP-07", "epic_key": "SCRUM-49", "epic_title": "Estabilidad Operativa y Resiliencia V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 146, "origin_short": "S9", "jira_sprints": [146], "jira_sprint_labels": ["S9 (ID 146)"], "acc": "En validación local TI3", "is_partial_ti2": false, "sha": "833c7fd", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/833c7fd", "crit": "Carga masiva .xlsm de 27 cabeceras Cauca hasta 500 activos sin HTTP 413, reporte por fila/columna y macros_executed=False.", "tests": "test_bulk_upload_xlsm_cauca.py (3) + 6 pruebas ETL — 9/9 locales passed.", "pend": "Pendiente DoD: barra de progreso incremental en Activos.tsx y prueba con operadores.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-55"}, {"key": "SCRUM-56", "hu": "HU-035", "summary": "[HU-035] Dashboard y KPIs de Riesgos resilientes con categorías homologadas", "issuetype": "Feature", "status": "Testing", "sp": 5, "epic": "EP-07", "epic_key": "SCRUM-49", "epic_title": "Estabilidad Operativa y Resiliencia V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 146, "origin_short": "S9", "jira_sprints": [146], "jira_sprint_labels": ["S9 (ID 146)"], "acc": "En validación local TI3", "is_partial_ti2": false, "sha": "63d1816", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816", "crit": "Paneles aislados ante error/vacío sin carga infinita, reintento individual y 8 categorías homologadas.", "tests": "dashboard_resilience.test.tsx (2/2 locales passed).", "pend": "Pendiente DoD: conciliación E2E en Riesgos.tsx y validación en staging.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-56"}, {"key": "SCRUM-57", "hu": "HU-036", "summary": "[HU-036] Unificación de matriz de riesgos responsiva y clasificación coherente", "issuetype": "Feature", "status": "Code Review", "sp": 5, "epic": "EP-09", "epic_key": "SCRUM-51", "epic_title": "Consistencia de Riesgos, Auditoría y Experiencia V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 147, "origin_short": "S10", "jira_sprints": [147], "jira_sprint_labels": ["S10 (ID 147)"], "acc": "En revisión técnica TI3", "is_partial_ti2": false, "sha": "f12efb1", "repo": "frontend", "sha_url": "https://github.com/lejabamo/smartauditoria_frontend/commit/f12efb1", "crit": "Tabla de decisión única 5x5 DAFP V7 de 4 zonas entre módulos y legibilidad a 1366x768.", "tests": "risk_matrix_dafp.test.ts (11 parametrizados locales passed).", "pend": "Pendiente DoD: sustituir render 4x5 en RiskMatrix4x5.tsx y validar en navegador 1366x768.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-57"}, {"key": "SCRUM-58", "hu": "HU-037", "summary": "[HU-037] Ficha institucional de activos y búsqueda de responsables", "issuetype": "Feature", "status": "Backlog", "sp": 8, "epic": "EP-08", "epic_key": "SCRUM-50", "epic_title": "Homologación Institucional de Activos y Riesgos V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 147, "origin_short": "S10", "jira_sprints": [147], "jira_sprint_labels": ["S10 (ID 147)"], "acc": "Pendiente TI3 (Backlog)", "is_partial_ti2": false, "sha": null, "repo": "frontend", "sha_url": null, "crit": "Ficha institucional de activos con 27 cabeceras Cauca, autocompletado de responsables y botón Evaluar Activo con RBAC.", "tests": "Auditoría estructural de 27 cabeceras confirmada; línea base test_activos_funcion_publica_api.py (2).", "pend": "En Backlog: migración controlada, componente Autocomplete y modal por pestañas.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-58"}, {"key": "SCRUM-59", "hu": "HU-038", "summary": "[HU-038] Auditorías: ver, editar y filtrar con RBAC y evidencia", "issuetype": "Feature", "status": "Code Review", "sp": 5, "epic": "EP-09", "epic_key": "SCRUM-51", "epic_title": "Consistencia de Riesgos, Auditoría y Experiencia V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 148, "origin_short": "S11", "jira_sprints": [148], "jira_sprint_labels": ["S11 (ID 148)"], "acc": "En revisión técnica TI3", "is_partial_ti2": false, "sha": "b948e0d", "repo": "backend", "sha_url": "https://github.com/lejabamo/smartauditoria_backend/commit/b948e0d", "crit": "Endpoints GET/PUT /api/auditorias/<id>, bloqueo HTTP 403 para Consultor, filtros, modales UI y bitácora.", "tests": "test_auditorias_crud_rbac_api.py (1 prueba integral local passed: 200/403/400/filtros).", "pend": "Pendiente DoD: modales Ver Detalle y Editar en AuditControl.tsx y bitácora persistente.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-59"}, {"key": "SCRUM-60", "hu": "HU-039", "summary": "[HU-039] Wizard institucional integral de riesgos y tratamiento", "issuetype": "Feature", "status": "Code Review", "sp": 8, "epic": "EP-08", "epic_key": "SCRUM-50", "epic_title": "Homologación Institucional de Activos y Riesgos V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 148, "origin_short": "S11", "jira_sprints": [148], "jira_sprint_labels": ["S11 (ID 148)"], "acc": "En revisión técnica TI3", "is_partial_ti2": false, "sha": "1d4546c", "repo": "engine", "sha_url": "https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c", "crit": "Recorrido vertical Wizard integral 8 pasos, contrato suggest_controls(trd, ley_1712), persistencia y fallback IA.", "tests": "test_vertical_service_integration.py (6/6 pasos vivo :5000 -> :18001) + 35 pruebas Engine (36/36 passed).", "pend": "Pendiente DoD: bloqueo secuencial pasos 1-6 en UI, buscador por nombre y validación con operadores.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-60"}, {"key": "SCRUM-61", "hu": "HU-040", "summary": "[HU-040] Reportes y tendencias: filtros, paginación y gráficas legibles", "issuetype": "Feature", "status": "Backlog", "sp": 5, "epic": "EP-09", "epic_key": "SCRUM-51", "epic_title": "Consistencia de Riesgos, Auditoría y Experiencia V4.0", "phase": "TI3", "release": "V4.0-TI3", "origin_sprint": 147, "origin_short": "S10", "jira_sprints": [147], "jira_sprint_labels": ["S10 (ID 147)"], "acc": "Pendiente TI3 (Backlog)", "is_partial_ti2": false, "sha": null, "repo": "frontend", "sha_url": null, "crit": "Listados paginados con chips de filtros, exportación coherente y tooltips porcentuales en gráficos.", "tests": "Línea base backend test_reportes_mapa_api.py (3 passed).", "pend": "En Backlog: paginación Paso 1 Wizard y mejoras visuales en InformeRiesgos y TendenciasSeguridad.", "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-61"}];
+  var SPRINTS = [{"id": 40, "short": "S1", "name": "Sprint 1 – Fund del Sistema", "phase": "TI2", "state": "closed", "plan": "22 feb – 28 feb 2026", "admin": "Cierre Jira: 18 mar 2026", "goal": "Configurar la base técnica del sistema e implementar el registro inicial de activos y la estructura de evaluación de riesgos.", "net_sp": 13, "origin_stories": ["SCRUM-10", "SCRUM-11", "SCRUM-12"], "carry_stories": [], "note": "Historias de origen S1 (SCRUM-10..12) arrastradas administrativamente hasta S4 en Jira; contabilizadas solo en S1."}, {"id": 41, "short": "S2", "name": "Sprint 2 Riesgos", "phase": "TI2", "state": "closed", "plan": "18 mar 2026", "admin": "Cierre Jira: 18 mar 2026", "goal": "Implementar la matriz de riesgos y automatizar el cálculo y clasificación del nivel de riesgo.", "net_sp": 16, "origin_stories": ["SCRUM-14", "SCRUM-15", "SCRUM-16"], "carry_stories": [], "note": "Historias SCRUM-14..16 registradas en S2 y reflejadas por arrastre en S3/S4/S5; sin duplicación de SP."}, {"id": 42, "short": "S3", "name": "Sprint 3 RAG", "phase": "TI2", "state": "closed", "plan": "18 mar – 27 mar 2026", "admin": "Cierre Jira: 24 abr 2026", "goal": "Implementar la base técnica del motor RAG incluyendo procesamiento de documentos ISO y configuración de base vectorial.", "net_sp": 21, "origin_stories": ["SCRUM-17", "SCRUM-18", "SCRUM-19"], "carry_stories": ["SCRUM-14", "SCRUM-15", "SCRUM-16"], "note": "Base técnica del motor RAG (SCRUM-17..19). SCRUM-18 quedó con aceptación parcial por cobertura 36/93."}, {"id": 43, "short": "S4", "name": "S4 – Integración RAG", "phase": "TI2", "state": "closed", "plan": "25 abr 2026", "admin": "Cierre Jira: 25 abr 2026", "goal": "Integrar el motor RAG con el módulo de evaluación de riesgos para generar sugerencias automáticas de controles ISO.", "net_sp": 18, "origin_stories": ["SCRUM-20", "SCRUM-21", "SCRUM-22"], "carry_stories": ["SCRUM-10", "SCRUM-11", "SCRUM-12", "SCRUM-16", "SCRUM-17", "SCRUM-18"], "note": "Integración RAG + Wizard (SCRUM-20..22). Incluye cierre administrativo de ítems arrastrados desde S1–S3."}, {"id": 44, "short": "S5-Dash", "name": "S5 – Dashboard", "phase": "TI2", "state": "closed", "plan": "25 abr – 02 may 2026", "admin": "Cierre Jira: 05 may 2026", "goal": "Desarrollar el dashboard ejecutivo para visualización estratégica de riesgos y controles.", "net_sp": 15, "origin_stories": ["SCRUM-23", "SCRUM-24", "SCRUM-25"], "carry_stories": ["SCRUM-16", "SCRUM-17", "SCRUM-18", "SCRUM-20", "SCRUM-21", "SCRUM-22"], "note": "Primer registro de Sprint 5 (Dashboard SCRUM-23..25, 15 SP). Al cerrarse en Ready, Jira las arrastró a S5-2 (ID 111) y S7 (ID 112)."}, {"id": 78, "short": "S5-MLOps", "name": "S5 – Hardening MLOps & Interfa", "phase": "TI2", "state": "closed", "plan": "25 abr – 27 abr 2026", "admin": "Cierre Jira: 05 may 2026", "goal": "Consolidar la arquitectura inteligente mediante trazabilidad forense (Data Lineage) y métricas de certeza RAG. Rediseñar la interfaz visual hacia un entorno experto, validando el rendimiento del modelo mediante metodologías Human-In-The-Loop y un despliegue silencioso (Shadow Deployment).", "net_sp": 28, "origin_stories": ["SCRUM-29", "SCRUM-30", "SCRUM-31", "SCRUM-32", "SCRUM-33", "SCRUM-34", "SCRUM-35"], "carry_stories": [], "note": "Segundo registro de Sprint 5 (Hardening MLOps e interfaz experta: SCRUM-29..35, 28 SP nuevos)."}, {"id": 111, "short": "S5-2", "name": "S5 – Hardening MLOps & Inter 2", "phase": "TI2", "state": "closed", "plan": "05 may – 07 may 2026", "admin": "Cierre Jira: 05 may 2026", "goal": "Sin objetivo propio registrado en Jira (contenedor histórico de arrastre de Sprint 5).", "net_sp": 0, "origin_stories": [], "carry_stories": ["SCRUM-23", "SCRUM-24", "SCRUM-25"], "note": "Registro histórico adicional de Sprint 5 (ID 111) conservado íntegro: contiene únicamente el arrastre de SCRUM-23..25 (0 SP nuevos netos para evitar doble conteo)."}, {"id": 45, "short": "S6", "name": "S6 – Seguridad", "phase": "TI2", "state": "closed", "plan": "24 abr – 08 may 2026", "admin": "Cierre Jira: 25 abr 2026", "goal": "Implementar autenticación segura, control de roles y pipeline básico de despliegue continuo.", "net_sp": 18, "origin_stories": ["SCRUM-26", "SCRUM-27", "SCRUM-28"], "carry_stories": [], "note": "Autenticación JWT, RBAC y CI/CD base (SCRUM-26..28). SCRUM-28 aceptada parcialmente por fallos remotos en backend/engine."}, {"id": 112, "short": "S7", "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre", "phase": "TI2", "state": "closed", "plan": "09 may – 15 nov 2026", "admin": "Cierre administrativo: 15 dic 2026, 11:38 COT", "goal": "Completar la homologación institucional con Gobernación del Cauca, gestión de usuarios RBAC, SoA 93 controles ISO 27002, Mapa Oficial DAFP V7, interoperabilidad Excel (.xlsm), trazabilidad GitHub Actions y Retrospectiva del Ciclo.", "net_sp": 60, "origin_stories": ["SCRUM-36", "SCRUM-37", "SCRUM-38", "SCRUM-39", "SCRUM-40", "SCRUM-41", "SCRUM-42", "SCRUM-44", "SCRUM-45"], "carry_stories": ["SCRUM-23", "SCRUM-24", "SCRUM-25"], "note": "60 SP nuevos (SCRUM-36..42, 44, 45) + 3 arrastres de S5 (SCRUM-23..25) = 12/12 Done. Cierre administrativo regularizado el 15/12/2026 (nota en SCRUM-44)."}, {"id": 145, "short": "S8", "name": "Sprint 8 — TI3 V4.0 — Estabilidad y sesiones", "phase": "TI3", "state": "future", "plan": "23 nov – 29 nov 2026", "admin": "Estado Jira: future (sin inicio administrativo)", "goal": "Implementar y validar localmente HU-031, HU-032 y HU-033: expiración segura de sesiones, codificación correcta y navegación/Wizard resiliente; obtener pruebas TDD y preparar validación operativa.", "net_sp": 15, "origin_stories": ["SCRUM-52", "SCRUM-53", "SCRUM-54"], "carry_stories": [], "note": "No se simulan ceremonias históricas. Avance técnico respaldado en commits a93c865, 503b7b8 y b1e84b2; 3/3 HU en Testing."}, {"id": 146, "short": "S9", "name": "Sprint 9 — TI3 V4.0 — Importación y monitoreo", "phase": "TI3", "state": "future", "plan": "30 nov – 06 dic 2026", "admin": "Estado Jira: future (sin inicio administrativo)", "goal": "Habilitar carga masiva institucional robusta y Dashboard/Riesgos resilientes: HU-034 y HU-035 (13 SP base), SCRUM-46 condicionado a capacidad y evidencia.", "net_sp": 13, "origin_stories": ["SCRUM-55", "SCRUM-56"], "carry_stories": [], "note": "Avance técnico respaldado en commits 833c7fd y 63d1816; 2/2 HU en Testing. SCRUM-46 (5 SP) permanece condicionado."}, {"id": 147, "short": "S10", "name": "Sprint 10 — TI3 V4.0 — Homologación y consistencia", "phase": "TI3", "state": "future", "plan": "07 dic – 13 dic 2026", "admin": "Estado Jira: future (sin inicio administrativo)", "goal": "Validar consistencia de matriz, ficha institucional y reportes: HU-036, HU-037, HU-040 (18 SP base); SCRUM-47 condicionado. Trabajo posible durante festivos y fin de semana.", "net_sp": 18, "origin_stories": ["SCRUM-57", "SCRUM-58", "SCRUM-61"], "carry_stories": [], "note": "SCRUM-57 en Code Review (f12efb1); SCRUM-58 y SCRUM-61 en Backlog (13 SP pendientes). SCRUM-47 (8 SP) condicionado."}, {"id": 148, "short": "S11", "name": "Sprint 11 — TI3 V4.0 — Auditoría, Wizard y release", "phase": "TI3", "state": "active", "plan": "14 dic – 20 dic 2026", "admin": "Inicio efectivo: 15 dic 2026, 11:38 COT · Fin: 20 dic 2026", "goal": "Cerrar flujo de auditoría y Wizard con HU-038 y HU-039 (13 SP base), CI/CD y GLPI SCRUM-48 condicionado, regresión, validación operadores y decisión de liberación V4.0.", "net_sp": 13, "origin_stories": ["SCRUM-59", "SCRUM-60"], "carry_stories": [], "note": "Sprint activo en Jira Cloud. SCRUM-59 (b948e0d) y SCRUM-60 (1d4546c, flujo vertical vivo) en Code Review. SCRUM-48 (5 SP) condicionado."}, {"id": 0, "short": "EP-06", "name": "Backlog Condicionado Post-Retrospectiva (Sin Sprint asignado)", "phase": "Condicionado", "state": "backlog", "plan": "Condicionado a capacidad remanente V4.0", "admin": "Sin sprint asignado en Jira Cloud", "goal": "Historias de deuda técnica y calidad IA derivadas de la retrospectiva TI2 (SCRUM-46, 47, 48). No duplican Story Points de TI3.", "net_sp": 18, "origin_stories": ["SCRUM-46", "SCRUM-47", "SCRUM-48"], "carry_stories": [], "note": "Trabajo Should-Have separado del compromiso base de 59 SP de TI3 (V4.0-TI3)."}];
+  var EXT_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+  var GIT_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="1.05" y1="12" x2="7" y2="12"/><line x1="17.01" y1="12" x2="22.96" y2="12"/></svg>';
+  var CAL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
 
-document.querySelectorAll('[data-f-epic]').forEach(function(b) {
-  b.addEventListener('click', function() {
-    document.querySelectorAll('[data-f-epic]').forEach(function(x) { x.classList.remove('active'); });
-    this.classList.add('active');
-    activeEpic = this.getAttribute('data-f-epic');
-    applyFilters();
+  var state = { phase: 'all', sprint: 'all', epic: 'all', status: 'all', q: '', issue: 'SCRUM-60' };
+
+  var selSprint = document.getElementById('selSprint');
+  SPRINTS.forEach(function(s) {
+    var opt = document.createElement('option');
+    opt.value = String(s.id);
+    opt.textContent = s.short + ' — ' + s.name + (s.id ? ' (ID ' + s.id + ')' : '');
+    selSprint.appendChild(opt);
   });
-});
-document.querySelectorAll('[data-f-status]').forEach(function(b) {
-  b.addEventListener('click', function() {
-    document.querySelectorAll('[data-f-status]').forEach(function(x) { x.classList.remove('active'); });
-    this.classList.add('active');
-    activeStatus = this.getAttribute('data-f-status');
-    applyFilters();
-  });
-});
 
-window.openHuDetail = function(idx) {
-  var d = HU_DATA[idx];
-  document.getElementById('huModalTitle').textContent = d.hu + ' · ' + d.jira + ' — ' + d.title;
-  document.getElementById('huModalSub').textContent = d.epic + ' · ' + d.sprint + ' · ' + d.sp + ' SP · Estado Jira: ' + d.status;
-  document.getElementById('huModalCrit').textContent = d.crit;
-  document.getElementById('huModalTests').textContent = d.tests;
-  document.getElementById('huModalPend').textContent = d.pend;
-  document.getElementById('huModalJira').href = d.jira_url;
-  var cm = document.getElementById('huModalCommit');
-  if (d.sha !== '—') {
-    cm.href = d.sha_url;
-    cm.textContent = 'Ver commit ' + d.sha + ' en GitHub ↗';
-    cm.style.display = 'inline';
-  } else {
-    cm.style.display = 'none';
+  var epicsSeen = {};
+  var selEpic = document.getElementById('selEpic');
+  STORIES.forEach(function(st) {
+    if (!epicsSeen[st.epic]) {
+      epicsSeen[st.epic] = true;
+      var opt = document.createElement('option');
+      opt.value = st.epic;
+      opt.textContent = st.epic + ' (' + st.epic_key + ') — ' + st.epic_title;
+      selEpic.appendChild(opt);
+    }
+  });
+
+  function badgeClass(status) {
+    if (status === 'Done') return 'badge b-done';
+    if (status === 'Testing') return 'badge b-testing';
+    if (status === 'Code Review') return 'badge b-review';
+    if (status === 'Ready') return 'badge b-active';
+    return 'badge b-backlog';
   }
-  document.getElementById('huModal').classList.add('open');
-};
-window.closeHuModal = function() {
-  document.getElementById('huModal').classList.remove('open');
-};
-document.getElementById('huModal').addEventListener('click', function(e) {
-  if (e.target === this) window.closeHuModal();
-});
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') window.closeHuModal();
-});
+
+  function readQuery() {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('phase')) state.phase = p.get('phase');
+    if (p.get('sprint')) state.sprint = p.get('sprint');
+    if (p.get('epic')) state.epic = p.get('epic');
+    if (p.get('status')) state.status = p.get('status');
+    if (p.get('q')) state.q = p.get('q');
+    if (p.get('issue')) state.issue = p.get('issue');
+  }
+
+  function syncUrl() {
+    var p = new URLSearchParams();
+    if (state.phase !== 'all') p.set('phase', state.phase);
+    if (state.sprint !== 'all') p.set('sprint', state.sprint);
+    if (state.epic !== 'all') p.set('epic', state.epic);
+    if (state.status !== 'all') p.set('status', state.status);
+    if (state.q) p.set('q', state.q);
+    if (state.issue) p.set('issue', state.issue);
+    var qs = p.toString();
+    var target = window.location.pathname + (qs ? '?' + qs : '');
+    window.history.replaceState(null, '', target);
+  }
+
+  function renderPanel(st) {
+    if (!st) return;
+    state.issue = st.key;
+    document.getElementById('pKicker').textContent = st.key + ' · ' + st.hu + ' · ' + st.phase;
+    document.getElementById('pTitle').textContent = st.summary;
+
+    var phaseCls = st.phase === 'TI3' ? 'tag-phase ti3' : (st.phase === 'Condicionado' ? 'tag-phase cond' : 'tag-phase');
+    var accCls = st.is_partial_ti2 ? 'badge b-active' : (st.phase === 'TI2' ? 'badge b-done' : 'badge b-backlog');
+    document.getElementById('pBadges').innerHTML =
+      '<span class="' + badgeClass(st.status) + '">Jira: ' + st.status + '</span>' +
+      '<span class="' + accCls + '">' + st.acc + '</span>' +
+      '<span class="' + phaseCls + '">' + st.sp + ' SP · ' + st.release + '</span>';
+
+    var sprintTrail = st.jira_sprint_labels.length ? st.jira_sprint_labels.join(' | ') : 'Sin sprint asignado (Backlog)';
+    document.getElementById('pMeta').innerHTML =
+      '<strong>Épica:</strong> ' + st.epic + ' (' + st.epic_key + ') — ' + st.epic_title + '<br>' +
+      '<strong>Sprint de origen contable:</strong> ' + st.origin_short + (st.origin_sprint ? ' (ID ' + st.origin_sprint + ')' : '') + '<br>' +
+      '<strong>Contenedores Jira registrados:</strong> ' + sprintTrail;
+
+    document.getElementById('pCrit').textContent = st.crit;
+    document.getElementById('pTests').textContent = st.tests;
+    document.getElementById('pPend').textContent = st.pend;
+
+    var acts = '<a href="' + st.jira_url + '" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:0.78rem;padding:0.46rem 0.85rem;">Abrir en Jira Cloud ' + EXT_ICON + '</a>';
+    if (st.sha && st.sha_url) {
+      acts += '<a href="' + st.sha_url + '" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.78rem;padding:0.46rem 0.85rem;">' + GIT_ICON + ' Commit ' + st.sha + ' (' + st.repo + ') ' + EXT_ICON + '</a>';
+    }
+    if (st.origin_sprint) {
+      acts += '<a href="scrum.html?sprint=' + st.origin_sprint + '&issue=' + st.key + '" class="btn btn-ghost" style="font-size:0.78rem;">' + CAL_ICON + ' Ver ' + st.origin_short + ' en Scrum</a>';
+    }
+    document.getElementById('pActions').innerHTML = acts;
+    syncUrl();
+  }
+
+  function render() {
+    document.querySelectorAll('#phaseBar [data-phase]').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-phase') === state.phase);
+    });
+    selSprint.value = state.sprint;
+    selEpic.value = state.epic;
+    document.getElementById('selStatus').value = state.status;
+    document.getElementById('txtSearch').value = state.q;
+
+    var q = state.q.trim().toLowerCase();
+    var filtered = STORIES.filter(function(st) {
+      if (state.phase !== 'all' && st.phase !== state.phase) return false;
+      if (state.sprint !== 'all') {
+        var sid = parseInt(state.sprint, 10);
+        if (sid === 0) {
+          if (st.origin_sprint !== null) return false;
+        } else {
+          if (st.origin_sprint !== sid && st.jira_sprints.indexOf(sid) === -1) return false;
+        }
+      }
+      if (state.epic !== 'all' && st.epic !== state.epic) return false;
+      if (state.status !== 'all' && st.status !== state.status) return false;
+      if (q) {
+        var hay = (st.key + ' ' + st.hu + ' ' + st.summary + ' ' + st.epic + ' ' + (st.sha || '') + ' ' + st.tests + ' ' + st.crit).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var spSum = filtered.reduce(function(acc, it) { return acc + it.sp; }, 0);
+    document.getElementById('resultSummary').textContent = 'Mostrando ' + filtered.length + ' de ' + STORIES.length + ' ítems (' + spSum + ' SP únicos)';
+
+    var tbody = document.getElementById('traceBody');
+    tbody.innerHTML = '';
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ink-600);padding:1.5rem;">No hay historias que coincidan con los filtros activos.</td></tr>';
+      return;
+    }
+
+    var activeItem = filtered.find(function(x) { return x.key === state.issue; }) || filtered[0];
+
+    filtered.forEach(function(st) {
+      var tr = document.createElement('tr');
+      tr.className = 'story-row' + (st.key === activeItem.key ? ' selected' : '');
+      tr.setAttribute('tabindex', '0');
+      tr.setAttribute('data-key', st.key);
+      var phaseCls = st.phase === 'TI3' ? 'tag-phase ti3' : (st.phase === 'Condicionado' ? 'tag-phase cond' : 'tag-phase');
+      var carryTag = (st.jira_sprints.length > 1) ? '<div style="font-size:0.68rem;color:var(--ink-600);margin-top:0.15rem;">Arrastre: ' + st.jira_sprints.length + ' sprints</div>' : '';
+      var accNote = '<div class="tag-acc' + (st.is_partial_ti2 ? ' partial' : '') + '">' + st.acc + '</div>';
+      var shaChip = st.sha ? ' <code>' + st.sha + '</code>' : '';
+      tr.innerHTML =
+        '<td><strong>' + st.key + '</strong><br><span style="font-size:0.74rem;color:var(--ink-600);">' + st.hu + '</span></td>' +
+        '<td><span class="' + phaseCls + '">' + st.phase + ' · ' + st.origin_short + '</span><br><span style="font-size:0.72rem;color:var(--ink-600);">' + st.epic + '</span>' + carryTag + '</td>' +
+        '<td><strong style="color:var(--ink-900);">' + st.summary + '</strong><br><span style="font-size:0.74rem;color:var(--ink-600);">' + st.tests + '</span>' + shaChip + '</td>' +
+        '<td style="text-align:center;font-weight:800;white-space:nowrap;">' + st.sp + ' SP</td>' +
+        '<td><span class="' + badgeClass(st.status) + '">' + st.status + '</span>' + accNote + '</td>';
+
+      function pick() {
+        document.querySelectorAll('#traceBody tr.selected').forEach(function(r) { r.classList.remove('selected'); });
+        tr.classList.add('selected');
+        renderPanel(st);
+      }
+      tr.addEventListener('click', pick);
+      tr.addEventListener('keydown', function(ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); }
+      });
+      tbody.appendChild(tr);
+    });
+
+    renderPanel(activeItem);
+  }
+
+  document.querySelectorAll('#phaseBar [data-phase]').forEach(function(b) {
+    b.addEventListener('click', function() { state.phase = this.getAttribute('data-phase'); render(); });
+  });
+  selSprint.addEventListener('change', function() { state.sprint = this.value; render(); });
+  selEpic.addEventListener('change', function() { state.epic = this.value; render(); });
+  document.getElementById('selStatus').addEventListener('change', function() { state.status = this.value; render(); });
+  document.getElementById('txtSearch').addEventListener('input', function() { state.q = this.value; render(); });
+  document.getElementById('btnResetFilters').addEventListener('click', function() {
+    state = { phase: 'all', sprint: 'all', epic: 'all', status: 'all', q: '', issue: 'SCRUM-60' };
+    render();
+  });
+  document.getElementById('btnCopyDeepLink').addEventListener('click', function() {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url);
+    }
+    var toast = document.getElementById('copyToast');
+    toast.textContent = 'Enlace copiado';
+    setTimeout(function() { toast.textContent = ''; }, 2200);
+  });
+
+  readQuery();
+  render();
+})();
 </script>
 </body>
 </html>
