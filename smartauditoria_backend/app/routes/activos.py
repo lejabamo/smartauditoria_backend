@@ -170,6 +170,21 @@ def create_activo():
             except Exception:
                 return None
 
+        def parse_cia_1_5(val):
+            if val is None or val == '':
+                return None
+            try:
+                num = int(val)
+                return max(1, min(5, num))
+            except (ValueError, TypeError):
+                return None
+
+        vc = parse_cia_1_5(data.get('valor_confidencialidad'))
+        vi = parse_cia_1_5(data.get('valor_integridad'))
+        vd = parse_cia_1_5(data.get('valor_disponibilidad'))
+        cia_vals = [v for v in (vc, vi, vd) if v is not None]
+        promedio_cia = round(sum(cia_vals) / len(cia_vals), 2) if cia_vals else None
+
         activo = Activo(
             Nombre=data.get('Nombre'),
             Descripcion=data.get('Descripcion'),
@@ -213,6 +228,16 @@ def create_activo():
             objeto_legitimo_excepcion=data.get('objeto_legitimo_excepcion'),
             fundamento_legal=data.get('fundamento_legal'),
             excepcion_alcance=data.get('excepcion_alcance'),
+            # Homologación Cauca 28 cols (SCRUM-58 / HU-037)
+            serial=data.get('serial'),
+            secretaria=data.get('secretaria'),
+            grupo_interno=data.get('grupo_interno'),
+            marca=data.get('marca'),
+            modelo=data.get('modelo'),
+            valor_confidencialidad=vc,
+            valor_integridad=vi,
+            valor_disponibilidad=vd,
+            promedio_cia=promedio_cia,
         )
         
         db.session.add(activo)
@@ -337,6 +362,28 @@ def update_activo(activo_id):
             activo.fundamento_legal = data['fundamento_legal']
         if 'excepcion_alcance' in data:
             activo.excepcion_alcance = data['excepcion_alcance']
+
+        # Homologación Cauca 28 cols (SCRUM-58 / HU-037)
+        for field_name in ('serial', 'secretaria', 'grupo_interno', 'marca', 'modelo'):
+            if field_name in data:
+                setattr(activo, field_name, data[field_name])
+
+        def parse_cia_1_5_upd(val):
+            if val is None or val == '':
+                return None
+            try:
+                return max(1, min(5, int(val)))
+            except (ValueError, TypeError):
+                return None
+
+        cia_touched = False
+        for cia_col in ('valor_confidencialidad', 'valor_integridad', 'valor_disponibilidad'):
+            if cia_col in data:
+                setattr(activo, cia_col, parse_cia_1_5_upd(data[cia_col]))
+                cia_touched = True
+        if cia_touched:
+            vals = [v for v in (activo.valor_confidencialidad, activo.valor_integridad, activo.valor_disponibilidad) if v is not None]
+            activo.promedio_cia = round(sum(vals) / len(vals), 2) if vals else None
         
         db.session.commit()
         logger.info("Activo actualizado: id=%s", activo_id)

@@ -132,3 +132,41 @@ def test_api_copilot_assess_asset(client, auth_header):
     assert "valoracion_cid" in data
     assert "action_chips" in data
     assert len(data["action_chips"]) >= 2
+
+
+def test_api_cauca_28_cols_y_promedio_cia_1_5(client, auth_header):
+    """SCRUM-58 / HU-037: Persiste campos institucionales Cauca (serial, secretaría, grupo, marca, modelo, CIA 1-5 y promedio)."""
+    payload = {
+        "Nombre": "Servidor Matrículas Cauca 28 Cols",
+        "Descripcion": "Prueba homologación 28 columnas Cauca sobre MariaDB 10.11",
+        "Tipo_Activo": "Hardware",
+        "serial": "SRV-CAUCA-9901",
+        "secretaria": "Secretaría de Educación y Cultura",
+        "grupo_interno": "Oficina de Tecnologías de la Información",
+        "marca": "Dell",
+        "modelo": "PowerEdge R750",
+        "valor_confidencialidad": 5,
+        "valor_integridad": 4,
+        "valor_disponibilidad": 5,
+    }
+    res_post = client.post('/api/activos/', data=json.dumps(payload), headers=auth_header)
+    assert res_post.status_code == 201, res_post.data
+    created = res_post.get_json()
+    aid = created["ID_Activo"]
+    assert created["serial"] == "SRV-CAUCA-9901"
+    assert created["secretaria"] == "Secretaría de Educación y Cultura"
+    assert created["grupo_interno"] == "Oficina de Tecnologías de la Información"
+    assert created["marca"] == "Dell"
+    assert created["modelo"] == "PowerEdge R750"
+    assert created["promedio_cia"] == 4.67
+
+    # Actualizar CIA 1-5 vía PUT y comprobar recálculo de promedio_cia
+    res_put = client.put(
+        f'/api/activos/{aid}',
+        data=json.dumps({"valor_confidencialidad": 3, "valor_integridad": 3, "valor_disponibilidad": 3, "modelo": "PowerEdge R760"}),
+        headers=auth_header,
+    )
+    assert res_put.status_code == 200, res_put.data
+    updated = res_put.get_json()
+    assert updated["modelo"] == "PowerEdge R760"
+    assert updated["promedio_cia"] == 3.0

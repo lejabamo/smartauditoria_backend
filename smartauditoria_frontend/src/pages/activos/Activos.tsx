@@ -105,6 +105,15 @@ const initialFormData: CreateActivoData = {
   requiere_backup: true,
   frecuencia_backup_general: '',
   tiempo_retencion_general: '',
+  serial: '',
+  secretaria: '',
+  grupo_interno: '',
+  marca: '',
+  modelo: '',
+  valor_confidencialidad: 3,
+  valor_integridad: 4,
+  valor_disponibilidad: 3,
+  promedio_cia: 3.33,
 };
 
 const Activos: React.FC = () => {
@@ -324,6 +333,15 @@ const Activos: React.FC = () => {
         requiere_backup: activo.requiere_backup ?? true,
         frecuencia_backup_general: activo.frecuencia_backup_general || '',
         tiempo_retencion_general: activo.tiempo_retencion_general || '',
+        serial: activo.serial || '',
+        secretaria: activo.secretaria || '',
+        grupo_interno: activo.grupo_interno || '',
+        marca: activo.marca || '',
+        modelo: activo.modelo || '',
+        valor_confidencialidad: activo.valor_confidencialidad ?? 3,
+        valor_integridad: activo.valor_integridad ?? 3,
+        valor_disponibilidad: activo.valor_disponibilidad ?? 3,
+        promedio_cia: activo.promedio_cia ?? null,
       });
     } else {
       setEditingActivo(null);
@@ -1664,6 +1682,28 @@ const Activos: React.FC = () => {
                   />
                 </Grid>
 
+                {/* Homologación Gobernación del Cauca (28 cols / SCRUM-58) */}
+                <Grid size={{ xs: 12, sm: 6 }}>
+                  <TextField
+                    fullWidth
+                    label="Secretaría / Dependencia (Cauca)"
+                    value={formData.secretaria || ''}
+                    onChange={(e) => setFormData({ ...formData, secretaria: e.target.value })}
+                    placeholder="Ej: Secretaría de Educación y Cultura"
+                    InputProps={{ sx: { borderRadius: '12px' } }}
+                  />
+                </Grid>
+                <Grid size={{ xs: 12, sm: 6 }}>
+                  <TextField
+                    fullWidth
+                    label="Grupo Interno de Trabajo"
+                    value={formData.grupo_interno || ''}
+                    onChange={(e) => setFormData({ ...formData, grupo_interno: e.target.value })}
+                    placeholder="Ej: Oficina de Tecnologías de la Información"
+                    InputProps={{ sx: { borderRadius: '12px' } }}
+                  />
+                </Grid>
+
                 {/* ── Asignación de Responsable del Activo (SGSI) ── */}
                 <Grid size={{ xs: 12 }}>
                   <Paper 
@@ -1704,60 +1744,71 @@ const Activos: React.FC = () => {
                     </Box>
 
                     <Grid container spacing={2}>
-                      <Grid size={{ xs: 12, sm: 8 }}>
-                        <FormControl fullWidth>
-                          <InputLabel id="propietario-label">Usuario Responsable / Propietario (Líder del Activo)</InputLabel>
-                          <Select
-                            labelId="propietario-label"
-                            value={formData.ID_Propietario || ''}
-                            onChange={(e) => setFormData({ ...formData, ID_Propietario: e.target.value ? Number(e.target.value) : undefined })}
-                            label="Usuario Responsable / Propietario (Líder del Activo)"
-                            sx={{ borderRadius: '10px', backgroundColor: '#FFFFFF' }}
-                          >
-                            <MenuItem value="">
-                              <em>-- Sin Asignar / Seleccionar luego --</em>
-                            </MenuItem>
-                            {usuariosList.map((u: any) => (
-                              <MenuItem key={u.id || u.id_usuario} value={u.id || u.id_usuario}>
-                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                  <Avatar sx={{ width: 26, height: 26, fontSize: '0.75rem', bgcolor: '#1D3867' }}>
-                                    {(u.nombre || u.nombre_completo || 'U')[0].toUpperCase()}
-                                  </Avatar>
-                                  <Box>
-                                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#1E293B' }}>
-                                      {u.nombre || u.nombre_completo}
-                                    </Typography>
-                                    <Typography variant="caption" sx={{ color: '#64748B' }}>
-                                      {u.puesto || u.puesto_organizacion || 'Funcionario'} • {u.email || u.email_institucional}
-                                    </Typography>
-                                  </Box>
-                                </Box>
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        </FormControl>
+                      <Grid size={{ xs: 12, sm: 7 }}>
+                        <Autocomplete
+                          fullWidth
+                          options={usuariosList}
+                          value={usuariosList.find((u: any) => (u.id || u.id_usuario) === formData.ID_Propietario) || null}
+                          onChange={(_e, newVal: any) =>
+                            setFormData({ ...formData, ID_Propietario: newVal ? Number(newVal.id || newVal.id_usuario) : undefined })
+                          }
+                          getOptionLabel={(u: any) =>
+                            `${u.nombre || u.nombre_completo || ''} (${u.email || u.email_institucional || 'Sin correo'})`
+                          }
+                          isOptionEqualToValue={(opt: any, val: any) =>
+                            (opt.id || opt.id_usuario) === (val.id || val.id_usuario)
+                          }
+                          renderOption={(props, u: any) => (
+                            <Box component="li" {...props} key={u.id || u.id_usuario} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, py: 1 }}>
+                              <Avatar sx={{ width: 26, height: 26, fontSize: '0.75rem', bgcolor: '#1D3867' }}>
+                                {(u.nombre || u.nombre_completo || 'U')[0].toUpperCase()}
+                              </Avatar>
+                              <Box>
+                                <Typography variant="body2" sx={{ fontWeight: 600, color: '#1E293B' }}>
+                                  {u.nombre || u.nombre_completo}
+                                </Typography>
+                                <Typography variant="caption" sx={{ color: '#64748B' }}>
+                                  {u.puesto || u.puesto_organizacion || 'Funcionario'} • {u.email || u.email_institucional}
+                                </Typography>
+                              </Box>
+                            </Box>
+                          )}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label="Usuario Responsable / Propietario (Búsqueda predictiva)"
+                              placeholder="Escribir nombre, correo o dependencia..."
+                              sx={{ backgroundColor: '#FFFFFF', borderRadius: '10px' }}
+                            />
+                          )}
+                          noOptionsText="Sin funcionarios coincidentes"
+                        />
                       </Grid>
 
-                      <Grid size={{ xs: 12, sm: 4 }}>
-                        <FormControl fullWidth>
-                          <InputLabel id="custodio-label">Custodio Técnico (Opcional)</InputLabel>
-                          <Select
-                            labelId="custodio-label"
-                            value={formData.ID_Custodio || ''}
-                            onChange={(e) => setFormData({ ...formData, ID_Custodio: e.target.value ? Number(e.target.value) : undefined })}
-                            label="Custodio Técnico (Opcional)"
-                            sx={{ borderRadius: '10px', backgroundColor: '#FFFFFF' }}
-                          >
-                            <MenuItem value="">
-                              <em>-- Ninguno --</em>
-                            </MenuItem>
-                            {usuariosList.map((u: any) => (
-                              <MenuItem key={u.id || u.id_usuario} value={u.id || u.id_usuario}>
-                                {u.nombre || u.nombre_completo} ({u.puesto || 'Custodio'})
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        </FormControl>
+                      <Grid size={{ xs: 12, sm: 5 }}>
+                        <Autocomplete
+                          fullWidth
+                          options={usuariosList}
+                          value={usuariosList.find((u: any) => (u.id || u.id_usuario) === formData.ID_Custodio) || null}
+                          onChange={(_e, newVal: any) =>
+                            setFormData({ ...formData, ID_Custodio: newVal ? Number(newVal.id || newVal.id_usuario) : undefined })
+                          }
+                          getOptionLabel={(u: any) =>
+                            `${u.nombre || u.nombre_completo || ''} (${u.puesto || u.puesto_organizacion || 'Custodio'})`
+                          }
+                          isOptionEqualToValue={(opt: any, val: any) =>
+                            (opt.id || opt.id_usuario) === (val.id || val.id_usuario)
+                          }
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label="Custodio Técnico (Opcional)"
+                              placeholder="Buscar custodio..."
+                              sx={{ backgroundColor: '#FFFFFF', borderRadius: '10px' }}
+                            />
+                          )}
+                          noOptionsText="Sin custodios coincidentes"
+                        />
                       </Grid>
                     </Grid>
                   </Paper>
@@ -1841,6 +1892,38 @@ const Activos: React.FC = () => {
                     label="Idioma"
                     value={formData.idioma || 'Español'}
                     onChange={(e) => setFormData({ ...formData, idioma: e.target.value })}
+                    InputProps={{ sx: { borderRadius: '12px' } }}
+                  />
+                </Grid>
+
+                {/* Campos técnicos institucionales Cauca (SCRUM-58) */}
+                <Grid size={{ xs: 12, sm: 4 }}>
+                  <TextField
+                    fullWidth
+                    label="Serial / Código Inventario"
+                    value={formData.serial || ''}
+                    onChange={(e) => setFormData({ ...formData, serial: e.target.value })}
+                    placeholder="Ej: SRV-CAUCA-2026-001"
+                    InputProps={{ sx: { borderRadius: '12px' } }}
+                  />
+                </Grid>
+                <Grid size={{ xs: 12, sm: 4 }}>
+                  <TextField
+                    fullWidth
+                    label="Marca / Fabricante"
+                    value={formData.marca || ''}
+                    onChange={(e) => setFormData({ ...formData, marca: e.target.value })}
+                    placeholder="Ej: Dell, Cisco, MariaDB"
+                    InputProps={{ sx: { borderRadius: '12px' } }}
+                  />
+                </Grid>
+                <Grid size={{ xs: 12, sm: 4 }}>
+                  <TextField
+                    fullWidth
+                    label="Modelo / Versión Técnica"
+                    value={formData.modelo || ''}
+                    onChange={(e) => setFormData({ ...formData, modelo: e.target.value })}
+                    placeholder="Ej: PowerEdge R750 / 10.11 LTS"
                     InputProps={{ sx: { borderRadius: '12px' } }}
                   />
                 </Grid>
@@ -1961,6 +2044,65 @@ const Activos: React.FC = () => {
                       <MenuItem value="Bajo">Bajo (Baja rotación / RTO flexible)</MenuItem>
                     </Select>
                   </FormControl>
+                </Grid>
+
+                {/* Escala Numérica CIA 1-5 y Promedio CIA (Homologación Cauca SCRUM-58) */}
+                <Grid size={{ xs: 12 }}>
+                  <Paper elevation={0} sx={{ p: 2, borderRadius: '12px', border: '1px solid #CBD5E1', bgcolor: '#F8FAFC' }}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5, flexWrap: 'wrap', gap: 1 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#1D3867' }}>
+                        Valoración Cuantitativa CIA (Escala Institucional 1–5)
+                      </Typography>
+                      <Chip
+                        label={`Promedio CIA: ${(
+                          ((formData.valor_confidencialidad ?? 3) +
+                            (formData.valor_integridad ?? 3) +
+                            (formData.valor_disponibilidad ?? 3)) /
+                          3
+                        ).toFixed(2)} / 5.00`}
+                        color="primary"
+                        size="small"
+                        sx={{ fontWeight: 700 }}
+                      />
+                    </Box>
+                    <Grid container spacing={2}>
+                      {([
+                        ['valor_confidencialidad', 'Confidencialidad (1–5)'],
+                        ['valor_integridad', 'Integridad (1–5)'],
+                        ['valor_disponibilidad', 'Disponibilidad (1–5)'],
+                      ] as const).map(([key, label]) => (
+                        <Grid key={key} size={{ xs: 12, sm: 4 }}>
+                          <FormControl fullWidth size="small">
+                            <InputLabel>{label}</InputLabel>
+                            <Select
+                              value={(formData as any)[key] ?? 3}
+                              label={label}
+                              onChange={(e) => {
+                                const val = Number(e.target.value);
+                                const next = { ...formData, [key]: val };
+                                const avg = Number(
+                                  (
+                                    ((next.valor_confidencialidad ?? 3) +
+                                      (next.valor_integridad ?? 3) +
+                                      (next.valor_disponibilidad ?? 3)) /
+                                    3
+                                  ).toFixed(2)
+                                );
+                                setFormData({ ...next, promedio_cia: avg });
+                              }}
+                              sx={{ bgcolor: '#FFFFFF', borderRadius: '10px' }}
+                            >
+                              {[1, 2, 3, 4, 5].map((n) => (
+                                <MenuItem key={n} value={n}>
+                                  {n} — {n === 1 ? 'Muy Bajo' : n === 2 ? 'Bajo' : n === 3 ? 'Medio' : n === 4 ? 'Alto' : 'Crítico'}
+                                </MenuItem>
+                              ))}
+                            </Select>
+                          </FormControl>
+                        </Grid>
+                      ))}
+                    </Grid>
+                  </Paper>
                 </Grid>
 
                 <Grid size={{ xs: 12, sm: 6 }}>
@@ -2328,9 +2470,22 @@ const Activos: React.FC = () => {
                       </Typography>
                     </Grid>
                     <Grid size={{ xs: 12, md: 4 }}>
-                      <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600, display: 'block' }}>VALORACIÓN CID</Typography>
+                      <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600, display: 'block' }}>VALORACIÓN CID / PROMEDIO CIA</Typography>
                       <Typography variant="body2" sx={{ fontWeight: 600, color: '#1E293B' }}>
                         C({detalleActivo.activo?.Nivel_Clasificacion_Confidencialidad || 'Medio'}) I({detalleActivo.activo?.Nivel_Clasificacion_Integridad || 'Alto'}) D({detalleActivo.activo?.Nivel_Clasificacion_Disponibilidad || 'Medio'})
+                        {detalleActivo.activo?.promedio_cia ? ` • Promedio: ${Number(detalleActivo.activo.promedio_cia).toFixed(2)}/5` : ''}
+                      </Typography>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 4 }}>
+                      <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600, display: 'block' }}>SECRETARÍA / GRUPO INTERNO</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 500, color: '#1E293B' }}>
+                        {detalleActivo.activo?.secretaria || 'N/A'} {detalleActivo.activo?.grupo_interno ? `• ${detalleActivo.activo.grupo_interno}` : ''}
+                      </Typography>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 4 }}>
+                      <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600, display: 'block' }}>SERIAL / MARCA / MODELO</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 500, color: '#1E293B' }}>
+                        {detalleActivo.activo?.serial || 'N/A'} • {detalleActivo.activo?.marca || 'N/A'} {detalleActivo.activo?.modelo || ''}
                       </Typography>
                     </Grid>
                     <Grid size={{ xs: 12, md: 4 }}>

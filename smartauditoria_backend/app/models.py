@@ -253,6 +253,16 @@ class Activo(db.Model):
     objeto_legitimo_excepcion = db.Column(db.Text)
     fundamento_legal = db.Column(db.Text)
     excepcion_alcance = db.Column(db.String(50))
+    # Homologación Institucional Gobernación del Cauca (28 cols / SCRUM-58 / HU-037)
+    serial = db.Column(db.String(100))
+    secretaria = db.Column(db.String(150))
+    grupo_interno = db.Column(db.String(150))
+    marca = db.Column(db.String(100))
+    modelo = db.Column(db.String(100))
+    valor_confidencialidad = db.Column(db.Integer)
+    valor_integridad = db.Column(db.Integer)
+    valor_disponibilidad = db.Column(db.Integer)
+    promedio_cia = db.Column(db.Float)
 
     # Relaciones
     riesgos = db.relationship('RiesgoActivo', backref='activo', lazy='dynamic')
@@ -310,6 +320,16 @@ class Activo(db.Model):
             'objeto_legitimo_excepcion': self.objeto_legitimo_excepcion,
             'fundamento_legal': self.fundamento_legal,
             'excepcion_alcance': self.excepcion_alcance,
+            # Homologación Cauca 28 columnas (SCRUM-58 / HU-037)
+            'serial': self.serial,
+            'secretaria': self.secretaria,
+            'grupo_interno': self.grupo_interno,
+            'marca': self.marca,
+            'modelo': self.modelo,
+            'valor_confidencialidad': self.valor_confidencialidad,
+            'valor_integridad': self.valor_integridad,
+            'valor_disponibilidad': self.valor_disponibilidad,
+            'promedio_cia': round(float(self.promedio_cia), 2) if self.promedio_cia is not None else None,
         }
 
 class Riesgo(db.Model):

@@ -54,6 +54,16 @@ export interface Activo {
   objeto_legitimo_excepcion?: string;
   fundamento_legal?: string;
   excepcion_alcance?: string;
+  // Homologación Cauca 28 cols (SCRUM-58 / HU-037)
+  serial?: string;
+  secretaria?: string;
+  grupo_interno?: string;
+  marca?: string;
+  modelo?: string;
+  valor_confidencialidad?: number;
+  valor_integridad?: number;
+  valor_disponibilidad?: number;
+  promedio_cia?: number | null;
 }
 
 export interface CreateActivoData {
@@ -100,6 +110,16 @@ export interface CreateActivoData {
   objeto_legitimo_excepcion?: string;
   fundamento_legal?: string;
   excepcion_alcance?: string;
+  // Homologación Cauca 28 cols (SCRUM-58 / HU-037)
+  serial?: string;
+  secretaria?: string;
+  grupo_interno?: string;
+  marca?: string;
+  modelo?: string;
+  valor_confidencialidad?: number;
+  valor_integridad?: number;
+  valor_disponibilidad?: number;
+  promedio_cia?: number | null;
 }
 
 export interface UpdateActivoData extends Partial<CreateActivoData> {}
