@@ -54,3 +54,8 @@ tmp/
 scratch/
 .gemini/
 *.tar.gz
+
+
+# Guiones privados de sustentacion (no publicar en repositorios publicos)
+**/GUION_PRIVADO_*.md
+GUION_PRIVADO_*.md
