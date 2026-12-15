@@ -1,30 +1,29 @@
 import os
 from dotenv import load_dotenv
 
-# Cargar el archivo .env desde la raíz del proyecto
-basedir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-load_dotenv(os.path.join(basedir, '.env'))
+# Cargar el archivo .env desde smartauditoria_backend/ y, como respaldo, desde la raíz del proyecto
+backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+basedir = os.path.abspath(os.path.join(backend_dir, '..'))
+load_dotenv(os.path.join(backend_dir, '.env'), override=False)
+load_dotenv(os.path.join(basedir, '.env'), override=False)
 
 class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY') or ''
     
     # Configuración de base de datos desde variables de entorno
-    # Si DATABASE_URL está definido, usarlo (para SQLite)
-    # Si no, usar configuración MySQL
+    # Motor oficial: MariaDB 10.11 (esquema sgsri_db). DATABASE_URL tiene prioridad.
     DATABASE_URL = os.environ.get('DATABASE_URL')
     
     if DATABASE_URL:
-        # Usar SQLite si DATABASE_URL está configurado
         SQLALCHEMY_DATABASE_URI = DATABASE_URL
     else:
-        # Configuración MySQL por defecto
-        DB_USER = os.environ.get('DB_USER', 'root')
+        # Configuración MariaDB/MySQL por defecto alineada con docker-compose.yml (sgsri_db)
+        DB_USER = os.environ.get('DB_USER', 'sgsri_user')
         DB_PASSWORD = os.environ.get('DB_PASSWORD') or ''
         DB_HOST = os.environ.get('DB_HOST', 'localhost')
         DB_PORT = os.environ.get('DB_PORT', '3306')
-        DB_NAME = os.environ.get('DB_NAME', 'sgri')
+        DB_NAME = os.environ.get('DB_NAME', 'sgsri_db')
         
-        # Construir la URI de la base de datos MySQL
         SQLALCHEMY_DATABASE_URI = f'mysql+mysqlconnector://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}?auth_plugin=mysql_native_password&charset=utf8mb4'
     
     SQLALCHEMY_TRACK_MODIFICATIONS = False

@@ -31,8 +31,8 @@ run_init_db.py
 start_sgsri.py
 fix_db.py
 
-# Base de datos local
-data/
+# Base de datos local (anclado a la raiz para no excluir app/data/ del motor IA)
+/data/
 *.sqlite3
 *.db
 *.sql

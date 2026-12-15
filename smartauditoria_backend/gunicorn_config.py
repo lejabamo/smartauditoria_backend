@@ -8,7 +8,8 @@ import os
 
 # Configuración del servidor
 bind = os.environ.get('GUNICORN_BIND', '0.0.0.0:5000')
-workers = int(os.environ.get('GUNICORN_WORKERS', multiprocessing.cpu_count() * 2 + 1))
+# Tope seguro de workers para no agotar max_connections (151) de MariaDB en VPS
+workers = int(os.environ.get('GUNICORN_WORKERS', min(multiprocessing.cpu_count() * 2 + 1, 4)))
 worker_class = 'sync'
 worker_connections = 1000
 timeout = 120
@@ -50,8 +51,14 @@ def pre_fork(server, worker):
     pass
 
 def post_fork(server, worker):
-    """Callback después de crear un worker"""
+    """Callback después de crear un worker: reinicia el pool SQLAlchemy tras fork con preload_app=True."""
     server.log.info(f"Worker {worker.pid} iniciado")
+    try:
+        from app import db
+        if db.engine is not None:
+            db.engine.dispose()
+    except Exception:
+        pass
 
 def post_worker_init(worker):
     """Callback después de inicializar un worker"""
