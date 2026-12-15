@@ -14,14 +14,22 @@ from ..models import db, Activo
 
 logger = get_logger(__name__)
 
-# Mapeo de cabeceras comunes a los atributos del modelo Activo DAFP V7
+# Límite oficial de archivo para carga masiva institucional (50 MB)
+MAX_BULK_UPLOAD_BYTES = 50 * 1024 * 1024
+
+# Mapeo de cabeceras comunes y de la plantilla institucional Cauca (27 columnas)
 HEADER_MAPPING = {
     # Nombre
     "nombre": "Nombre",
     "nombre del activo": "Nombre",
+    "nombre de activo": "Nombre",
     "nombre_activo": "Nombre",
     "activo": "Nombre",
     "nombreactivo": "Nombre",
+
+    # Serial / Identificador físico o institucional
+    "serial activo": "identificador_trd",
+    "serial": "identificador_trd",
 
     # Descripción
     "descripcion": "Descripcion",
@@ -36,15 +44,21 @@ HEADER_MAPPING = {
     "categoria": "Tipo_Activo",
     "categoría": "Tipo_Activo",
 
-    # Subtipo
+    # Subtipo / Marca / Modelo
     "subtipo": "subtipo_activo",
     "subtipo de activo": "subtipo_activo",
     "subtipo_activo": "subtipo_activo",
+    "marca": "subtipo_activo",
 
-    # Macroproceso & Proceso
+    # Macroproceso & Proceso & Secretaría / Grupo Interno
     "macroproceso": "macroproceso",
     "macro proceso": "macroproceso",
+    "secretaria": "macroproceso",
+    "secretaría": "macroproceso",
     "proceso": "proceso",
+    "grupo interno / area": "proceso",
+    "grupo interno / área": "proceso",
+    "grupo interno": "proceso",
 
     # TRD & Responsable
     "identificador trd": "identificador_trd",
@@ -56,12 +70,15 @@ HEADER_MAPPING = {
     "oficina_responsable": "oficina_responsable",
     "responsable": "oficina_responsable",
     "oficina": "oficina_responsable",
+    "propietario del activo": "oficina_responsable",
 
     # Serie & Subserie
     "serie documental": "serie_documental",
+    "serie documental (trd)": "serie_documental",
     "serie_documental": "serie_documental",
     "serie": "serie_documental",
     "subserie documental": "subserie_documental",
+    "subserie documental (trd)": "subserie_documental",
     "subserie_documental": "subserie_documental",
     "subserie": "subserie_documental",
 
@@ -71,6 +88,7 @@ HEADER_MAPPING = {
     "soporte": "soporte_registro",
     "soporte / registro": "soporte_registro",
     "medio conservacion": "medio_conservacion",
+    "medio de conservacion": "medio_conservacion",
     "medio conservación": "medio_conservacion",
     "medio_conservacion": "medio_conservacion",
     "medio": "medio_conservacion",
@@ -87,25 +105,33 @@ HEADER_MAPPING = {
     "es_clasificada_reservada": "es_clasificada_reservada",
     "clasificada reservada": "es_clasificada_reservada",
     "clasificada_reservada": "es_clasificada_reservada",
+    "clasificacion legal": "es_clasificada_reservada",
     "ley 1712": "es_clasificada_reservada",
     "reservada": "es_clasificada_reservada",
     "objeto legitimo excepcion": "objeto_legitimo_excepcion",
+    "objeto legitimo de excepcion": "objeto_legitimo_excepcion",
     "objeto_legitimo_excepcion": "objeto_legitimo_excepcion",
     "fundamento legal": "fundamento_legal",
+    "fundamento legal / constitucional": "fundamento_legal",
     "fundamento_legal": "fundamento_legal",
     "alcance excepcion": "excepcion_alcance",
+    "excepcion total o parcial": "excepcion_alcance",
     "excepcion_alcance": "excepcion_alcance",
 
     # Valoración CIA / CID
     "confidencialidad": "Nivel_Clasificacion_Confidencialidad",
+    "confidencialidad (c)": "Nivel_Clasificacion_Confidencialidad",
     "c": "Nivel_Clasificacion_Confidencialidad",
     "integridad": "Nivel_Clasificacion_Integridad",
+    "integridad (i)": "Nivel_Clasificacion_Integridad",
     "i": "Nivel_Clasificacion_Integridad",
     "disponibilidad": "Nivel_Clasificacion_Disponibilidad",
+    "disponibilidad (d)": "Nivel_Clasificacion_Disponibilidad",
     "d": "Nivel_Clasificacion_Disponibilidad",
 
     # Criticidad y Estado
     "criticidad": "nivel_criticidad_negocio",
+    "criticidad general": "nivel_criticidad_negocio",
     "criticidad negocio": "nivel_criticidad_negocio",
     "nivel criticidad": "nivel_criticidad_negocio",
     "nivel_criticidad_negocio": "nivel_criticidad_negocio",
@@ -116,10 +142,12 @@ HEADER_MAPPING = {
     # Ubicación y Backup
     "ubicacion consulta": "ubicacion_consulta",
     "ubicacion_consulta": "ubicacion_consulta",
+    "lugar de consulta / ubicacion": "ubicacion_consulta",
     "ubicacion": "ubicacion_consulta",
     "requiere backup": "requiere_backup",
     "requiere_backup": "requiere_backup",
     "frecuencia backup": "frecuencia_backup_general",
+    "frecuencia de actualizacion": "frecuencia_backup_general",
     "frecuencia_backup_general": "frecuencia_backup_general",
     "tiempo retencion": "tiempo_retencion_general",
     "tiempo_retencion_general": "tiempo_retencion_general",
@@ -144,16 +172,28 @@ def parse_bool(val: Any) -> bool:
     return s in ("si", "sí", "true", "1", "s", "verdadero", "yes", "y")
 
 def normalize_level(val: Any, default="Medio") -> str:
-    """Normaliza niveles de criticidad o CIA a Bajo, Medio, Alto, Crítico."""
-    if not val:
+    """Normaliza niveles de criticidad o CIA (texto o escala numérica 1-5) a Bajo, Medio, Alto, Crítico."""
+    if val is None or str(val).strip() == "":
         return default
+    # Soporte escala numérica institucional 1 a 5
+    try:
+        num = float(str(val).strip().replace(",", "."))
+        if num >= 4.5:
+            return "Crítico"
+        if num >= 3.5:
+            return "Alto"
+        if num >= 2.5:
+            return "Medio"
+        return "Bajo"
+    except ValueError:
+        pass
     s = str(val).strip().lower()
     s = s.replace("í", "i").replace("á", "a").replace("é", "e").replace("ó", "o").replace("ú", "u")
-    if "crit" in s or (s.startswith("cr") and "tic" in s) or "crt" in s:
+    if "crit" in s or (s.startswith("cr") and "tic" in s) or "crt" in s or "muy alt" in s or "extrem" in s:
         return "Crítico"
     if "alt" in s:
         return "Alto"
-    if "med" in s:
+    if "med" in s or "moder" in s:
         return "Medio"
     if "baj" in s:
         return "Bajo"
@@ -178,7 +218,11 @@ class BulkActivosService:
                         break
             
             if mapped_field:
-                normalized[mapped_field] = raw_v
+                val_clean = raw_v.strip() if isinstance(raw_v, str) else raw_v
+                if isinstance(val_clean, str):
+                    val_clean = re.sub(r'\s+', ' ', val_clean).strip()
+                if val_clean != "" and val_clean is not None:
+                    normalized[mapped_field] = val_clean
 
         # Normalizaciones de tipo
         if "es_iccn" in normalized:
@@ -216,30 +260,101 @@ class BulkActivosService:
         return normalized
 
     @classmethod
-    def parse_file_content(cls, file_bytes: bytes, filename: str) -> List[Dict[str, Any]]:
-        """Parsea bytes de un archivo Excel (.xlsx/.xls) o CSV a una lista de diccionarios normalizados."""
+    def _select_worksheet(cls, wb):
+        """Selecciona automáticamente la hoja de activos institucional sin ejecutar macros."""
+        for name in wb.sheetnames:
+            norm_name = clean_key(name)
+            if "activos de informacion" in norm_name or "1. activos" in norm_name:
+                return wb[name], name
+        for name in wb.sheetnames:
+            norm_name = clean_key(name)
+            if "activo" in norm_name:
+                return wb[name], name
+        ws = wb.active
+        return ws, ws.title
+
+    @classmethod
+    def _detect_header_row(cls, rows_sample: List[tuple]) -> int:
+        """Detecta el índice (0-based) de la fila de cabeceras dentro de las primeras filas."""
+        best_idx = 0
+        best_score = -1
+        for idx, row in enumerate(rows_sample):
+            score = 0
+            for cell in row:
+                if cell is None:
+                    continue
+                ck = clean_key(str(cell))
+                if ck in HEADER_MAPPING:
+                    score += 2
+                elif any(ck.startswith(hk) for hk in ("nombre", "tipo", "serial", "secretaria", "confidencialidad")):
+                    score += 1
+            if score > best_score:
+                best_score = score
+                best_idx = idx
+        return best_idx
+
+    @classmethod
+    def parse_file_with_report(cls, file_bytes: bytes, filename: str) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Dict[str, Any]]:
+        """
+        Parsea archivos Excel (.xlsx/.xlsm sin ejecutar macros) o CSV retornando:
+        (filas_validas, errores_por_fila_columna, metadatos_parseo).
+        """
+        if not file_bytes:
+            raise ValueError("El archivo enviado está vacío.")
+        if len(file_bytes) > MAX_BULK_UPLOAD_BYTES:
+            raise ValueError(f"El archivo supera el límite máximo permitido de {MAX_BULK_UPLOAD_BYTES // (1024 * 1024)} MB.")
+
         rows: List[Dict[str, Any]] = []
+        parse_errors: List[Dict[str, Any]] = []
+        meta: Dict[str, Any] = {"filename": filename, "macros_executed": False}
         fn_lower = filename.lower()
 
         if fn_lower.endswith(('.xlsx', '.xlsm', '.xltx', '.xltm')):
-            wb = openpyxl.load_workbook(io.BytesIO(file_bytes), data_only=True)
-            ws = wb.active
-            iter_rows = ws.iter_rows(values_only=True)
-            headers = next(iter_rows, None)
-            if not headers:
-                return []
-            
-            clean_headers = [str(h).strip() if h is not None else f"col_{idx}" for idx, h in enumerate(headers)]
-            for r in iter_rows:
-                if not any(r):
+            try:
+                # read_only=True y data_only=True garantiza lectura segura sin ejecutar macros VBA
+                wb = openpyxl.load_workbook(io.BytesIO(file_bytes), read_only=True, data_only=True)
+            except Exception as ex:
+                raise ValueError(f"Archivo Excel inválido o corrupto: {ex}") from ex
+
+            try:
+                ws, sheet_name = cls._select_worksheet(wb)
+                meta["sheet_name"] = sheet_name
+                meta["available_sheets"] = list(wb.sheetnames)
+                all_rows = list(ws.iter_rows(values_only=True))
+            finally:
+                wb.close()
+
+            if not all_rows:
+                return [], [{"fila": 1, "columna": "A", "error": "La hoja seleccionada no contiene registros."}], meta
+
+            header_idx = cls._detect_header_row(all_rows[:10])
+            meta["header_row"] = header_idx + 1
+            headers = all_rows[header_idx]
+            clean_headers = [str(h).strip() if h is not None else f"col_{idx + 1}" for idx, h in enumerate(headers)]
+
+            # Ubicar columna de nombre para reportes de error precisos
+            nombre_col_label = "Nombre"
+            for col_i, h_text in enumerate(clean_headers):
+                if HEADER_MAPPING.get(clean_key(h_text)) == "Nombre":
+                    nombre_col_label = f"Columna {col_i + 1} ({h_text})"
+                    break
+
+            for offset, r in enumerate(all_rows[header_idx + 1:], start=header_idx + 2):
+                if not any(c is not None and str(c).strip() != "" for c in r):
                     continue
                 row_dict = {clean_headers[i]: r[i] for i in range(min(len(clean_headers), len(r)))}
                 norm = cls.normalize_row(row_dict)
-                if norm.get("Nombre"):
-                    rows.append(norm)
+                if not norm.get("Nombre"):
+                    parse_errors.append({
+                        "fila": offset,
+                        "columna": nombre_col_label,
+                        "error": "El nombre del activo es obligatorio y está vacío."
+                    })
+                    continue
+                norm["_source_row"] = offset
+                rows.append(norm)
 
         elif fn_lower.endswith('.csv') or fn_lower.endswith('.txt'):
-            # Detectar encoding y delimitador
             text_data = None
             for enc in ('utf-8-sig', 'utf-8', 'latin-1', 'cp1252'):
                 try:
@@ -247,24 +362,37 @@ class BulkActivosService:
                     break
                 except UnicodeDecodeError:
                     continue
-            
+
             if not text_data:
                 raise ValueError("No se pudo decodificar el archivo CSV con los juegos de caracteres soportados.")
 
-            # Detectar delimitador (, o ;)
             sample = text_data[:2048]
             delimiter = ';' if sample.count(';') > sample.count(',') else ','
-            
+            meta["delimiter"] = delimiter
+
             reader = csv.DictReader(io.StringIO(text_data), delimiter=delimiter)
-            for raw_r in reader:
-                if not any(raw_r.values()):
+            for row_num, raw_r in enumerate(reader, start=2):
+                if not any(v is not None and str(v).strip() != "" for v in raw_r.values()):
                     continue
                 norm = cls.normalize_row(raw_r)
-                if norm.get("Nombre"):
-                    rows.append(norm)
+                if not norm.get("Nombre"):
+                    parse_errors.append({
+                        "fila": row_num,
+                        "columna": "Nombre",
+                        "error": "El nombre del activo es obligatorio y está vacío."
+                    })
+                    continue
+                norm["_source_row"] = row_num
+                rows.append(norm)
         else:
-            raise ValueError(f"Formato de archivo '{filename}' no soportado. Suba un archivo .xlsx o .csv")
+            raise ValueError(f"Formato de archivo '{filename}' no soportado. Suba un archivo .xlsx, .xlsm o .csv")
 
+        return rows, parse_errors, meta
+
+    @classmethod
+    def parse_file_content(cls, file_bytes: bytes, filename: str) -> List[Dict[str, Any]]:
+        """Parsea bytes de un archivo Excel (.xlsx/.xlsm) o CSV a una lista de diccionarios normalizados."""
+        rows, _, _ = cls.parse_file_with_report(file_bytes, filename)
         return rows
 
     @classmethod
@@ -366,16 +494,52 @@ class BulkActivosService:
     @classmethod
     def save_bulk_activos(cls, rows: List[Dict[str, Any]], user_id: int) -> Tuple[int, List[Dict[str, Any]], List[Dict[str, Any]]]:
         """
-        Persiste los activos válidos en MariaDB. Retorna (total_creados, creados, errores).
+        Persiste los activos válidos en BD evitando duplicados por (Nombre, identificador_trd).
+        Retorna (total_creados, creados, errores_o_duplicados).
         """
         creados = []
         errores = []
 
+        # Índice de activos existentes para evitar duplicados en BD
+        existing_keys = set()
+        try:
+            for existing in db.session.query(Activo.Nombre, Activo.identificador_trd).all():
+                ex_key = (clean_key(existing[0] or ""), clean_key(existing[1] or ""))
+                existing_keys.add(ex_key)
+        except Exception as ex:
+            logger.warning("No se pudo precargar índice de duplicados: %s", str(ex))
+
+        seen_in_batch = set()
+
         for idx, row in enumerate(rows):
+            fila_num = row.get("_source_row", idx + 1)
             nombre = row.get("Nombre")
             if not nombre:
-                errores.append({"fila": idx + 1, "error": "El nombre del activo es obligatorio."})
+                errores.append({"fila": fila_num, "columna": "Nombre", "error": "El nombre del activo es obligatorio."})
                 continue
+
+            trd_val = row.get("identificador_trd") or ""
+            dedup_key = (clean_key(str(nombre)), clean_key(str(trd_val)))
+            if dedup_key in seen_in_batch:
+                errores.append({
+                    "fila": fila_num,
+                    "columna": "Nombre / Serial",
+                    "nombre": nombre,
+                    "tipo": "duplicado_lote",
+                    "error": f"Registro duplicado dentro del mismo archivo ('{nombre}')."
+                })
+                continue
+            if dedup_key in existing_keys:
+                errores.append({
+                    "fila": fila_num,
+                    "columna": "Nombre / Serial",
+                    "nombre": nombre,
+                    "tipo": "duplicado_bd",
+                    "error": f"El activo '{nombre}' ya existe en el inventario."
+                })
+                continue
+
+            seen_in_batch.add(dedup_key)
 
             try:
                 activo = Activo(
@@ -416,8 +580,8 @@ class BulkActivosService:
                 db.session.flush()
                 creados.append(activo.to_dict())
             except Exception as ex:
-                logger.error("Error guardando activo fila %s (%s): %s", idx + 1, nombre, str(ex))
-                errores.append({"fila": idx + 1, "nombre": nombre, "error": str(ex)})
+                logger.error("Error guardando activo fila %s (%s): %s", fila_num, nombre, str(ex))
+                errores.append({"fila": fila_num, "columna": "Persistencia", "nombre": nombre, "error": str(ex)})
 
         try:
             db.session.commit()

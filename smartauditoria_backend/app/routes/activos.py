@@ -547,35 +547,57 @@ def bulk_upload_activos():
     4. Previsualización y validación (dry_run=true) antes de confirmar en BD
     """
     try:
-        from ..services.bulk_activos_service import BulkActivosService
+        from ..services.bulk_activos_service import BulkActivosService, MAX_BULK_UPLOAD_BYTES
 
         user_id = request.current_user.id_usuario_sistema if hasattr(request, 'current_user') and request.current_user else 1
         enriquecer = False
         dry_run = False
         rows = []
+        parse_errors = []
+        parse_meta = {}
 
         # Caso 1: Archivo subido vía form-data
         if 'file' in request.files:
             file_obj = request.files['file']
             filename = file_obj.filename or "upload.xlsx"
             file_bytes = file_obj.read()
+            if len(file_bytes) > MAX_BULK_UPLOAD_BYTES:
+                return jsonify({
+                    'error': f'El archivo supera el límite máximo permitido de {MAX_BULK_UPLOAD_BYTES // (1024 * 1024)} MB.'
+                }), 413
             enriquecer = request.form.get('enriquecer_con_ia', 'false').lower() in ('true', '1', 'si')
             dry_run = request.form.get('dry_run', 'false').lower() in ('true', '1', 'si')
-            rows = BulkActivosService.parse_file_content(file_bytes, filename)
+            try:
+                rows, parse_errors, parse_meta = BulkActivosService.parse_file_with_report(file_bytes, filename)
+            except ValueError as val_err:
+                return jsonify({'error': str(val_err)}), 400
         # Caso 2: Payload JSON
         elif request.is_json:
             body = request.get_json() or {}
             raw_activos = body.get('activos', [])
             enriquecer = bool(body.get('enriquecer_con_ia', False))
             dry_run = bool(body.get('dry_run', False))
-            rows = [BulkActivosService.normalize_row(r) for r in raw_activos if isinstance(r, dict) and (r.get('Nombre') or r.get('nombre'))]
+            for idx, r in enumerate(raw_activos, start=1):
+                if not isinstance(r, dict):
+                    parse_errors.append({'fila': idx, 'columna': 'Fila', 'error': 'Estructura JSON inválida.'})
+                    continue
+                norm = BulkActivosService.normalize_row(r)
+                if not norm.get('Nombre'):
+                    parse_errors.append({'fila': idx, 'columna': 'Nombre', 'error': 'El nombre del activo es obligatorio.'})
+                    continue
+                norm['_source_row'] = idx
+                rows.append(norm)
         else:
-            return jsonify({'error': 'Se requiere un archivo .xlsx/.csv o un cuerpo JSON con la lista de activos'}), 400
+            return jsonify({'error': 'Se requiere un archivo .xlsx/.xlsm/.csv o un cuerpo JSON con la lista de activos'}), 400
 
         if not rows:
-            return jsonify({'error': 'No se encontraron registros de activos válidos para procesar'}), 400
+            return jsonify({
+                'error': 'No se encontraron registros de activos válidos para procesar',
+                'errores': parse_errors,
+                'meta': parse_meta
+            }), 400
 
-        # Enriquecimiento IA opcional
+        # Enriquecimiento IA opcional (conserva datos intactos si falla IA)
         if enriquecer:
             rows = BulkActivosService.enrich_rows_with_ai(rows)
 
@@ -584,20 +606,27 @@ def bulk_upload_activos():
             return jsonify({
                 'modo': 'preview',
                 'total_filas': len(rows),
+                'total_errores': len(parse_errors),
+                'errores': parse_errors,
+                'meta': parse_meta,
                 'enriquecidos_por_ia': sum(1 for r in rows if r.get('enriquecido_por_ia')),
                 'activos_procesados': rows
             }), 200
 
         # Guardar en base de datos
-        total_creados, creados, errores = BulkActivosService.save_bulk_activos(rows, user_id)
+        total_creados, creados, save_errors = BulkActivosService.save_bulk_activos(rows, user_id)
+        all_errors = parse_errors + save_errors
+        duplicados = [e for e in save_errors if str(e.get('tipo', '')).startswith('duplicado')]
 
         return jsonify({
             'message': f'Carga masiva completada: {total_creados} activos creados.',
             'total_procesados': len(rows),
             'total_creados': total_creados,
-            'total_errores': len(errores),
+            'total_duplicados': len(duplicados),
+            'total_errores': len(all_errors),
+            'meta': parse_meta,
             'activos_creados': creados,
-            'errores': errores
+            'errores': all_errors
         }), 201
 
     except Exception as e:
