@@ -3,252 +3,210 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Integración de Servicios e IA — SmartAuditorIA V4.0</title>
+  <title>Arquitectura e Inteligencia Artificial — SmartAuditorIA V4.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/portal.css" />
   <style>
-:root {
-  --primary: #CC0000;
-  --primary-dark: #990000;
-  --primary-light: #FEF2F2;
-  --dark: #1A1A1A;
-  --bg: #F8F9FA;
-  --slate-900: #0F172A;
-  --slate-700: #334155;
-  --slate-600: #475569;
-  --slate-500: #64748B;
-  --slate-200: #E2E8F0;
-  --slate-100: #F1F5F9;
-  --slate-50: #F8FAFC;
-  --emerald-700: #047857;
-  --emerald-50: #ECFDF5;
-  --amber-700: #B45309;
-  --amber-50: #FFFBEB;
-  --blue-700: #1D4ED8;
-  --blue-50: #EFF6FF;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--dark);
-  line-height: 1.5;
-}
-.top-banner {
-  background: var(--dark);
-  color: #E2E8F0;
-  padding: 0.5rem 1.5rem;
-  font-size: 0.78rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.v-pill {
-  background: var(--primary);
-  color: #fff;
-  font-weight: 700;
-  padding: 0.12rem 0.5rem;
-  border-radius: 4px;
-  margin-right: 0.5rem;
-  font-size: 0.7rem;
-}
-.top-banner a { color: #CBD5E1; text-decoration: none; font-weight: 600; }
-.top-banner a:hover { color: #fff; text-decoration: underline; }
-.inst-header {
-  background: #fff;
-  border-bottom: 3px solid var(--primary);
-  padding: 0.85rem 1.5rem;
-}
-.inst-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.inst-brand { display: flex; align-items: center; gap: 0.85rem; }
-.inst-logo-badge {
-  background: var(--primary);
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.05rem;
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.inst-title-group h1 { font-size: 1.25rem; font-weight: 800; color: var(--slate-900); }
-.inst-title-group p { font-size: 0.78rem; color: var(--slate-500); }
-.nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.nav-links a {
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--slate-700);
-  background: var(--slate-100);
-  transition: all 0.15s ease;
-}
-.nav-links a:hover { background: var(--slate-200); color: var(--slate-900); }
-.nav-links a.active { background: var(--primary); color: #fff; }
-.container { max-width: 1240px; margin: 1.5rem auto; padding: 0 1.25rem; }
-.card {
-  background: #fff;
-  border: 1px solid var(--slate-200);
-  border-radius: 12px;
-  padding: 1.35rem;
-  margin-bottom: 1.25rem;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-.card h2 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--slate-900);
-  margin-bottom: 0.75rem;
-  border-left: 4px solid var(--primary);
-  padding-left: 0.65rem;
-}
-.card h3 { font-size: 0.96rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.4rem; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-.metric-card {
-  background: var(--slate-50);
-  border: 1px solid var(--slate-200);
-  border-radius: 10px;
-  padding: 0.85rem;
-  text-align: center;
-}
-.metric-value { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
-.metric-label { font-size: 0.76rem; color: var(--slate-600); font-weight: 600; margin-top: 0.2rem; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-th, td { border: 1px solid var(--slate-200); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
-th { background: var(--slate-100); font-weight: 700; color: var(--slate-900); }
-tr:nth-child(even) td { background: #FCFDFF; }
-.badge {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-.badge-testing { background: var(--blue-50); color: var(--blue-700); border: 1px solid #BFDBFE; }
-.badge-review { background: var(--amber-50); color: var(--amber-700); border: 1px solid #FDE68A; }
-.badge-backlog { background: var(--slate-100); color: var(--slate-700); border: 1px solid #CBD5E1; }
-.badge-ok { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid #A7F3D0; }
-.badge-warn { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #FECACA; }
-code {
-  background: var(--slate-100);
-  padding: 0.1rem 0.3rem;
-  border-radius: 4px;
-  font-size: 0.76rem;
-  color: var(--slate-900);
-}
-footer {
-  background: #fff;
-  border-top: 1px solid var(--slate-200);
-  padding: 1rem;
-  text-align: center;
-  font-size: 0.78rem;
-  color: var(--slate-500);
-  margin-top: 2rem;
-}
-@media (max-width: 900px) {
-  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-}
+.comp-pills { display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.9rem; }
+.comp-info { background:var(--bg); border-left:4px solid var(--uv-red); padding:0.85rem 1rem; border-radius:8px; font-size:0.84rem; color:var(--ink-700); margin-bottom:1rem; }
+.diag-stage { background:#fff; border:1px solid var(--border); border-radius:12px; padding:0.85rem; text-align:center; cursor:zoom-in; }
+.diag-stage img { max-width:100%; height:auto; display:block; margin:0 auto; }
+.tab-bar { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.9rem; }
 </style>
 </head>
 <body>
-  <div class="top-banner">
-    <div>
-      <span class="v-pill">TI3 AVANCE 2</span>
-      <span>SmartAuditorIA V4.0 — Integración de Servicios, IA y Gestión Ágil (15 Dic 2026)</span>
-    </div>
-    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-      <a href="../avance1/index.html">Avance 1</a>
-      <a href="../../index.html" style="color:#F87171;">Portal TI2 (Histórico)</a>
-      <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud</a>
-      <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub Rama TI3</a>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pill-tag">TI3 · AVANCE 2</span>
+        <span>Universidad del Valle · Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes</span>
+      </div>
+      <div class="top-bar-links">
+        <a href="../avance1/index.html">Avance 1</a>
+        <a href="../../index.html" class="hist-link">Portal TI2 (Histórico)</a>
+        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud ↗</a>
+        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
   </div>
-  <header class="inst-header">
-    <div class="inst-container">
-      <div class="inst-brand">
-        <div class="inst-logo-badge">UV</div>
-        <div class="inst-title-group">
-          <h1>SmartAuditorIA</h1>
-          <p>Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes • Universidad del Valle</p>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Inicio SmartAuditorIA V4.0">
+        <img src="assets/logoUV_Oficial_Rojo.jpg" alt="Universidad del Valle" class="brand-logo" />
+        <div class="brand-text">
+          <h1>SmartAuditorIA V4.0</h1>
+          <p>Docente TI3: Luis Yovany Romo Portilla · Corte 15 de diciembre de 2026</p>
         </div>
-      </div>
-      <nav class="nav-links" aria-label="Navegación Avance 2">
-        <a href="index.html" class="">Resumen</a>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="">Inicio</a>
         <a href="presentacion.html" class="">Presentación</a>
-        <a href="trazabilidad.html" class="">Trazabilidad &amp; DoD</a>
-        <a href="integracion_ia.html" class="active">Integración &amp; IA</a>
-        <a href="scrum.html" class="">Scrum &amp; Release Plan</a>
+        <a href="integracion_ia.html" class="active">Arquitectura e IA</a>
+        <a href="trazabilidad.html" class="">Trazabilidad</a>
+        <a href="scrum.html" class="">Scrum y Sprints</a>
       </nav>
     </div>
   </header>
-  
-<main class="container">
-  <div class="card">
-    <h2>Evaluación Empírica de Integración Inteligente RAG / CAG (15 de diciembre de 2026)</h2>
-    <p style="font-size:0.87rem; color:var(--slate-700); margin-bottom:1rem;">
-      Todas las métricas reportadas provienen de ejecución experimental directa sobre la colección real <code>chroma.sqlite3</code> y la instancia local de <code>SmartAuditorIA Engine</code>. No se reportan cifras estimadas.
-    </p>
-    <div class="grid-4" style="margin-bottom:1rem;">
-      <div class="metric-card"><div class="metric-value">38.71%</div><div class="metric-label">Cobertura ChromaDB (36/93)</div></div>
-      <div class="metric-card"><div class="metric-value">0.1667</div><div class="metric-label">RAG Vector Precision@3 (n=10)</div></div>
-      <div class="metric-card"><div class="metric-value" style="color:#047857;">0.4333</div><div class="metric-label">CAG Autónomo Precision@3 (n=10)</div></div>
-      <div class="metric-card"><div class="metric-value" style="color:#1D4ED8;">18.37 ms</div><div class="metric-label">Latencia HTTP Flask → Engine</div></div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Aspecto Evaluado</th><th>Resultado Medido Real</th><th>Interpretación y Decisión Técnica</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Qué es CAG en SmartAuditorIA</strong></td><td><code>GeminiCAGService</code> carga el catálogo estructurado completo de <strong>93/93 controles ISO 27002:2022</strong>. En pruebas locales opera en modo autónomo determinístico (<code>has_gemini=False</code>).</td><td>Se mantiene como ruta primaria del Copilot (2.6× mejor P@3 y latencia p95 de 4.94 ms).</td></tr>
-          <tr><td><strong>Cobertura ChromaDB (<code>SCRUM-46</code>)</strong></td><td>Colección <code>langchain</code>: 85 chunks de <code>ISO_27001_2022_Espa_.pdf.pdf</code> → <strong>36/93 controles</strong>; faltan 57. Latencia p50 = 40.27 ms, p95 = 340.02 ms.</td><td>Permanece en <code>Ready</code>: se requiere re-indexación granular por control con embeddings multilingües.</td></tr>
-          <tr><td><strong>Bug de Contrato Detectado Hoy</strong></td><td><code>suggest_controls()</code> no aceptaba <code>trd</code> ni <code>ley_1712</code> del router FastAPI, causando fallback silencioso.</td><td>Corregido en commit <code>1d4546c</code> y validado con aserción <code>service_origin == "smartauditoria_engine_cag"</code>.</td></tr>
-          <tr><td><strong>Casos Borde y Seguridad</strong></td><td>Contexto vacío → <code>Evidence Lock</code> (<code>confidence=0.0</code>); Prompt Injection → <code>ATACADO</code>; OOD → similitud <code>0.3111 &lt; 0.75</code>; Engine caído → Fallback <code>200 OK</code>.</td><td>Comportamiento seguro verificado ante ausencia de evidencia o caída del servicio.</td></tr>
-          <tr><td><strong>Evaluación RAGAS (<code>SCRUM-47</code>)</strong></td><td>No implementada (paquete <code>ragas</code> no instalado).</td><td>Registrado explícitamente en <code>Backlog</code> para el Avance 3.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
 
-  <div class="card">
-    <h2>Diagramas Vectoriales de Arquitectura C4 y Secuencia de Integración</h2>
-    <div style="display:flex; flex-direction:column; gap:1.25rem;">
+
+<main class="page-container">
+  <section class="section-block" id="arquitectura">
+    <div class="section-head">
       <div>
-        <h3>Arquitectura de Contenedores C4 (Nivel 2)</h3>
-        <img src="diagramas/c4_nivel2_contenedores.svg" alt="C4 Nivel 2 Contenedores" style="width:100%; height:auto; border:1px solid var(--slate-200); border-radius:10px;" />
-      </div>
-      <div>
-        <h3>Secuencia 2.1 — Recorrido Vertical Vivo (Flask ↔ FastAPI Engine ↔ BD + Fallback)</h3>
-        <img src="diagramas/secuencia_flujo_vertical.svg" alt="Secuencia Flujo Vertical" style="width:100%; height:auto; border:1px solid var(--slate-200); border-radius:10px;" />
-      </div>
-      <div>
-        <h3>Secuencia 2.2 — Seguridad de Sesiones, Inactividad y Revocación en BD (SCRUM-52)</h3>
-        <img src="diagramas/secuencia_sesiones_rbac.svg" alt="Secuencia Sesiones RBAC" style="width:100%; height:auto; border:1px solid var(--slate-200); border-radius:10px;" />
+        <span class="section-kicker">Arquitectura C4 y contratos</span>
+        <h2 class="section-title">Integración de servicios y resaltado de componentes</h2>
+        <p class="section-sub">Seleccione un componente para consultar su tecnología verificada, protocolo de seguridad y evidencia asociada. Haga clic en cualquier diagrama para ampliarlo.</p>
       </div>
     </div>
-  </div>
+
+    <div class="card">
+      <div class="comp-pills" role="group" aria-label="Resaltar componente arquitectónico">
+        <button type="button" class="filter-btn active" data-comp="spa">Frontend SPA (React 19)</button>
+        <button type="button" class="filter-btn" data-comp="flask">Backend Core API (Flask 3.0)</button>
+        <button type="button" class="filter-btn" data-comp="engine">Motor IA (FastAPI / CAG)</button>
+        <button type="button" class="filter-btn" data-comp="db">MariaDB 10.11 / SQLAlchemy</button>
+        <button type="button" class="filter-btn" data-comp="chroma">ChromaDB 0.5.3 (Vectorial)</button>
+      </div>
+      <div class="comp-info" id="compInfo">
+        <strong>Frontend SPA (React 19.1 · TypeScript 5.8 · Vite 7):</strong> Consume la API REST vía Axios con Bearer JWT. Incorpora <code>IdleTimeoutModal</code> (aviso 60 s), <code>RouteErrorBoundary</code>, <code>Dashboard</code> con <code>Promise.allSettled</code> y tabla canónica DAFP 5×5 (49 pruebas Vitest aprobadas y build limpio).
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Seleccionar diagrama arquitectónico">
+        <button type="button" class="filter-btn active" data-diag-tab="c4_nivel2_contenedores.svg">C4 Contenedores</button>
+        <button type="button" class="filter-btn" data-diag-tab="c4_nivel1_contexto.svg">C4 Contexto</button>
+        <button type="button" class="filter-btn" data-diag-tab="arquitectura_despliegue.svg">Despliegue por Ambientes</button>
+        <button type="button" class="filter-btn" data-diag-tab="modelo_entidad_relacion.svg">Modelo de Datos (17 tablas)</button>
+      </div>
+      <div class="diag-stage" id="arqStage" role="button" tabindex="0"
+           data-lightbox-src="diagramas/c4_nivel2_contenedores.svg"
+           data-lightbox-title="Arquitectura SmartAuditorIA V4.0"
+           data-lightbox-meta="15/12/2026 · Diagrama vectorial SVG"
+           data-lightbox-desc="Vista arquitectónica verificada directamente contra package.json, requirements.txt, pyproject.toml y docker-compose.yml.">
+        <img id="arqImg" src="diagramas/c4_nivel2_contenedores.svg" alt="Diagrama arquitectónico SmartAuditorIA" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="secuencias">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Recorrido vertical comprobado en vivo</span>
+        <h2 class="section-title">Secuencias de integración y seguridad</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:0.55rem;">Flujo Vertical Vivo (Flask ↔ Engine ↔ BD + Fallback)</h3>
+        <div class="diag-stage" role="button" tabindex="0"
+             data-lightbox-src="diagramas/secuencia_flujo_vertical.svg"
+             data-lightbox-title="Secuencia Vertical Flask ↔ FastAPI Engine ↔ BD"
+             data-lightbox-meta="15/12/2026 · Commit 1d4546c · vertical_integration_2026_12_15.json"
+             data-lightbox-desc="6/6 pasos verificados: creación de activo (6,83 ms), evaluate-risk (11,49 ms), suggest-controls CAG (18,37 ms), persistencia (4,93 ms) y fallback con Engine caído (200 OK).">
+          <img src="diagramas/secuencia_flujo_vertical.svg" alt="Secuencia flujo vertical" />
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:0.55rem;">Seguridad de Sesiones y Revocación Server-Side</h3>
+        <div class="diag-stage" role="button" tabindex="0"
+             data-lightbox-src="diagramas/secuencia_sesiones_rbac.svg"
+             data-lightbox-title="Secuencia de Seguridad de Sesiones JWT y Revocación BD"
+             data-lightbox-meta="15/12/2026 · Commit a93c865 · SCRUM-52"
+             data-lightbox-desc="Inactividad de 14 min + cuenta regresiva 60 s, sincronización multipestaña BroadcastChannel y rechazo HTTP 401 SESSION_REVOKED en @require_auth.">
+          <img src="diagramas/secuencia_sesiones_rbac.svg" alt="Secuencia sesiones RBAC" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="evaluacion-ia">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Resultados experimentales reales (15/12/2026)</span>
+        <h2 class="section-title">Inteligencia artificial: RAG, CAG y motor determinístico</h2>
+        <p class="section-sub">Muestra exploratoria controlada (n = 10 consultas etiquetadas, K = 3). CAG operó en modo autónomo local (sin invocación activa de Gemini). Evaluación RAGAS (SCRUM-47) pendiente.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:0.55rem;">Arquitectura Híbrida del Motor IA</h3>
+        <div class="diag-stage" role="button" tabindex="0"
+             data-lightbox-src="diagramas/arquitectura_ia_rag_cag.svg"
+             data-lightbox-title="Arquitectura Híbrida CAG, Motor Determinístico y RAG Blindado"
+             data-lightbox-meta="15/12/2026 · Fuente: gemini_cag_service.py y rag_pipeline.py"
+             data-lightbox-desc="Ruta A primaria sobre catálogo 93 controles ISO 27002:2022 y Ruta B RAG vectorial con PromptSanitizer, HardFilter (Evidence Lock) y Validator anti-alucinación.">
+          <img src="diagramas/arquitectura_ia_rag_cag.svg" alt="Arquitectura IA RAG CAG" />
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:0.55rem;">Benchmark Comparativo Medido (n = 10)</h3>
+        <div class="diag-stage" role="button" tabindex="0"
+             data-lightbox-src="diagramas/benchmark_rag_cag_chart.svg"
+             data-lightbox-title="Benchmark Comparativo RAG Vectorial vs. CAG Autónomo Local"
+             data-lightbox-meta="15/12/2026 · Fuente: benchmark_rag_cag_2026_12_15.json"
+             data-lightbox-desc="RAG vectorial: 36/93 controles (38,71 %), Precision@3 = 0,1667, p50 = 40,27 ms. CAG autónomo local: 93/93 controles (100 %), Precision@3 = 0,4333, p50 = 1,61 ms.">
+          <img src="diagramas/benchmark_rag_cag_chart.svg" alt="Benchmark RAG vs CAG" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Mecanismo Evaluado</th><th>Cobertura Catálogo</th><th>Precision@3</th><th>Latencia p50</th><th>Latencia p95</th><th>Decisión Técnica</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>RAG Vectorial (ChromaDB)</strong> · <code>all-MiniLM-L6-v2</code></td><td>36 / 93 (38,71 %)</td><td>0,1667</td><td>40,27 ms</td><td>340,02 ms</td><td>Re-indexar 93 controles con embeddings multilingües (<code>SCRUM-46</code>).</td></tr>
+            <tr><td><strong>CAG Autónomo Local</strong> · <code>GeminiCAGService</code></td><td><strong>93 / 93 (100 %)</strong></td><td><strong>0,4333</strong></td><td><strong>1,61 ms</strong></td><td><strong>4,94 ms</strong></td><td>Ruta primaria activa del Copilot por cobertura, latencia y privacidad offline.</td></tr>
+            <tr><td><strong>Casos Borde Seguridad IA</strong></td><td colspan="4">Evidence Lock (colección vacía) ✅ · Prompt Injection → <code>ATACADO</code> ✅ · OOD score <code>0,3111 &lt; 0,75</code> ✅</td><td><code>SCRUM-47</code> (RAGAS) registrado explícitamente como pendiente.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </main>
 
-  <footer>
-    SmartAuditorIA V4.0 • Trabajo Integrador 3 — Segundo Avance (Semanas 4 a 6) • Docente TI3: Luis Yovany Romo Portilla • Universidad del Valle
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>SmartAuditorIA V4.0</strong> · Segundo avance de Trabajo Integrador III · Docente TI3: Luis Yovany Romo Portilla · Universidad del Valle</span>
+      <span>Caso de estudio: Secretaría de Educación del Cauca · Corte documental 15/12/2026</span>
+    </div>
   </footer>
-  
+
+  <script src="assets/portal.js"></script>
+  <script>
+(function() {
+  var compTexts = {
+    spa: '<strong>Frontend SPA (React 19.1 · TypeScript 5.8 · Vite 7):</strong> Consume la API REST vía Axios con Bearer JWT. Incorpora <code>IdleTimeoutModal</code> (aviso 60 s), <code>RouteErrorBoundary</code>, <code>Dashboard</code> con <code>Promise.allSettled</code> y tabla canónica DAFP 5×5 (49 pruebas Vitest aprobadas y build limpio).',
+    flask: '<strong>Backend Core API (Python 3.12 · Flask 3.0 · SQLAlchemy 2.0):</strong> Implementa autenticación JWT HS256 revocable en BD, RBAC de 3 roles, parser ETL <code>openpyxl</code> para 27 cabeceras reales sin macros y cliente <code>RAGClientV2</code> con fallback resiliente (51 pruebas Pytest aprobadas).',
+    engine: '<strong>Motor Inteligente IA (FastAPI · Uvicorn · Pydantic v2):</strong> Protegido por barrera <code>X-API-KEY</code> (403 sin clave). Combina CAG sobre 93 controles ISO 27002:2022, motor autónomo determinístico y pipeline RAG blindado (35 pruebas Pytest aprobadas).',
+    db: '<strong>Persistencia Relacional (MariaDB 10.11 / SQLite en tests):</strong> 17 modelos ORM reales (identidad/sesiones, inventario de activos, riesgos/catálogos, evaluaciones con 10 FKs y auditorías). Brecha <code>nivelesprobabilidad</code> documentada para migración Alembic.',
+    chroma: '<strong>Base Vectorial (ChromaDB 0.5.3):</strong> Colección persistente <code>langchain</code> con 85 chunks indexados (36/93 controles = 38,71 %). Priorizada re-indexación estructurada 93/93 con modelo multilingüe en <code>SCRUM-46</code>.'
+  };
+  var cbtns = document.querySelectorAll('[data-comp]');
+  for (var i = 0; i < cbtns.length; i++) {
+    cbtns[i].addEventListener('click', function() {
+      var k = this.getAttribute('data-comp');
+      for (var j = 0; j < cbtns.length; j++) cbtns[j].classList.remove('active');
+      this.classList.add('active');
+      document.getElementById('compInfo').innerHTML = compTexts[k];
+    });
+  }
+  var tbtns = document.querySelectorAll('[data-diag-tab]');
+  for (var t = 0; t < tbtns.length; t++) {
+    tbtns[t].addEventListener('click', function() {
+      var file = this.getAttribute('data-diag-tab');
+      for (var j = 0; j < tbtns.length; j++) tbtns[j].classList.remove('active');
+      this.classList.add('active');
+      var src = 'diagramas/' + file;
+      document.getElementById('arqImg').src = src;
+      document.getElementById('arqStage').setAttribute('data-lightbox-src', src);
+    });
+  }
+})();
+</script>
 </body>
 </html>

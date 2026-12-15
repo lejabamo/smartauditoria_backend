@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .hdr { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .sub { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #CBD5E1; }
+      .h { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+      .t { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 10px; fill: #334155; }
+      .code { font-family: 'Consolas', monospace; font-size: 9.5px; font-weight: 700; fill: #0F172A; }
+      .pill { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; }
+      .col { fill: #F8FAFC; stroke: #E2E8F0; stroke-width: 1.2; rx: 10; }
+      .card { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 1; rx: 7; }
+    </style>
+  </defs>
+  <rect class="bg" width="1040" height="520"/>
+  <rect x="0" y="0" width="1040" height="54" fill="#1A1A1A"/>
+  <rect x="0" y="54" width="1040" height="4" fill="#CC0000"/>
+  <text x="22" y="25" class="hdr">Corte Verificado API Jira Cloud — Tablero SCRUM (ID 1) · Release V4.0-TI3 (ID 10037)</text>
+  <text x="22" y="43" class="sub">Fuente: smartauditoria.atlassian.net · Verificación 15/12/2026 11:38 COT · Alternativa sin autenticación para sustentación</text>
+
+  <!-- Franja de Sprints -->
+  <rect x="20" y="72" width="188" height="56" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="32" y="92" class="h" style="fill:#047857;">Sprint 7 (ID 112)</text>
+  <text x="32" y="108" class="t">closed · 15/12 11:38 COT</text>
+  <text x="32" y="121" class="t">12/12 Done · nota SCRUM-44</text>
+
+  <rect x="222" y="72" width="188" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="234" y="92" class="h">Sprint 8 (ID 145)</text>
+  <text x="234" y="108" class="t">future · 15 SP base</text>
+  <text x="234" y="121" class="t">SCRUM-52, 53, 54</text>
+
+  <rect x="424" y="72" width="188" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="436" y="92" class="h">Sprint 9 (ID 146)</text>
+  <text x="436" y="108" class="t">future · 13 SP base</text>
+  <text x="436" y="121" class="t">SCRUM-55, 56</text>
+
+  <rect x="626" y="72" width="188" height="56" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="638" y="92" class="h">Sprint 10 (ID 147)</text>
+  <text x="638" y="108" class="t">future · 18 SP base</text>
+  <text x="638" y="121" class="t">SCRUM-57, 58, 61</text>
+
+  <rect x="828" y="72" width="192" height="56" rx="8" fill="#FEF2F2" stroke="#CC0000" stroke-width="1.8"/>
+  <text x="840" y="92" class="h" style="fill:#CC0000;">Sprint 11 (ID 148) · ACTIVO</text>
+  <text x="840" y="108" class="t">15/12 11:38 → 20/12/2026</text>
+  <text x="840" y="121" class="t">SCRUM-59, 60 (13 SP)</text>
+
+  <!-- Columna 1: Backlog (13 SP) -->
+  <rect x="20" y="144" width="236" height="332" class="col"/>
+  <text x="34" y="168" class="h">BACKLOG (13 SP · 2 HU)</text>
+  <rect x="32" y="182" width="212" height="72" class="card"/>
+  <text x="42" y="200" class="code" style="fill:#1D4ED8;">SCRUM-58 · HU-037 · 8 SP</text>
+  <text x="42" y="216" class="t">Ficha institucional 27 cols Cauca</text>
+  <text x="42" y="231" class="t">EP-08 · Sprint 10 · 3 WebLinks</text>
+  <text x="42" y="245" class="t" style="fill:#64748B;">Comentario #10140</text>
+
+  <rect x="32" y="264" width="212" height="72" class="card"/>
+  <text x="42" y="282" class="code" style="fill:#1D4ED8;">SCRUM-61 · HU-040 · 5 SP</text>
+  <text x="42" y="298" class="t">Reportes, filtros y tooltips %</text>
+  <text x="42" y="313" class="t">EP-09 · Sprint 10 · 3 WebLinks</text>
+  <text x="42" y="327" class="t" style="fill:#64748B;">Comentario #10143</text>
+
+  <rect x="32" y="352" width="212" height="108" rx="7" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="42" y="372" class="h" style="fill:#B45309;">Condicionado EP-06 (18 SP)</text>
+  <text x="42" y="390" class="t">• SCRUM-46 (5 SP): Ready (RAG)</text>
+  <text x="42" y="406" class="t">• SCRUM-47 (8 SP): Backlog (RAGAS)</text>
+  <text x="42" y="422" class="t">• SCRUM-48 (5 SP): Backlog (CI/CD)</text>
+  <text x="42" y="444" class="t" style="fill:#92400E;">Sujeto a capacidad remanente</text>
+
+  <!-- Columna 2: Code Review (18 SP) -->
+  <rect x="272" y="144" width="236" height="332" class="col"/>
+  <text x="286" y="168" class="h" style="fill:#B45309;">CODE REVIEW (18 SP · 3 HU)</text>
+  <rect x="284" y="182" width="212" height="82" class="card"/>
+  <text x="294" y="200" class="code" style="fill:#B45309;">SCRUM-57 · HU-036 · 5 SP</text>
+  <text x="294" y="216" class="t">Matriz de riesgos DAFP V7 5×5</text>
+  <text x="294" y="231" class="t">Commit f12efb1 · 11 tests OK</text>
+  <text x="294" y="246" class="t" style="fill:#64748B;">EP-09 · Sprint 10 · #10139</text>
+
+  <rect x="284" y="274" width="212" height="82" class="card"/>
+  <text x="294" y="292" class="code" style="fill:#B45309;">SCRUM-59 · HU-038 · 5 SP</text>
+  <text x="294" y="308" class="t">Auditorías REST GET/PUT + RBAC</text>
+  <text x="294" y="323" class="t">Commit b948e0d · 403 verificado</text>
+  <text x="294" y="338" class="t" style="fill:#CC0000;font-weight:700;">Sprint 11 ACTIVO · #10141</text>
+
+  <rect x="284" y="366" width="212" height="94" class="card"/>
+  <text x="294" y="384" class="code" style="fill:#B45309;">SCRUM-60 · HU-039 · 8 SP</text>
+  <text x="294" y="400" class="t">Wizard integral + Flujo IA vivo</text>
+  <text x="294" y="415" class="t">Commit 1d4546c · Engine :18001</text>
+  <text x="294" y="430" class="t">4 WebLinks · Fallo trd corregido</text>
+  <text x="294" y="445" class="t" style="fill:#CC0000;font-weight:700;">Sprint 11 ACTIVO · #10142</text>
+
+  <!-- Columna 3: Testing (28 SP) -->
+  <rect x="524" y="144" width="260" height="332" class="col"/>
+  <text x="538" y="168" class="h" style="fill:#1D4ED8;">TESTING (28 SP · 5 HU)</text>
+  <rect x="536" y="182" width="236" height="50" class="card"/>
+  <text x="546" y="198" class="code" style="fill:#1D4ED8;">SCRUM-52 · HU-031 · 5 SP · a93c865</text>
+  <text x="546" y="214" class="t">Sesiones JWT + revocación BD · 4 WebLinks</text>
+
+  <rect x="536" y="238" width="236" height="50" class="card"/>
+  <text x="546" y="254" class="code" style="fill:#1D4ED8;">SCRUM-53 · HU-032 · 5 SP · 503b7b8</text>
+  <text x="546" y="270" class="t">UTF-8 sin mojibake · 0 warnings esbuild</text>
+
+  <rect x="536" y="294" width="236" height="50" class="card"/>
+  <text x="546" y="310" class="code" style="fill:#1D4ED8;">SCRUM-54 · HU-033 · 5 SP · b1e84b2</text>
+  <text x="546" y="326" class="t">RouteErrorBoundary + Wizard Paso 0</text>
+
+  <rect x="536" y="350" width="236" height="50" class="card"/>
+  <text x="546" y="366" class="code" style="fill:#1D4ED8;">SCRUM-55 · HU-034 · 8 SP · 833c7fd</text>
+  <text x="546" y="382" class="t">ETL .xlsm 27 cols · 500 filas sin macros</text>
+
+  <rect x="536" y="406" width="236" height="50" class="card"/>
+  <text x="546" y="422" class="code" style="fill:#1D4ED8;">SCRUM-56 · HU-035 · 5 SP · 63d1816</text>
+  <text x="546" y="438" class="t">Dashboard Promise.allSettled + 8 cat.</text>
+
+  <!-- Columna 4: Done TI3 (0 SP) -->
+  <rect x="800" y="144" width="220" height="332" class="col"/>
+  <text x="814" y="168" class="h" style="fill:#047857;">DONE TI3 (0 SP · 0 HU)</text>
+  <rect x="812" y="182" width="196" height="148" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-dasharray="5,4"/>
+  <text x="910" y="220" class="h" text-anchor="middle" style="fill:#64748B;">Criterio DoD Estricto</text>
+  <text x="910" y="242" class="t" text-anchor="middle">Ninguna HU TI3 se marca</text>
+  <text x="910" y="258" class="t" text-anchor="middle">Done sin despliegue en</text>
+  <text x="910" y="274" class="t" text-anchor="middle">staging/nube y validación</text>
+  <text x="910" y="290" class="t" text-anchor="middle">formal de operadores.</text>
+
+  <rect x="812" y="346" width="196" height="114" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="824" y="368" class="h" style="fill:#047857;">Trazabilidad Jira Verificada</text>
+  <text x="824" y="388" class="t">• 10/10 HU con 1 comentario</text>
+  <text x="824" y="404" class="t">  consolidado (0 duplicados)</text>
+  <text x="824" y="420" class="t">• 32 Remote Web Links activos</text>
+  <text x="824" y="436" class="t">• Sprint 7 (12/12 Done): closed</text>
+
+  <text x="20" y="502" class="t" style="fill:#64748B;">Nota: Los Story Points reflejan esfuerzo estimado asignado a historias en cada estado, no porcentaje de funcionalidad terminada.</text>
+</svg>

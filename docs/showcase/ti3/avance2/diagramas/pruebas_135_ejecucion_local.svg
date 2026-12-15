@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460">
+  <defs>
+    <style>
+      .bg { fill: #0F172A; }
+      .hdr { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .sub { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #94A3B8; }
+      .term { font-family: 'Consolas', monospace; font-size: 11px; fill: #E2E8F0; }
+      .ok { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #4ADE80; }
+      .warn { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #FBBF24; }
+      .lbl { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #F8FAFC; }
+      .box { fill: #1E293B; stroke: #334155; stroke-width: 1.2; rx: 8; }
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="460" rx="12"/>
+  <rect x="0" y="0" width="1000" height="52" fill="#1E293B" rx="12"/>
+  <circle cx="24" cy="26" r="6" fill="#EF4444"/>
+  <circle cx="44" cy="26" r="6" fill="#F59E0B"/>
+  <circle cx="64" cy="26" r="6" fill="#22C55E"/>
+  <text x="86" y="30" class="hdr">Evidencia Verificada de Ejecución Local — 135 / 135 Pruebas Automatizadas (15/12/2026)</text>
+
+  <!-- 3 Suites -->
+  <rect x="24" y="70" width="304" height="104" class="box"/>
+  <text x="38" y="94" class="lbl">1. Backend Core API (Flask + SQLAlchemy)</text>
+  <text x="38" y="114" class="term">pytest smartauditoria_backend/tests</text>
+  <text x="38" y="136" class="ok">51 passed, 0 failed in 12.03s</text>
+  <text x="38" y="156" class="sub">Auth 401 · ETL 500 .xlsm · RBAC 403 · Vertical</text>
+
+  <rect x="348" y="70" width="304" height="104" class="box"/>
+  <text x="362" y="94" class="lbl">2. Motor Inteligente IA (FastAPI + CAG/RAG)</text>
+  <text x="362" y="114" class="term">pytest smartauditoria_engine/tests</text>
+  <text x="362" y="136" class="ok">35 passed, 0 failed in 7.79s</text>
+  <text x="362" y="156" class="sub">Sanitizer · Validator · CAG 93 · X-API-KEY 403</text>
+
+  <rect x="672" y="70" width="304" height="104" class="box"/>
+  <text x="686" y="94" class="lbl">3. Frontend SPA (React 19 + TS 5.8 + Vite 7)</text>
+  <text x="686" y="114" class="term">npx vitest run &amp;&amp; npm run build</text>
+  <text x="686" y="136" class="ok">49 passed (8 suites) in 9.27s · Build OK</text>
+  <text x="686" y="156" class="sub">IdleModal · UTF-8 · ErrorBoundary · DAFP 5×5</text>
+
+  <!-- Recorrido vertical vivo -->
+  <rect x="24" y="192" width="952" height="184" class="box"/>
+  <text x="38" y="216" class="lbl">Recorrido de Integración Vertical Vivo — test_vertical_service_integration.py (evidencias/vertical_integration_2026_12_15.json)</text>
+  <text x="38" y="242" class="ok">[PASS 1/6]</text><text x="122" y="242" class="term">Engine Health (200 RAG-Certified v1.0.0) &amp; Security Barrier sin X-API-KEY (403 Forbidden)</text>
+  <text x="38" y="264" class="ok">[PASS 2/6]</text><text x="122" y="264" class="term">POST /api/activos/ (JWT Bearer) → 201 Created · activo_id=1 · 6.83 ms</text>
+  <text x="38" y="286" class="ok">[PASS 3/6]</text><text x="122" y="286" class="term">POST /api/copilot/evaluate-risk → FastAPI :18001 → 200 OK · Nivel ALTO · 4 chips · 11.49 ms</text>
+  <text x="38" y="308" class="ok">[PASS 4/6]</text><text x="122" y="308" class="term">POST /api/copilot/suggest-controls (trd, ley_1712) → A.8.11, A.5.15, A.5.18, A.8.2 · service_origin=cag</text>
+  <text x="38" y="330" class="ok">[PASS 5/6]</text><text x="122" y="330" class="term">POST /evaluar + /guardar-tratamiento → 201 Created · Inherente=3 → Residual=2 · 4.93 ms</text>
+  <text x="38" y="352" class="ok">[PASS 6/6]</text><text x="122" y="352" class="term">Contingencia Engine caído (:19999) → Fallback local controlado HTTP 200 (A.5.15, A.8.24, A.5.12)</text>
+
+  <!-- Nota de límites reales -->
+  <rect x="24" y="392" width="952" height="48" rx="8" fill="#451A03" stroke="#D97706"/>
+  <text x="38" y="414" class="warn">ALCANCE VERIFICADO:</text>
+  <text x="182" y="414" class="term">Ejecuciones locales en entorno sintético (Python 3.12 / Node 24). CI remota en GitHub Actions (SCRUM-48)</text>
+  <text x="38" y="431" class="term">y evaluación automatizada RAGAS (SCRUM-47) permanecen explícitamente pendientes para el cierre V4.0.</text>
+</svg>

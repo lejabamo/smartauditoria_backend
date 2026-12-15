@@ -3,234 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestión Ágil Scrum y Release Plan — SmartAuditorIA V4.0</title>
+  <title>Scrum y Sprints — SmartAuditorIA V4.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-:root {
-  --primary: #CC0000;
-  --primary-dark: #990000;
-  --primary-light: #FEF2F2;
-  --dark: #1A1A1A;
-  --bg: #F8F9FA;
-  --slate-900: #0F172A;
-  --slate-700: #334155;
-  --slate-600: #475569;
-  --slate-500: #64748B;
-  --slate-200: #E2E8F0;
-  --slate-100: #F1F5F9;
-  --slate-50: #F8FAFC;
-  --emerald-700: #047857;
-  --emerald-50: #ECFDF5;
-  --amber-700: #B45309;
-  --amber-50: #FFFBEB;
-  --blue-700: #1D4ED8;
-  --blue-50: #EFF6FF;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--dark);
-  line-height: 1.5;
-}
-.top-banner {
-  background: var(--dark);
-  color: #E2E8F0;
-  padding: 0.5rem 1.5rem;
-  font-size: 0.78rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.v-pill {
-  background: var(--primary);
-  color: #fff;
-  font-weight: 700;
-  padding: 0.12rem 0.5rem;
-  border-radius: 4px;
-  margin-right: 0.5rem;
-  font-size: 0.7rem;
-}
-.top-banner a { color: #CBD5E1; text-decoration: none; font-weight: 600; }
-.top-banner a:hover { color: #fff; text-decoration: underline; }
-.inst-header {
-  background: #fff;
-  border-bottom: 3px solid var(--primary);
-  padding: 0.85rem 1.5rem;
-}
-.inst-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.inst-brand { display: flex; align-items: center; gap: 0.85rem; }
-.inst-logo-badge {
-  background: var(--primary);
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.05rem;
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.inst-title-group h1 { font-size: 1.25rem; font-weight: 800; color: var(--slate-900); }
-.inst-title-group p { font-size: 0.78rem; color: var(--slate-500); }
-.nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.nav-links a {
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--slate-700);
-  background: var(--slate-100);
-  transition: all 0.15s ease;
-}
-.nav-links a:hover { background: var(--slate-200); color: var(--slate-900); }
-.nav-links a.active { background: var(--primary); color: #fff; }
-.container { max-width: 1240px; margin: 1.5rem auto; padding: 0 1.25rem; }
-.card {
-  background: #fff;
-  border: 1px solid var(--slate-200);
-  border-radius: 12px;
-  padding: 1.35rem;
-  margin-bottom: 1.25rem;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-.card h2 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--slate-900);
-  margin-bottom: 0.75rem;
-  border-left: 4px solid var(--primary);
-  padding-left: 0.65rem;
-}
-.card h3 { font-size: 0.96rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.4rem; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-.metric-card {
-  background: var(--slate-50);
-  border: 1px solid var(--slate-200);
-  border-radius: 10px;
-  padding: 0.85rem;
-  text-align: center;
-}
-.metric-value { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
-.metric-label { font-size: 0.76rem; color: var(--slate-600); font-weight: 600; margin-top: 0.2rem; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-th, td { border: 1px solid var(--slate-200); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
-th { background: var(--slate-100); font-weight: 700; color: var(--slate-900); }
-tr:nth-child(even) td { background: #FCFDFF; }
-.badge {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-.badge-testing { background: var(--blue-50); color: var(--blue-700); border: 1px solid #BFDBFE; }
-.badge-review { background: var(--amber-50); color: var(--amber-700); border: 1px solid #FDE68A; }
-.badge-backlog { background: var(--slate-100); color: var(--slate-700); border: 1px solid #CBD5E1; }
-.badge-ok { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid #A7F3D0; }
-.badge-warn { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #FECACA; }
-code {
-  background: var(--slate-100);
-  padding: 0.1rem 0.3rem;
-  border-radius: 4px;
-  font-size: 0.76rem;
-  color: var(--slate-900);
-}
-footer {
-  background: #fff;
-  border-top: 1px solid var(--slate-200);
-  padding: 1rem;
-  text-align: center;
-  font-size: 0.78rem;
-  color: var(--slate-500);
-  margin-top: 2rem;
-}
-@media (max-width: 900px) {
-  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-}
-</style>
+  <link rel="stylesheet" href="assets/portal.css" />
+  
 </head>
 <body>
-  <div class="top-banner">
-    <div>
-      <span class="v-pill">TI3 AVANCE 2</span>
-      <span>SmartAuditorIA V4.0 — Integración de Servicios, IA y Gestión Ágil (15 Dic 2026)</span>
-    </div>
-    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-      <a href="../avance1/index.html">Avance 1</a>
-      <a href="../../index.html" style="color:#F87171;">Portal TI2 (Histórico)</a>
-      <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud</a>
-      <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub Rama TI3</a>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pill-tag">TI3 · AVANCE 2</span>
+        <span>Universidad del Valle · Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes</span>
+      </div>
+      <div class="top-bar-links">
+        <a href="../avance1/index.html">Avance 1</a>
+        <a href="../../index.html" class="hist-link">Portal TI2 (Histórico)</a>
+        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud ↗</a>
+        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
   </div>
-  <header class="inst-header">
-    <div class="inst-container">
-      <div class="inst-brand">
-        <div class="inst-logo-badge">UV</div>
-        <div class="inst-title-group">
-          <h1>SmartAuditorIA</h1>
-          <p>Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes • Universidad del Valle</p>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Inicio SmartAuditorIA V4.0">
+        <img src="assets/logoUV_Oficial_Rojo.jpg" alt="Universidad del Valle" class="brand-logo" />
+        <div class="brand-text">
+          <h1>SmartAuditorIA V4.0</h1>
+          <p>Docente TI3: Luis Yovany Romo Portilla · Corte 15 de diciembre de 2026</p>
         </div>
-      </div>
-      <nav class="nav-links" aria-label="Navegación Avance 2">
-        <a href="index.html" class="">Resumen</a>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="">Inicio</a>
         <a href="presentacion.html" class="">Presentación</a>
-        <a href="trazabilidad.html" class="">Trazabilidad &amp; DoD</a>
-        <a href="integracion_ia.html" class="">Integración &amp; IA</a>
-        <a href="scrum.html" class="active">Scrum &amp; Release Plan</a>
+        <a href="integracion_ia.html" class="">Arquitectura e IA</a>
+        <a href="trazabilidad.html" class="">Trazabilidad</a>
+        <a href="scrum.html" class="active">Scrum y Sprints</a>
       </nav>
     </div>
   </header>
-  
-<main class="container">
-  <div class="card">
-    <h2>Regularización Scrum, Ceremonias y Release Plan Actualizado hacia Avance 3</h2>
-    <p style="font-size:0.87rem; color:var(--slate-700); margin-bottom:1rem;">
-      Este informe distingue estrictamente hechos históricos comprobables en Jira/GitHub del análisis retrospectivo efectuado el <strong>15 de diciembre de 2026</strong>, sin modificar fechas de sprints ni simular ceremonias previas.
-    </p>
-    <div class="grid-2" style="margin-bottom:1rem;">
-      <div class="box">
-        <h3>Estado Administrativo Verificado en Jira (15/12/2026 — 11:38 COT)</h3>
-        <ul>
-          <li><strong>Sprint 7 (ID 112):</strong> estado actual <code>closed</code> (cierre administrativo efectivo el <strong>15/12/2026, 11:38 COT</strong>; <strong>12/12 issues TI2 en Done, 0 pendientes</strong>; sin alterar fechas históricas ni criterios; nota de regularización en <a href="https://smartauditoria.atlassian.net/browse/SCRUM-44" target="_blank" rel="noopener"><code>SCRUM-44</code></a>).</li>
-          <li><strong>Sprints 8, 9 y 10 (IDs 145, 146 y 147):</strong> continúan en estado Jira <code>future</code> sin simular inicios, cierres ni velocidades históricas; sus avances técnicos se respaldan por commits, pruebas y estados de HU (<code>Testing</code>: 28 SP, <code>Code Review</code>: 5 SP, <code>Backlog</code>: 13 SP).</li>
-          <li><strong>Sprint 11 (ID 148):</strong> estado actual <code>active</code> (inicio efectivo el <strong>15/12/2026, 11:38 COT</strong>; fin previsto <strong>20/12/2026</strong>; Sprint Goal original conservado; <code>SCRUM-59</code> y <code>SCRUM-60</code> en <code>Code Review</code>, 13 SP).</li>
-          <li><strong>Confluence:</strong> servicio wiki no aprovisionado en el sitio (<code>HTTP 404</code>); documentación preparada para importación futura.</li>
+
+
+<main class="page-container">
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Gestión Ágil Verificada · Jira Cloud</span>
+        <h2 class="section-title">Selector interactivo de sprints y Release Plan V4.0</h2>
+        <p class="section-sub">Distingue planificación original y ejecución administrativa efectiva sin simular ceremonias ni velocidades históricas.</p>
+      </div>
+      <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:0.8rem;">Abrir tablero Jira Cloud ↗</a>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar" style="margin-bottom:1rem;" role="tablist" aria-label="Seleccionar sprint">
+        <button type="button" class="filter-btn" data-sp="s7">Sprint 7 · closed</button>
+        <button type="button" class="filter-btn" data-sp="s8">Sprint 8 · future</button>
+        <button type="button" class="filter-btn" data-sp="s9">Sprint 9 · future</button>
+        <button type="button" class="filter-btn" data-sp="s10">Sprint 10 · future</button>
+        <button type="button" class="filter-btn active" data-sp="s11">Sprint 11 · ACTIVO</button>
+      </div>
+
+      <div id="sprintPanel" style="background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--uv-red);border-radius:10px;padding:1.15rem 1.25rem;margin-bottom:1.15rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.45rem;">
+          <h3 id="spTitle" style="font-size:1.05rem;font-weight:800;">Sprint 11 — Auditoría, Wizard y cierre V4.0 (ID 148)</h3>
+          <span id="spBadge" class="badge b-active">active</span>
+        </div>
+        <p id="spDates" style="font-size:0.8rem;color:var(--ink-500);margin-bottom:0.55rem;"></p>
+        <p id="spGoal" style="font-size:0.86rem;color:var(--ink-700);margin-bottom:0.55rem;"></p>
+        <p id="spEvid" style="font-size:0.82rem;color:var(--ink-800);font-weight:600;"></p>
+      </div>
+
+      <div class="diag-stage" role="button" tabindex="0"
+           data-lightbox-src="diagramas/scrum_roadmap_ti2_ti3.svg"
+           data-lightbox-title="Roadmap Scrum TI2 → TI3 Verificado (15/12/2026)"
+           data-lightbox-meta="Fuente: API Jira Cloud (Sprint 7 closed · Sprints 8–10 future · Sprint 11 active)"
+           data-lightbox-desc="Distribución real de los 59 SP Must-Have (28 Testing, 18 Code Review, 13 Backlog, 0 Done certificado) y 18 SP condicionados."
+           data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/GESTION_AGIL_SCRUM_Y_RELEASE_PLAN_AVANCE2.md">
+        <img src="diagramas/scrum_roadmap_ti2_ti3.svg" alt="Roadmap Scrum TI2 a TI3" />
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:0.5rem;">Regularización Oficial (15/12/2026 · 11:38 COT)</h3>
+        <ul style="padding-left:1.15rem;font-size:0.84rem;color:var(--ink-700);display:flex;flex-direction:column;gap:0.4rem;">
+          <li><strong>Sprint 7 (ID 112):</strong> cerrado administrativamente (<code>closed</code>), 12/12 issues en <code>Done</code>, 0 pendientes; nota de trazabilidad en <a href="https://smartauditoria.atlassian.net/browse/SCRUM-44" target="_blank" rel="noopener" style="color:var(--uv-red);font-weight:700;">SCRUM-44 ↗</a>.</li>
+          <li><strong>Sprint 11 (ID 148):</strong> iniciado efectivamente (<code>active</code>) hasta el 20/12/2026 conservando su Sprint Goal y las historias <code>SCRUM-59</code> y <code>SCRUM-60</code> en <code>Code Review</code>.</li>
+          <li><strong>Sprints 8, 9 y 10:</strong> permanecen en <code>future</code> sin inventar cierres ni velocidades históricas.</li>
         </ul>
       </div>
-      <div class="box">
-        <h3>Ajustes al Release Plan para el Avance 3 (Nube)</h3>
-        <ul>
-          <li><strong>Paso 1:</strong> Ejecutar el Sprint 11 activo (<code>ID 148</code>, cierre previsto 20/12/2026) y gestionar PRs hacia <code>main</code> (Sprint 7 ya cerrado).</li>
-          <li><strong>Paso 2:</strong> Completar interfaces pendientes de <code>SCRUM-55..61</code> y migración Alembic de <code>nivelesprobabilidad</code>.</li>
-          <li><strong>Paso 3:</strong> Estabilizar CI remota (<code>SCRUM-48</code>), desplegar en staging/nube autorizado y validar con operadores.</li>
-          <li><strong>Paso 4 (condicionado):</strong> Re-indexación 93 controles (<code>SCRUM-46</code>) y suite RAGAS (<code>SCRUM-47</code>).</li>
+      <div class="card">
+        <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:0.5rem;">Hoja de Ruta hacia el Cierre V4.0 (Avance 3)</h3>
+        <ul style="padding-left:1.15rem;font-size:0.84rem;color:var(--ink-700);display:flex;flex-direction:column;gap:0.4rem;">
+          <li>Completar interfaces UI de <code>SCRUM-55..61</code> y migración Alembic de tablas de probabilidad.</li>
+          <li>Estabilizar CI remota (<code>SCRUM-48</code>), habilitar staging con datos sintéticos y obtener validación operativa.</li>
+          <li>Ejecutar deuda IA condicionada: re-indexación 93 controles (<code>SCRUM-46</code>) y suite RAGAS (<code>SCRUM-47</code>).</li>
         </ul>
       </div>
     </div>
-  </div>
+  </section>
 </main>
 
-  <footer>
-    SmartAuditorIA V4.0 • Trabajo Integrador 3 — Segundo Avance (Semanas 4 a 6) • Docente TI3: Luis Yovany Romo Portilla • Universidad del Valle
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>SmartAuditorIA V4.0</strong> · Segundo avance de Trabajo Integrador III · Docente TI3: Luis Yovany Romo Portilla · Universidad del Valle</span>
+      <span>Caso de estudio: Secretaría de Educación del Cauca · Corte documental 15/12/2026</span>
+    </div>
   </footer>
-  
+
+  <script src="assets/portal.js"></script>
+  <script>
+(function() {
+  var SP = {
+    s7: {
+      title: 'Sprint 7 (TI2) — Homologación Institucional, RBAC y Cierre (ID 112)',
+      badge: 'closed', bcls: 'b-closed',
+      dates: 'Planificación original: 09 May – 15 Nov 2026 · Cierre administrativo efectivo: 15/12/2026, 11:38 COT (nota en SCRUM-44)',
+      goal: 'Sprint Goal: Completar la homologación institucional con Gobernación del Cauca, RBAC, SoA 93 controles ISO 27002, Mapa DAFP V7 y Retrospectiva.',
+      evid: 'Resultado verificado: 12 de 12 historias en Done (0 pendientes). No se alteraron fechas históricas ni criterios.'
+    },
+    s8: {
+      title: 'Sprint 8 (TI3) — Estabilidad y Sesiones (ID 145)',
+      badge: 'future', bcls: 'b-backlog',
+      dates: 'Planificación original: 23 – 29 Nov 2026 · Estado Jira: future (sin inicio/cierre retroactivo)',
+      goal: 'Sprint Goal: Implementar y validar localmente HU-031, HU-032 y HU-033 (sesiones seguras, UTF-8 y navegación SPA resiliente).',
+      evid: 'Evidencia técnica (15 SP): SCRUM-52 (a93c865), SCRUM-53 (503b7b8) y SCRUM-54 (b1e84b2) en Testing con pruebas verdes.'
+    },
+    s9: {
+      title: 'Sprint 9 (TI3) — Importación Masiva y Monitoreo (ID 146)',
+      badge: 'future', bcls: 'b-backlog',
+      dates: 'Planificación original: 30 Nov – 06 Dic 2026 · Estado Jira: future (sin inicio/cierre retroactivo)',
+      goal: 'Sprint Goal: Habilitar carga masiva institucional robusta (.xlsm) y Dashboard/Riesgos resilientes (HU-034 y HU-035; SCRUM-46 condicionado).',
+      evid: 'Evidencia técnica (13 SP): SCRUM-55 (833c7fd, 500 activos sin macros) y SCRUM-56 (63d1816, Promise.allSettled) en Testing.'
+    },
+    s10: {
+      title: 'Sprint 10 (TI3) — Homologación y Consistencia (ID 147)',
+      badge: 'future', bcls: 'b-backlog',
+      dates: 'Planificación original: 07 – 13 Dic 2026 · Estado Jira: future (sin inicio/cierre retroactivo)',
+      goal: 'Sprint Goal: Validar consistencia de matriz 5×5, ficha institucional y reportes (HU-036, HU-037, HU-040; SCRUM-47 condicionado).',
+      evid: 'Evidencia técnica (18 SP): SCRUM-57 en Code Review (f12efb1, 11 tests DAFP); SCRUM-58 y SCRUM-61 en Backlog (27 cabeceras verificadas).'
+    },
+    s11: {
+      title: 'Sprint 11 (TI3) — Auditoría, Wizard y Release V4.0 (ID 148)',
+      badge: 'active', bcls: 'b-active',
+      dates: 'Planificación: 14 – 20 Dic 2026 · Inicio efectivo: 15/12/2026, 11:38 COT · Fin previsto: 20/12/2026',
+      goal: 'Sprint Goal (conservado): Cerrar flujo de auditoría y Wizard con HU-038 y HU-039 (13 SP base), CI/CD SCRUM-48 condicionado, regresión y validación operativa.',
+      evid: 'Evidencia técnica (13 SP): SCRUM-59 (b948e0d, API RBAC) y SCRUM-60 (1d4546c, flujo vertical vivo Flask↔Engine) en Code Review.'
+    }
+  };
+  function render(k) {
+    var d = SP[k];
+    document.getElementById('spTitle').textContent = d.title;
+    var b = document.getElementById('spBadge');
+    b.textContent = d.badge;
+    b.className = 'badge ' + d.bcls;
+    document.getElementById('spDates').textContent = d.dates;
+    document.getElementById('spGoal').textContent = d.goal;
+    document.getElementById('spEvid').textContent = d.evid;
+  }
+  document.querySelectorAll('[data-sp]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('[data-sp]').forEach(function(x) { x.classList.remove('active'); });
+      this.classList.add('active');
+      render(this.getAttribute('data-sp'));
+    });
+  });
+  render('s11');
+})();
+</script>
 </body>
 </html>
