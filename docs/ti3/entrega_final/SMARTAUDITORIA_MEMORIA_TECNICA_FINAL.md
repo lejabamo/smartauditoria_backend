@@ -491,7 +491,7 @@ La gestión del proyecto SmartAuditorIA utiliza **Scrum** soportado por **Jira C
 | Planificación de Release y Sprints | **Aplicada** | Release `V4.0-TI3` (`ID 10037`) y Sprints 8–11 (`IDs 145..148`) creados en Jira. |
 | Smart Commits y vinculación Jira–GitHub | **Aplicada** | 8 Smart Commits atómicos en `feature/ti3-avance2-integracion` + 32 Remote Web Links en `SCRUM-52..61`. |
 | Definition of Done (DoD) estricta sin falsa declaración `Done` | **Aplicada** | Ninguna historia TI3 se marcó `Done` sin staging ni aceptación de operadores (`0 SP Done` TI3). |
-| Ejecución formal semanal de Sprints 8–10 en tablero Jira (Burndown en tiempo real) | **Parcial / Brecha documentada** | Sprint 7 (`ID 112`, TI2) permaneció administrativamente `active`, por lo que Sprints 8–11 permanecen en estado `future` y no existe burndown semanal automático en Jira para esas fechas. |
+| Ejecución formal semanal de Sprints 8–10 en tablero Jira (Burndown en tiempo real) | **Parcial / Regularizada** | Sprint 7 (`ID 112`) se cerró administrativamente el **15/12/2026 a las 11:38 COT** (`closed`, nota en `SCRUM-44`) y Sprint 11 (`ID 148`) se inició efectivamente a la misma hora (`active`, fin previsto `20/12/2026`). Los Sprints 8, 9 y 10 continúan en `future` sin simular inicios, cierres ni burndown retroactivo. |
 | Reuniones diarias (*Daily*) formales de equipo multifuncional | **Adaptada (equipo individual)** | Seguimiento diario mediante bitácora técnica de commits, checklist operativo e informes de avance; no aplica *Daily* tradicional multi-desarrollador. |
 
 #### Épicas e Historias Oficiales de TI3 (Fuente Oficial: Jira Cloud)
@@ -505,19 +505,19 @@ La gestión del proyecto SmartAuditorIA utiliza **Scrum** soportado por **Jira C
 
 ### 6.2 Estado Real de Sprints, Velocidad y Regularización Administrativa
 
-La **Figura 12** refleja con exactitud el estado administrativo real de los sprints en Jira Cloud y la distribución efectiva de los **59 SP Must-Have** al corte del **15 de diciembre de 2026**, sin alterar retrospectivamente el historial ni fabricar ceremonias no ocurridas.
+La **Figura 12** refleja con exactitud el estado administrativo real verificado en la API de Jira Cloud tras la regularización oficial del **15 de diciembre de 2026 a las 11:38 COT** (documentada mediante nota de trazabilidad en `SCRUM-44`), distinguiendo explícitamente la **planificación original** de la **ejecución administrativa efectiva**, sin alterar fechas históricas ni simular ceremonias no ocurridas.
 
 ![Figura 12. Evolución Scrum TI2 a TI3 y Estado Real de Historias en Jira Cloud](diagramas/scrum_roadmap_ti2_ti3.svg)
 
-*Figura 12. Evolución Scrum verificada en Jira Cloud: línea base TI2 (`Sprint 7` 12/12 Done) y distribución real de los 59 SP Must-Have de TI3 (`28 SP Testing`, `18 SP Code Review`, `13 SP Backlog`, `0 SP Done` certificado).*
+*Figura 12. Evolución Scrum verificada en Jira Cloud tras regularización del 15/12/2026 (11:38 COT): Sprint 7 (`closed`, 12/12 Done), Sprints 8–10 (`future`), Sprint 11 (`active`, 15/12 → 20/12/2026) y distribución real de los 59 SP Must-Have (`28 SP Testing`, `18 SP Code Review`, `13 SP Backlog`, `0 SP Done` certificado).*
 
-| Sprint Jira | ID Jira | Ventana Planificada | Estado Real Jira | Historias Asignadas | Estado Real Técnico (15/12/2026) |
-|---|---|---|---:|---|---|
-| **Sprint 7 (TI2)** | `112` | 09 May – 15 Nov 2026 | `active` *(adm.)* | 12 issues TI2 (`SCRUM-23..25, 36..42, 44, 45`) | **12/12 en `Done`**, 0 pendientes; pendiente cierre administrativo formal antes de activar sprints TI3. |
-| **Sprint 8 (TI3)** | `145` | 23 – 29 Nov 2026 | `future` | `SCRUM-52` (5), `53` (5), `54` (5) — **15 SP** | 3/3 implementadas, regularizadas con commits atómicos y pruebas verdes → **`Testing`** en Jira. |
-| **Sprint 9 (TI3)** | `146` | 30 Nov – 06 Dic 2026 | `future` | `SCRUM-55` (8), `56` (5) — **13 SP** | 2/2 implementadas y probadas (500 filas `.xlsm` + Dashboard resiliente) → **`Testing`** en Jira. |
-| **Sprint 10 (TI3)** | `147` | 07 – 13 Dic 2026 | `future` | `SCRUM-57` (5), `58` (8), `61` (5) — **18 SP** | `SCRUM-57` en **`Code Review`** (tabla 5×5 + 11 tests); `58` y `61` en **`Backlog`** con auditoría base completa. |
-| **Sprint 11 (TI3)** | `148` | 14 – 20 Dic 2026 | `future` | `SCRUM-59` (5), `60` (8) — **13 SP** | Ambas en **`Code Review`** (`GET/PUT` RBAC auditorías y prueba vertical viva Flask↔Engine↔BD). |
+| Sprint Jira | ID Jira | Planificación Original | Ejecución Administrativa Efectiva | Estado Real Jira | Historias Asignadas | Estado Real Técnico (15/12/2026) |
+|---|---|---|---|:---:|---|---|
+| **Sprint 7 (TI2)** | `112` | 09 May – 15 Nov 2026 | **Cierre administrativo efectivo: 15/12/2026, 11:38 COT** *(sin alterar fechas históricas ni criterios)* | **`closed`** | 12 issues TI2 (`SCRUM-23..25, 36..42, 44, 45`) | **12/12 en `Done`**, 0 pendientes. Nota de regularización registrada en `SCRUM-44`. |
+| **Sprint 8 (TI3)** | `145` | 23 – 29 Nov 2026 | Sin inicio/cierre retroactivo en Jira | **`future`** | `SCRUM-52` (5), `53` (5), `54` (5) — **15 SP** | 3/3 implementadas, regularizadas con commits atómicos y pruebas verdes → **`Testing`** en Jira. |
+| **Sprint 9 (TI3)** | `146` | 30 Nov – 06 Dic 2026 | Sin inicio/cierre retroactivo en Jira | **`future`** | `SCRUM-55` (8), `56` (5) — **13 SP** | 2/2 implementadas y probadas (500 filas `.xlsm` + Dashboard resiliente) → **`Testing`** en Jira. |
+| **Sprint 10 (TI3)** | `147` | 07 – 13 Dic 2026 | Sin inicio/cierre retroactivo en Jira | **`future`** | `SCRUM-57` (5), `58` (8), `61` (5) — **18 SP** | `SCRUM-57` en **`Code Review`** (tabla 5×5 + 11 tests); `58` y `61` en **`Backlog`** con auditoría base completa. |
+| **Sprint 11 (TI3)** | `148` | 14 – 20 Dic 2026 | **Inicio efectivo: 15/12/2026, 11:38 COT** · Fin previsto **20/12/2026** *(Sprint Goal original conservado)* | **`active`** | `SCRUM-59` (5), `60` (8) — **13 SP** | `SCRUM-59` (`GET/PUT` RBAC auditorías) y `SCRUM-60` (prueba vertical viva Flask↔Engine↔BD) conservan estado **`Code Review`** y estimaciones. |
 
 #### Métricas Reales de Velocidad y Avance (Criterio Estricto DoD)
 
@@ -533,8 +533,8 @@ La **Figura 12** refleja con exactitud el estado administrativo real de los spri
 El 15 de diciembre de 2026 se realizó una revisión retrospectiva documentada sobre hechos verificables en Git, Pytest/Vitest y Jira Cloud:
 
 * **Logros y fortalezas:** (1) Aislamiento limpio de desarrollo en la rama `feature/ti3-avance2-integracion` tras corregir la mezcla previa de código en rama documental (`5433e73`); (2) ejecución de 135 pruebas locales sin fallos; (3) detección de un defecto real de contrato Flask↔Engine (`suggest_controls`) gracias a pruebas de integración sin mocks; y (4) consolidación de un único comentario de evidencia por ticket en Jira (`0` duplicados) con 32 Remote Web Links activos.
-* **Impedimentos resueltos y activos:** (1) **Confluence no aprovisionado (`HTTP 404`):** mitigado generando el paquete completo de 16 páginas Markdown listas para importación y publicando el portal académico en GitHub Pages (`ti3/avance2/`); (2) **Sprint 7 aún activo en Jira:** requiere cierre administrativo coordinado; (3) **Discrepancia SQL/ORM (`nivelesprobabilidad` vs `niveles_probabilidad`):** requiere migración Alembic antes de staging; y (4) **CI remota (`SCRUM-48`):** requiere corrección de runners en GitHub Actions.
-* **Plan reajustado hacia Avance 3 (`V4.0-TI3`):** Prioridad 1: regularización administrativa Jira + ambiente staging con datos sintéticos; Prioridad 2: cierre UI de `SCRUM-52..57`, `59` y `60`; Prioridad 3: implementación de `SCRUM-58` y `61`; Prioridad 4: estabilización `ci.yml` (`SCRUM-48`) + validación E2E con operadores; Prioridad 5 (condicionada): re-indexación 93/93 ChromaDB (`SCRUM-46`) y suite RAGAS (`SCRUM-47`).
+* **Impedimentos resueltos y activos:** (1) **Regularización de sprints en Jira (resuelto el 15/12/2026 a las 11:38 COT):** Sprint 7 (`ID 112`) fue cerrado administrativamente (`closed`, nota de trazabilidad en `SCRUM-44`) y Sprint 11 (`ID 148`) quedó iniciado efectivamente (`active`, fin previsto `20/12/2026`), manteniendo los Sprints 8–10 en `future` sin simular historia; (2) **Confluence no aprovisionado (`HTTP 404`):** mitigado generando el paquete completo de 16 páginas Markdown listas para importación y publicando el portal académico en GitHub Pages (`ti3/avance2/`); (3) **Discrepancia SQL/ORM (`nivelesprobabilidad` vs `niveles_probabilidad`):** requiere migración Alembic antes de staging; y (4) **CI remota (`SCRUM-48`):** requiere corrección de runners en GitHub Actions.
+* **Plan reajustado hacia Avance 3 (`V4.0-TI3`):** Prioridad 1: ejecución del Sprint 11 activo (`ID 148`, cierre `20/12/2026`) y ambiente staging con datos sintéticos; Prioridad 2: cierre UI de `SCRUM-52..57`, `59` y `60`; Prioridad 3: implementación de `SCRUM-58` y `61`; Prioridad 4: estabilización `ci.yml` (`SCRUM-48`) + validación E2E con operadores; Prioridad 5 (condicionada): re-indexación 93/93 ChromaDB (`SCRUM-46`) y suite RAGAS (`SCRUM-47`).
 
 ---
 
@@ -721,7 +721,7 @@ En articulación con los criterios de mejora continua de Trabajo Integrador III 
 1. **Dificultades técnicas y organizativas enfrentadas:**
    * *Fallo silencioso enmascarado por fallback:* La arquitectura resiliente de `RAGClientV2` ocultaba un `TypeError` real en `suggest_controls(trd, ley_1712)` al devolver controles de contingencia con `HTTP 200`. La lección clave fue que **todo patrón de fallback debe emitir un marcador explícito de origen (`service_origin`) y probarse sin mocks** en integración vertical.
    * *Degradación real de RAG frente a supuestos iniciales:* Confiar en un PDF genérico fragmentado por página con embeddings anglófonos produjo apenas `38,71 %` de cobertura y `Precision@3 = 0,1667`. Medir empíricamente antes de optimizar permitió evitar decisiones a ciegas y priorizar el catálogo estructurado CAG.
-   * *Higiene de ramas y sincronización administrativa:* Mantener abierto Sprint 7 en Jira y mezclar temporalmente código en una rama documental obligó a ejecutar un proceso disciplinado de regularización (`feature/ti3-avance2-integracion`), reforzando la necesidad de gobernanza estricta en cada iteración.
+   * *Higiene de ramas y sincronización administrativa:* Mantener temporalmente abierto Sprint 7 al concluir TI2 y mezclar código en una rama documental obligó a ejecutar una regularización rigurosa (`feature/ti3-avance2-integracion` en Git y cierre administrativo de Sprint 7 / apertura efectiva de Sprint 11 el 15/12/2026 a las 11:38 COT en Jira, dejando constancia en `SCRUM-44`), reforzando la necesidad de gobernanza estricta en cada iteración.
 
 2. **Consideraciones éticas, legales, económicas, de latencia, privacidad y sostenibilidad (énfasis en IA):**
    * *Propiedad intelectual y normativa ISO:* Las normas ISO/IEC 27001/27002/27005 están protegidas por derechos de autor; SmartAuditorIA debe citar identificadores y principios sin redistribuir texto normativo propietario de forma no autorizada.

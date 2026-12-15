@@ -356,19 +356,19 @@ footer {
             <tr><th>Sprint Jira</th><th>Ventana Planificada</th><th>Estado en Jira</th><th>Historias y Estados Reales (15 Dic 2026)</th><th>SP</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Sprint 7 (TI2)</strong> <code>ID 112</code></td><td>09 May – 15 Nov</td><td><span class="badge badge-review">active (admin.)</span></td><td>12/12 issues TI2 en <strong>Done</strong> (0 pendientes). No cerrado retroactivamente sin aprobación.</td><td>TI2</td></tr>
-            <tr><td><strong>Sprint 8</strong> <code>ID 145</code></td><td>23 – 29 Nov</td><td><span class="badge badge-backlog">future</span></td><td><code>SCRUM-52</code>, <code>SCRUM-53</code>, <code>SCRUM-54</code> → <span class="badge badge-testing">Testing</span> (implementadas + tests OK)</td><td>15 SP</td></tr>
-            <tr><td><strong>Sprint 9</strong> <code>ID 146</code></td><td>30 Nov – 06 Dic</td><td><span class="badge badge-backlog">future</span></td><td><code>SCRUM-55</code> (500 activos .xlsm), <code>SCRUM-56</code> (Dashboard) → <span class="badge badge-testing">Testing</span></td><td>13 SP</td></tr>
-            <tr><td><strong>Sprint 10</strong> <code>ID 147</code></td><td>07 – 13 Dic</td><td><span class="badge badge-backlog">future</span></td><td><code>SCRUM-57</code> → <span class="badge badge-review">Code Review</span> | <code>SCRUM-58</code>, <code>SCRUM-61</code> → <span class="badge badge-backlog">Backlog</span></td><td>18 SP</td></tr>
-            <tr><td><strong>Sprint 11</strong> <code>ID 148</code></td><td>14 – 20 Dic</td><td><span class="badge badge-backlog">future</span></td><td><code>SCRUM-59</code> (API Auditorías RBAC), <code>SCRUM-60</code> (Integración Engine) → <span class="badge badge-review">Code Review</span></td><td>13 SP</td></tr>
+            <tr><td><strong>Sprint 7 (TI2)</strong> <code>ID 112</code></td><td>Plan 09 May – 15 Nov · Cierre adm. 15 Dic 11:38</td><td><span class="badge badge-pass">closed</span></td><td>12/12 issues TI2 en <strong>Done</strong> (0 pendientes). Sin alterar fechas históricas; nota en <code>SCRUM-44</code>.</td><td>TI2</td></tr>
+            <tr><td><strong>Sprint 8</strong> <code>ID 145</code></td><td>Plan 23 – 29 Nov</td><td><span class="badge badge-backlog">future</span></td><td><code>SCRUM-52</code>, <code>SCRUM-53</code>, <code>SCRUM-54</code> → <span class="badge badge-testing">Testing</span> (implementadas + tests OK)</td><td>15 SP</td></tr>
+            <tr><td><strong>Sprint 9</strong> <code>ID 146</code></td><td>Plan 30 Nov – 06 Dic</td><td><span class="badge badge-backlog">future</span></td><td><code>SCRUM-55</code> (500 activos .xlsm), <code>SCRUM-56</code> (Dashboard) → <span class="badge badge-testing">Testing</span></td><td>13 SP</td></tr>
+            <tr><td><strong>Sprint 10</strong> <code>ID 147</code></td><td>Plan 07 – 13 Dic</td><td><span class="badge badge-backlog">future</span></td><td><code>SCRUM-57</code> → <span class="badge badge-review">Code Review</span> | <code>SCRUM-58</code>, <code>SCRUM-61</code> → <span class="badge badge-backlog">Backlog</span></td><td>18 SP</td></tr>
+            <tr><td><strong>Sprint 11</strong> <code>ID 148</code></td><td>Inicio 15 Dic 11:38 · Fin 20 Dic</td><td><span class="badge badge-testing">active</span></td><td><code>SCRUM-59</code> (API Auditorías RBAC), <code>SCRUM-60</code> (Integración Engine) → <span class="badge badge-review">Code Review</span></td><td>13 SP</td></tr>
           </tbody>
         </table>
       </div>
       <div class="grid-2">
         <div class="box diff-before">
-          <h3>Discrepancia de Gestión Documentada</h3>
+          <h3>Regularización Administrativa Verificada (15/12 11:38 COT)</h3>
           <ul>
-            <li>Los Sprints 8–10 no fueron iniciados en sus fechas en Jira al quedar Sprint 7 abierto administrativamente.</li>
+            <li><strong>Sprint 7 (<code>closed</code>) y Sprint 11 (<code>active</code>):</strong> regularizados en Jira (nota en <code>SCRUM-44</code>); Sprints 8–10 siguen en <code>future</code> sin simular historia.</li>
             <li><strong>Velocidad Done estricta = 0 SP:</strong> ninguna historia TI3 se declara Done sin validación en staging/VPS con operadores.</li>
           </ul>
         </div>
@@ -737,7 +737,7 @@ footer {
           <h3>Actividades Pendientes para Avance 3 y Nube</h3>
           <ul>
             <li><strong>1. Cierre UI (<code>SCRUM-55..61</code>):</strong> barra progreso <code>.xlsm</code>, render 5×5 1366×768, ficha 27 cols Cauca, modales Auditoría, pasos 1–6 Wizard y reportes paginados.</li>
-            <li><strong>2. Staging y Aceptación:</strong> cerrar Sprint 7, crear PRs hacia <code>main</code>, desplegar en staging/nube aprobado y ejecutar validación E2E con operadores.</li>
+            <li><strong>2. Staging y Aceptación:</strong> ejecutar Sprint 11 activo (fin 20/12), crear PRs hacia <code>main</code>, desplegar en staging/nube aprobado y ejecutar validación E2E con operadores.</li>
             <li><strong>3. Calidad IA:</strong> re-indexación 93 controles ISO con embeddings multilingües y evaluación RAGAS.</li>
           </ul>
         </div>

@@ -207,17 +207,18 @@ footer {
     </p>
     <div class="grid-2" style="margin-bottom:1rem;">
       <div class="box">
-        <h3>Estado Administrativo Verificado en Jira</h3>
+        <h3>Estado Administrativo Verificado en Jira (15/12/2026 — 11:38 COT)</h3>
         <ul>
-          <li><strong>Sprint 7 (ID 112):</strong> permanece <code>active</code> administrativamente con <strong>12/12 issues TI2 en Done (0 pendientes)</strong>.</li>
-          <li><strong>Sprints 8–11 (IDs 145–148):</strong> creados en estado <code>future</code>; sus historias reflejan hoy el estado real de ingeniería (<code>Testing</code>: 28 SP, <code>Code Review</code>: 18 SP, <code>Backlog</code>: 13 SP).</li>
+          <li><strong>Sprint 7 (ID 112):</strong> estado actual <code>closed</code> (cierre administrativo efectivo el <strong>15/12/2026, 11:38 COT</strong>; <strong>12/12 issues TI2 en Done, 0 pendientes</strong>; sin alterar fechas históricas ni criterios; nota de regularización en <a href="https://smartauditoria.atlassian.net/browse/SCRUM-44" target="_blank" rel="noopener"><code>SCRUM-44</code></a>).</li>
+          <li><strong>Sprints 8, 9 y 10 (IDs 145, 146 y 147):</strong> continúan en estado Jira <code>future</code> sin simular inicios, cierres ni velocidades históricas; sus avances técnicos se respaldan por commits, pruebas y estados de HU (<code>Testing</code>: 28 SP, <code>Code Review</code>: 5 SP, <code>Backlog</code>: 13 SP).</li>
+          <li><strong>Sprint 11 (ID 148):</strong> estado actual <code>active</code> (inicio efectivo el <strong>15/12/2026, 11:38 COT</strong>; fin previsto <strong>20/12/2026</strong>; Sprint Goal original conservado; <code>SCRUM-59</code> y <code>SCRUM-60</code> en <code>Code Review</code>, 13 SP).</li>
           <li><strong>Confluence:</strong> servicio wiki no aprovisionado en el sitio (<code>HTTP 404</code>); documentación preparada para importación futura.</li>
         </ul>
       </div>
       <div class="box">
         <h3>Ajustes al Release Plan para el Avance 3 (Nube)</h3>
         <ul>
-          <li><strong>Paso 1:</strong> Cerrar Sprint 7 y abrir formalmente el ciclo de cierre en Jira + PRs hacia <code>main</code>.</li>
+          <li><strong>Paso 1:</strong> Ejecutar el Sprint 11 activo (<code>ID 148</code>, cierre previsto 20/12/2026) y gestionar PRs hacia <code>main</code> (Sprint 7 ya cerrado).</li>
           <li><strong>Paso 2:</strong> Completar interfaces pendientes de <code>SCRUM-55..61</code> y migración Alembic de <code>nivelesprobabilidad</code>.</li>
           <li><strong>Paso 3:</strong> Estabilizar CI remota (<code>SCRUM-48</code>), desplegar en staging/nube autorizado y validar con operadores.</li>
           <li><strong>Paso 4 (condicionado):</strong> Re-indexación 93 controles (<code>SCRUM-46</code>) y suite RAGAS (<code>SCRUM-47</code>).</li>
