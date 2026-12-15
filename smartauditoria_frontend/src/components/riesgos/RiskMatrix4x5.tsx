@@ -41,6 +41,12 @@ import {
   Close
 } from '@mui/icons-material';
 import { dashboardService } from '../../services/backend';
+import {
+  DAFP_PROBABILITIES,
+  DAFP_IMPACTS,
+  classifyDafpRisk5x5,
+  type DafpRiskZone,
+} from '../../utils/riskMatrixDafp';
 
 // Tipos de datos
 interface Risk {
@@ -77,56 +83,38 @@ interface MatrizRiesgoBackend {
   nivel: 'BAJO' | 'MEDIO' | 'ALTO';
 }
 
-// Configuracion de la matriz
-const PROBABILIDADES = ['Frecuente', 'Ocasional', 'Posible', 'Improbable'];
-const IMPACTOS = ['Insignificante', 'Menor', 'Moderado', 'Mayor', 'Catastrofico'];
+// Configuración canónica DAFP V7 (Matriz 5×5)
+const PROBABILIDADES = DAFP_PROBABILITIES.map((p) => p.label);
+const IMPACTOS = DAFP_IMPACTS.map((i) => i.label);
 
-// Mapeo de niveles de riesgo
-const RISK_LEVELS = {
-  'BAJO': { color: '#27AE60', label: 'BAJO' },
-  'MEDIO': { color: '#FACC15', label: 'MEDIO' },
-  'ALTO': { color: '#D9534F', label: 'ALTO' }
+// Mapeo de niveles de riesgo DAFP V7 (4 zonas)
+const RISK_LEVELS: Record<DafpRiskZone, { color: string; label: string }> = {
+  'BAJO': { color: '#16A34A', label: 'BAJO' },
+  'MODERADO': { color: '#EAB308', label: 'MODERADO' },
+  'ALTO': { color: '#EA580C', label: 'ALTO' },
+  'EXTREMO': { color: '#DC2626', label: 'EXTREMO' }
 };
 
-// Funcion para calcular nivel de riesgo (fallback)
-const calculateRiskLevel = (probabilidad: string, impacto: string): 'BAJO' | 'MEDIO' | 'ALTO' => {
-  const probValues: { [key: string]: number } = {
-    'Improbable': 1,
-    'Posible': 2,
-    'Ocasional': 3,
-    'Frecuente': 4
-  };
-  
-  const impactoValues: { [key: string]: number } = {
-    'Insignificante': 1,
-    'Menor': 2,
-    'Moderado': 3,
-    'Mayor': 4,
-    'Catastrofico': 5
-  };
-  
-  const score = probValues[probabilidad] * impactoValues[impacto];
-  
-  if (score <= 6) return 'BAJO';
-  if (score <= 11) return 'MEDIO';
-  return 'ALTO';
+const calculateRiskLevel = (probabilidad: string, impacto: string): DafpRiskZone => {
+  return classifyDafpRisk5x5(probabilidad, impacto).zone;
 };
 
-// Funcion para obtener recomendaciones
-const getRecommendations = (level: 'BAJO' | 'MEDIO' | 'ALTO'): string => {
-  const recommendations = {
-    'BAJO': 'Monitoreo periodico',
-    'MEDIO': 'Evaluar controles y planificar tratamiento',
-    'ALTO': 'Priorizar plan de mitigacion y asignar responsable'
+// Función para obtener recomendaciones
+const getRecommendations = (level: DafpRiskZone): string => {
+  const recommendations: Record<DafpRiskZone, string> = {
+    'BAJO': 'Monitoreo periódico',
+    'MODERADO': 'Evaluar controles y planificar tratamiento',
+    'ALTO': 'Priorizar plan de mitigación y asignar responsable',
+    'EXTREMO': 'Intervención inmediata y escalamiento directivo'
   };
   return recommendations[level];
 };
 
-// Funcion para obtener estado de salud
+// Función para obtener estado de salud
 const getHealthStatus = (score: number): { status: string; color: string } => {
   if (score >= 70) return { status: 'Salud Buena', color: '#27AE60' };
   if (score >= 40) return { status: 'Salud Moderada', color: '#FACC15' };
-  return { status: 'Salud Critica', color: '#D9534F' };
+  return { status: 'Salud Crítica', color: '#D9534F' };
 };
 
 const RiskMatrix4x5: React.FC = () => {
@@ -250,50 +238,25 @@ const RiskMatrix4x5: React.FC = () => {
                 }));
                 
                 cells.push({
-                  probabilidad_key: PROBABILIDADES[probIdx],
-                  impacto_key: IMPACTOS[impIdx],
-                  count: cell.cantidad, // Ahora cuenta activos, no riesgos
+                  probabilidad_key: PROBABILIDADES[probIdx] || PROBABILIDADES[PROBABILIDADES.length - 1],
+                  impacto_key: IMPACTOS[impIdx] || IMPACTOS[0],
+                  count: cell.cantidad,
                   risks: risks
                 });
               }
             });
           });
-          
-          // Obtener salud institucional real del backend
-          try {
-            const saludData = await dashboardService.getSaludInstitucional();
-            const totalActivos = backendData.estadisticas.total || 0;
-            
-            // Verificar que la suma de celdas coincida con el total
-            const sumaCeldas = cells.reduce((sum, cell) => sum + cell.count, 0);
-            console.log(`Total activos evaluados (backend): ${totalActivos}, Suma de celdas: ${sumaCeldas}`);
-            
-            if (sumaCeldas !== totalActivos && totalActivos > 0) {
-              console.warn(`Advertencia: La suma de celdas (${sumaCeldas}) no coincide con el total de activos evaluados (${totalActivos})`);
-            }
-            
-            setTotalActivosEvaluados(totalActivos);
-            
-            // Calcular porcentajes de distribucion basados en total real
-            const health: HealthData = {
-              low: saludData.distribucion?.bajos || 0,
-              medium: saludData.distribucion?.medios || 0,
-              high: saludData.distribucion?.altos || 0,
-              score: saludData.porcentaje || 0  // Usar el score calculado por el backend
-            };
-            
-            setMatrixData({ cells, health });
-          } catch (error) {
-            console.error('Error fetching salud institucional:', error);
-            // Fallback a calculo local si falla
-            const health: HealthData = {
-              low: backendData.estadisticas.bajos || 0,
-              medium: backendData.estadisticas.medios || 0,
-              high: backendData.estadisticas.altos || 0,
-              score: 0
-            };
-            setMatrixData({ cells, health });
-          }
+
+          const totalActivos = backendData.estadisticas?.total || 0;
+          setTotalActivosEvaluados(totalActivos);
+
+          const health: HealthData = {
+            low: backendData.estadisticas?.bajos || 0,
+            medium: backendData.estadisticas?.medios || 0,
+            high: (backendData.estadisticas?.altos || 0) + (backendData.estadisticas?.extremos || 0),
+            score: totalActivos > 0 ? Math.round(((backendData.estadisticas?.bajos || 0) / totalActivos) * 100) : 100
+          };
+          setMatrixData({ cells, health });
         } else {
           // Usar datos mock si no hay datos del backend
           setMatrixData(mockData);
@@ -439,16 +402,7 @@ const RiskMatrix4x5: React.FC = () => {
     ) || null;
   };
 
-  const getRiskLevel = (probabilidad: string, impacto: string): 'BAJO' | 'MEDIO' | 'ALTO' => {
-    const cell = getCellData(probabilidad, impacto);
-    if (cell && cell.risks.length > 0) {
-      // Si hay riesgos, usar el nivel mas alto
-      const levels = cell.risks.map(risk => risk.nivel);
-      if (levels.includes('HIGH')) return 'ALTO';
-      if (levels.includes('MEDIUM')) return 'MEDIO';
-      return 'BAJO';
-    }
-    // Fallback al calculo local
+  const getRiskLevel = (probabilidad: string, impacto: string): DafpRiskZone => {
     return calculateRiskLevel(probabilidad, impacto);
   };
 
@@ -483,7 +437,7 @@ const RiskMatrix4x5: React.FC = () => {
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
                 <Box>
                   <Typography variant="h5" className="font-poppins" sx={{ color: '#1E3A8A', fontWeight: 600, mb: 0.5 }}>
-                    Matriz de Evaluacion de Riesgo
+                    Matriz de Evaluación de Riesgo (5×5 DAFP V7)
                   </Typography>
                   {totalActivosEvaluados > 0 && (
                     <Typography variant="body2" className="font-roboto" sx={{ color: '#6B7280' }}>
@@ -521,20 +475,21 @@ const RiskMatrix4x5: React.FC = () => {
                 </Stack>
               </Box>
 
-              {/* Matriz Grid */}
+              {/* Matriz Grid 5x5 responsiva sin desbordamiento en escritorio */}
               <Box sx={{ overflowX: 'auto' }}>
-                <Box sx={{ minWidth: '600px' }}>
+                <Box sx={{ minWidth: { xs: '420px', sm: '100%' } }}>
                   {/* Header con etiquetas de impacto */}
                   <Box sx={{ display: 'flex', mb: 1 }}>
-                    <Box sx={{ width: '120px' }} /> {/* Espacio para etiquetas de probabilidad */}
+                    <Box sx={{ width: { xs: '80px', md: '96px' }, flexShrink: 0 }} />
                     {IMPACTOS.map((impacto) => (
                       <Box
                         key={impacto}
                         sx={{
                           flex: 1,
+                          minWidth: 0,
                           textAlign: 'center',
                           py: 1,
-                          px: 0.5
+                          px: 0.25
                         }}
                       >
                         <Typography
@@ -543,7 +498,7 @@ const RiskMatrix4x5: React.FC = () => {
                           sx={{
                             color: '#1E3A8A',
                             fontWeight: 600,
-                            fontSize: '0.75rem',
+                            fontSize: '0.72rem',
                             lineHeight: 1.2
                           }}
                         >
@@ -559,10 +514,11 @@ const RiskMatrix4x5: React.FC = () => {
                       {/* Etiqueta de probabilidad */}
                       <Box
                         sx={{
-                          width: '120px',
+                          width: { xs: '80px', md: '96px' },
+                          flexShrink: 0,
                           display: 'flex',
                           alignItems: 'center',
-                          pr: 2
+                          pr: 1
                         }}
                       >
                         <Typography
@@ -571,7 +527,7 @@ const RiskMatrix4x5: React.FC = () => {
                           sx={{
                             color: '#1E3A8A',
                             fontWeight: 600,
-                            fontSize: '0.75rem'
+                            fontSize: '0.72rem'
                           }}
                         >
                           {probabilidad}

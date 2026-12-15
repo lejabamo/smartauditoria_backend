@@ -91,17 +91,28 @@ const Riesgos: React.FC = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const [salud, riesgos, topCriticos, alertasData, evolucion] = await Promise.all([
+        const [saludRes, riesgosRes, topCriticosRes, alertasRes, evolucionRes, statsRes] = await Promise.allSettled([
           dashboardService.getSaludInstitucional(),
           dashboardService.getRiesgosActivosMitigados(),
           dashboardService.getTopRiesgosCriticos(),
           dashboardService.getAlertas(),
-          dashboardService.getEvolucionRiesgos()
+          dashboardService.getEvolucionRiesgos(),
+          dashboardService.getStats()
         ]);
+        const salud = saludRes.status === 'fulfilled' ? saludRes.value : null;
+        const riesgos = riesgosRes.status === 'fulfilled' ? riesgosRes.value : null;
+        const topCriticos = topCriticosRes.status === 'fulfilled' ? topCriticosRes.value : null;
+        const alertasData = alertasRes.status === 'fulfilled' ? alertasRes.value : [];
+        const evolucion = evolucionRes.status === 'fulfilled' ? evolucionRes.value : null;
+        const stats = statsRes.status === 'fulfilled' ? statsRes.value : null;
+
         setSaludInstitucional(salud);
-        setRiesgosActivosMitigados(riesgos);
+        setRiesgosActivosMitigados({
+          activos: (riesgos?.activos && riesgos.activos > 0) ? riesgos.activos : (stats?.riesgos_identificados || 0),
+          mitigados: (riesgos?.mitigados && riesgos.mitigados > 0) ? riesgos.mitigados : (stats?.riesgos_mitigados || 0),
+        });
         setTopRiesgosCriticos(topCriticos?.riesgos || []);
-        setAlertas(alertasData || []);
+        setAlertas(Array.isArray(alertasData) ? alertasData : []);
         setTendenciaRiesgos(evolucion?.evolucion || []);
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -134,9 +145,9 @@ const Riesgos: React.FC = () => {
   const recomendaciones = [
     {
       id: 1,
-      tipo: 'Critica',
-      titulo: 'Implementar autenticacion multifactor',
-      descripcion: 'Se detectaron 5 riesgos de seguridad relacionados con autenticacion debil',
+      tipo: 'Crítica',
+      titulo: 'Implementar autenticación multifactor',
+      descripcion: 'Se detectaron 5 riesgos de seguridad relacionados con autenticación débil',
       prioridad: 'Alta',
       icono: <LockIcon />,
       color: '#EF4444'
@@ -144,8 +155,8 @@ const Riesgos: React.FC = () => {
     {
       id: 2,
       tipo: 'Importante',
-      titulo: 'Actualizar politicas de respaldo',
-      descripcion: 'Los controles de respaldo necesitan revision y actualizacion',
+      titulo: 'Actualizar políticas de respaldo',
+      descripcion: 'Los controles de respaldo necesitan revisión y actualización',
       prioridad: 'Media',
       icono: <ShieldIcon />,
       color: '#F59E0B'
@@ -153,17 +164,17 @@ const Riesgos: React.FC = () => {
     {
       id: 3,
       tipo: 'Preventiva',
-      titulo: 'Capacitacion en ciberseguridad',
-      descripcion: 'Implementar programa de concientizacion para reducir riesgos humanos',
+      titulo: 'Capacitación en ciberseguridad',
+      descripcion: 'Implementar programa de concientización para reducir riesgos humanos',
       prioridad: 'Baja',
       icono: <PublicIcon />,
       color: '#3B82F6'
     },
     {
       id: 4,
-      tipo: 'Tecnica',
-      titulo: 'Auditoria de vulnerabilidades',
-      descripcion: 'Realizar escaneo completo de vulnerabilidades en sistemas criticos',
+      tipo: 'Técnica',
+      titulo: 'Auditoría de vulnerabilidades',
+      descripcion: 'Realizar escaneo completo de vulnerabilidades en sistemas críticos',
       prioridad: 'Alta',
       icono: <BugReportIcon />,
       color: '#EF4444'
@@ -190,10 +201,10 @@ const Riesgos: React.FC = () => {
       {/* Header */}
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" className="font-poppins" sx={{ color: '#1E3A8A', fontWeight: 600, mb: 1 }}>
-          Gestion de Riesgos de Seguridad de la Informacion
+          Gestión de Riesgos de Seguridad de la Información
         </Typography>
         <Typography variant="body1" className="font-roboto" sx={{ color: '#6B7280' }}>
-          Monitoreo integral del estado de evaluacion de activos, identificacion de riesgos y salud institucional basado en datos reales del sistema
+          Monitoreo integral del estado de evaluación de activos, identificación de riesgos y salud institucional basado en datos reales del sistema
         </Typography>
       </Box>
 
@@ -259,7 +270,7 @@ const Riesgos: React.FC = () => {
                 Riesgos Activos
               </Typography>
               <Typography variant="body2" className="font-roboto" sx={{ color: '#6B7280' }}>
-                Requieren atencion
+                Requieren atención
               </Typography>
             </CardContent>
           </Card>
