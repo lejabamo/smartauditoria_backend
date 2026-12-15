@@ -11,6 +11,11 @@ La arquitectura técnica se mantiene separada de los procesos de negocio (BPMN) 
 
 ### Nivel 1 — Diagrama de Contexto del Sistema
 
+![C4 Nivel 1 — Diagrama de Contexto SmartAuditorIA](diagramas/c4_nivel1_contexto.svg)
+
+<details>
+<summary>Ver fuente editable Mermaid (C4 Nivel 1)</summary>
+
 ```mermaid
 graph TD
     Op["Operador / Evaluador SGSI<br/>(Secretaría de Educación del Cauca)"]
@@ -27,7 +32,14 @@ graph TD
     Sys -->|Aplica controles y matriz de decisión| Normas
 ```
 
+</details>
+
 ### Nivel 2 — Diagrama de Contenedores de Servicios
+
+![C4 Nivel 2 — Contenedores de Software Integrados](diagramas/c4_nivel2_contenedores.svg)
+
+<details>
+<summary>Ver fuente editable Mermaid (C4 Nivel 2)</summary>
 
 ```mermaid
 graph TB
@@ -51,6 +63,8 @@ graph TB
     Engine -.->|Opcional si GEMINI_API_KEY activa| LLM["Google Gemini 2.0 Flash<br/>(Desactivado en pruebas locales; modo autónomo activo)"]
 ```
 
+</details>
+
 ---
 
 ## 2. Diagramas de Secuencia de Integración Verificados
@@ -58,6 +72,11 @@ graph TB
 ### 2.1 Recorrido Vertical Completo (Probado en Vivo el 15/12/2026)
 
 Verificado mediante `smartauditoria_backend/tests/integration/test_vertical_service_integration.py` (commit `1d4546c`, evidencia en `evidencias/vertical_integration_2026_12_15.json`):
+
+![Secuencia 2.1 — Recorrido Vertical Flask, BD y FastAPI Engine](diagramas/secuencia_flujo_vertical.svg)
+
+<details>
+<summary>Ver fuente editable Mermaid (Secuencia 2.1)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -92,7 +111,14 @@ sequenceDiagram
     Flask-->>UI: 200 OK (Fallback local controlado: A.5.15, A.8.24, A.5.12)
 ```
 
+</details>
+
 ### 2.2 Secuencia de Seguridad de Sesiones (`SCRUM-52` / `HU-031`)
+
+![Secuencia 2.2 — Seguridad de Sesiones y Revocación BD](diagramas/secuencia_sesiones_rbac.svg)
+
+<details>
+<summary>Ver fuente editable Mermaid (Secuencia 2.2)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -117,6 +143,8 @@ sequenceDiagram
         API-->>Op: 401 Unauthorized (SESSION_REVOKED)
     end
 ```
+
+</details>
 
 ---
 

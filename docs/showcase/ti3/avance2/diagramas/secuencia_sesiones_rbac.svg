@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="980" height="410" fill="#FFFFFF" rx="12" stroke="#E2E8F0"/>
+  <text x="490" y="28" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0F172A">Secuencia 2.2 — Seguridad de Sesiones, Expiración por Inactividad y Revocación BD (SCRUM-52)</text>
+  <defs>
+    <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="25" y="46" width="145" height="34" rx="6" fill="#334155"/><text x="97" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Operador (UI)</text>
+  <rect x="210" y="46" width="175" height="34" rx="6" fill="#1D4ED8"/><text x="297" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">AuthContext + Modal</text>
+  <rect x="425" y="46" width="155" height="34" rx="6" fill="#7C3AED"/><text x="502" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Otras Pestañas</text>
+  <rect x="615" y="46" width="160" height="34" rx="6" fill="#CC0000"/><text x="695" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Flask @require_auth</text>
+  <rect x="810" y="46" width="145" height="34" rx="6" fill="#D97706"/><text x="882" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">sesiones_usuario</text>
+
+  <line x1="97" y1="80" x2="97" y2="390" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="297" y1="80" x2="297" y2="390" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="502" y1="80" x2="502" y2="390" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="695" y1="80" x2="695" y2="390" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="882" y1="80" x2="882" y2="390" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- Idle warning -->
+  <line x1="97" y1="112" x2="292" y2="112" stroke="#1E293B" stroke-width="1.7" marker-end="url(#aa)"/>
+  <text x="195" y="106" text-anchor="middle" font-size="9" font-weight="600" fill="#0F172A">14 min sin eventos DOM</text>
+  <line x1="297" y1="134" x2="102" y2="134" stroke="#D97706" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#aa)"/>
+  <text x="195" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">Abre IdleTimeoutModal (cuenta regresiva 60 s)</text>
+
+  <!-- Alt 1: Refresh -->
+  <rect x="45" y="152" width="890" height="68" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="60" y="169" font-size="9.5" font-weight="800" fill="#065F46">Caso A: Usuario pulsa "Continuar sesión"</text>
+  <line x1="297" y1="186" x2="690" y2="186" stroke="#059669" stroke-width="1.7" marker-end="url(#ar)"/>
+  <text x="495" y="180" text-anchor="middle" font-size="9" fill="#065F46">POST /api/auth/refresh-session → Extiende fecha_expiracion en BD</text>
+  <line x1="695" y1="206" x2="302" y2="206" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <text x="495" y="201" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">200 OK + nuevo token JWT</text>
+
+  <!-- Alt 2: Logout / Revocation -->
+  <rect x="45" y="232" width="890" height="145" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="60" y="249" font-size="9.5" font-weight="800" fill="#991B1B">Caso B: Expiración (15 min) o cierre de sesión + Verificación Server-Side</text>
+  <line x1="297" y1="268" x2="690" y2="268" stroke="#DC2626" stroke-width="1.7" marker-end="url(#ae)"/>
+  <text x="495" y="262" text-anchor="middle" font-size="9" fill="#991B1B">POST /api/auth/logout</text>
+  <line x1="695" y1="286" x2="877" y2="286" stroke="#DC2626" stroke-width="1.7" marker-end="url(#ae)"/>
+  <text x="786" y="280" text-anchor="middle" font-size="8.8" fill="#991B1B">SET activa = False</text>
+  <line x1="297" y1="305" x2="497" y2="305" stroke="#7C3AED" stroke-width="1.7" marker-end="url(#aa)"/>
+  <text x="397" y="299" text-anchor="middle" font-size="8.8" font-weight="600" fill="#5B21B6">BroadcastChannel("LOGOUT")</text>
+
+  <line x1="97" y1="335" x2="690" y2="335" stroke="#1E293B" stroke-width="1.7" marker-end="url(#aa)"/>
+  <text x="390" y="329" text-anchor="middle" font-size="9" font-weight="600" fill="#0F172A">Request posterior con token JWT revocado</text>
+  <line x1="695" y1="352" x2="877" y2="352" stroke="#1E293B" stroke-width="1.5" marker-end="url(#aa)"/>
+  <text x="786" y="347" text-anchor="middle" font-size="8.5" fill="#334155">Valida activa == True</text>
+  <line x1="695" y1="368" x2="102" y2="368" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+  <text x="390" y="363" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">401 Unauthorized (SESSION_REVOKED)</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="980" height="490" fill="#FFFFFF" rx="12" stroke="#E2E8F0"/>
+  <text x="490" y="28" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0F172A">Secuencia 2.1 — Recorrido Vertical Real Probado en Vivo (15/12/2026 • Commit 1d4546c)</text>
+  <defs>
+    <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="sr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="se" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Lifelines headers -->
+  <rect x="45" y="46" width="160" height="34" rx="6" fill="#1D4ED8"/>
+  <text x="125" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Cliente / Test E2E</text>
+
+  <rect x="285" y="46" width="170" height="34" rx="6" fill="#CC0000"/>
+  <text x="370" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Flask Core API (:5000)</text>
+
+  <rect x="535" y="46" width="170" height="34" rx="6" fill="#D97706"/>
+  <text x="620" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Base de Datos (BD)</text>
+
+  <rect x="780" y="46" width="165" height="34" rx="6" fill="#059669"/>
+  <text x="862" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">FastAPI Engine (:18001)</text>
+
+  <!-- Vertical Lifelines -->
+  <line x1="125" y1="80" x2="125" y2="465" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="370" y1="80" x2="370" y2="465" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="620" y1="80" x2="620" y2="465" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="862" y1="80" x2="862" y2="465" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- Step 1: Create Asset -->
+  <line x1="125" y1="112" x2="365" y2="112" stroke="#1E293B" stroke-width="1.8" marker-end="url(#sa)"/>
+  <text x="245" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">1. POST /api/activos/ (Bearer JWT)</text>
+  <line x1="370" y1="132" x2="615" y2="132" stroke="#1E293B" stroke-width="1.8" marker-end="url(#sa)"/>
+  <text x="495" y="126" text-anchor="middle" font-size="9.5" fill="#334155">INSERT activo sintético (CID + TRD)</text>
+  <line x1="620" y1="152" x2="130" y2="152" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sr)"/>
+  <text x="370" y="147" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">201 Created • ID_Activo = 1 (5.90 ms)</text>
+
+  <!-- Step 2: Evaluate Risk -->
+  <line x1="125" y1="186" x2="365" y2="186" stroke="#1E293B" stroke-width="1.8" marker-end="url(#sa)"/>
+  <text x="245" y="180" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">2. POST /api/copilot/evaluate-risk</text>
+  <line x1="370" y1="206" x2="857" y2="206" stroke="#1E293B" stroke-width="1.8" marker-end="url(#sa)"/>
+  <text x="615" y="200" text-anchor="middle" font-size="9.5" fill="#065F46">HTTP POST /api/v1/copilot/evaluate-risk (X-API-KEY)</text>
+  <line x1="862" y1="226" x2="130" y2="226" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sr)"/>
+  <text x="500" y="221" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">200 OK • Amenaza sugerida, nivel ALTO, 4 chips (11.18 ms)</text>
+
+  <!-- Step 3: Suggest Controls -->
+  <line x1="125" y1="262" x2="365" y2="262" stroke="#1E293B" stroke-width="1.8" marker-end="url(#sa)"/>
+  <text x="245" y="256" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">3. POST /api/copilot/suggest-controls</text>
+  <line x1="370" y1="282" x2="857" y2="282" stroke="#1E293B" stroke-width="1.8" marker-end="url(#sa)"/>
+  <text x="615" y="276" text-anchor="middle" font-size="9.5" fill="#065F46">HTTP POST /api/v1/copilot/suggest-controls (trd, ley_1712)</text>
+  <line x1="862" y1="302" x2="130" y2="302" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sr)"/>
+  <text x="500" y="297" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">200 OK • A.8.11, A.5.15, A.5.18, A.8.2 • origin=engine_cag (18.37 ms)</text>
+
+  <!-- Step 4: Persist Evaluation -->
+  <line x1="125" y1="338" x2="365" y2="338" stroke="#1E293B" stroke-width="1.8" marker-end="url(#sa)"/>
+  <text x="245" y="332" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0F172A">4. POST /evaluar + /guardar-tratamiento</text>
+  <line x1="370" y1="358" x2="615" y2="358" stroke="#1E293B" stroke-width="1.8" marker-end="url(#sa)"/>
+  <text x="495" y="352" text-anchor="middle" font-size="9.5" fill="#334155">INSERT evaluacion_riesgo_activo + JSON tratamiento</text>
+  <line x1="620" y1="378" x2="130" y2="378" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sr)"/>
+  <text x="370" y="373" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">201 Created • eval_id = 1 (Inherente=3, Residual=2 • 5.25 ms)</text>
+
+  <!-- Step 5: Fallback Box -->
+  <rect x="65" y="398" width="855" height="62" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="85" y="416" font-size="10" font-weight="800" fill="#991B1B">5. Prueba de Contingencia — Motor IA Inaccesible (Puerto :19999)</text>
+  <line x1="370" y1="432" x2="857" y2="432" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#se)"/>
+  <text x="615" y="427" text-anchor="middle" font-size="9" fill="#B91C1C">Connection refused → RAGClientV2 activa Fallback Local</text>
+  <line x1="370" y1="450" x2="130" y2="450" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sr)"/>
+  <text x="248" y="445" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">200 OK • A.5.15, A.8.24, A.5.12 (sin error 500)</text>
+</svg>
