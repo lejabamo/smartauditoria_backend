@@ -1,0 +1,1642 @@
+{
+  "audit_cutoff_utc": "2026-12-15T20:46:03.970829+00:00",
+  "audit_cutoff_cot": "2026-12-15 15:46 COT",
+  "jira_project": "SCRUM",
+  "jira_board_id": 1,
+  "totals": {
+    "records": 56,
+    "by_type": {
+      "Epic": 9,
+      "Feature": 38,
+      "Task": 9
+    },
+    "by_status": {
+      "Done": 40,
+      "Ready": 1,
+      "Backlog": 7,
+      "Testing": 5,
+      "Code Review": 3
+    },
+    "sprints": 13,
+    "versions_from_issues": 6
+  },
+  "confluence_live_check": {
+    "https://smartauditoria.atlassian.net/wiki": {
+      "http_status": 202,
+      "ok": true
+    },
+    "https://smartauditoria.atlassian.net/wiki/api/v2/spaces": {
+      "http_status": 404,
+      "ok": false,
+      "reason": "Not Found"
+    },
+    "twg_confluence_space_list": {
+      "returncode": 0,
+      "summary": "output_files:\n  stdout: \"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\twg\\\\1797367563\\\\run.7EPcNu\\\\stdout.json\"\n  stdout_lines: 59\n  stdout_bytes: 1574\ncommand: \"confluence.space.list\"\nresource_type: \"entity\"\nstdout_inline:\n  apiVersion: \"v2\""
+    }
+  },
+  "git_commit_verification_local": {
+    "a93c865": true,
+    "503b7b8": true,
+    "b1e84b2": true,
+    "833c7fd": true,
+    "63d1816": true,
+    "f12efb1": true,
+    "b948e0d": true,
+    "1d4546c": true,
+    "7de495d": true,
+    "7cdd9bd": true
+  },
+  "versions": [
+    {
+      "id": "10000",
+      "name": "V1.0",
+      "released": true,
+      "releaseDate": "2026-03-18",
+      "description": "Release 1.0 (Baseline - Semana 6): Arquitectura Multirepositorio, BD MariaDB, Integración GLPI, Activos CIA y Seguridad JWT/RBAC."
+    },
+    {
+      "id": "10001",
+      "name": "V1.5",
+      "released": true,
+      "releaseDate": "2026-04-25",
+      "description": "Release 1.5 (Intelligence): Motor Experto RAG/CAG con ChromaDB y Gemini/OpenAI, Ingesta ISO 27001/27002/27005, Wizard Interactivo y Matriz 5x5."
+    },
+    {
+      "id": "10002",
+      "name": "V2.0",
+      "released": true,
+      "releaseDate": "2026-05-08",
+      "description": "Release 2.0 (Compliance & Cloud - Semana 9): Dashboard Ejecutivo, Hardening MLOps (Target Isolation, Data Lineage, Fallback SQL), CI/CD GitHub Actions y VPS SSL."
+    },
+    {
+      "id": "10035",
+      "name": "V3.0",
+      "released": true,
+      "releaseDate": "2026-11-12",
+      "description": "Release 3.0 (Homologación Institucional y Cierre de Ciclo): Usuarios RBAC, Autoservicio Contraseñas, Branding Gobernación del Cauca PWA, SoA 93 Controles ISO 27002, Mapa DAFP V7, Interoperabilidad Excel (.xlsm) y Retrospectiva."
+    },
+    {
+      "id": "10036",
+      "name": "V4.0-Backlog",
+      "released": false,
+      "releaseDate": "2026-12-15",
+      "description": "Release 4.0 (Backlog de Mejora Continua Post-Retrospectiva / Consolidación Tesis): Optimización de latencia vectorial <250ms, Suite RAGAS en CI/CD y Sync GLPI en tiempo real."
+    },
+    {
+      "id": "10037",
+      "name": "V4.0-TI3",
+      "released": false,
+      "releaseDate": "2026-12-20",
+      "description": "Trabajo Integrador 3: iteración final de SmartAuditorIA derivada de observaciones verificadas de operadores SGSI. Alcance principal: EP-07 SCRUM-49, EP-08 SCRUM-50 y EP-09 SCRUM-51; HU-031 a HU-040 (59 SP estimados). Trabajo técnico heredado SCRUM-46..48 (18 SP) es condicionado y permanece en V4.0-Backlog hasta aprobación. Sprints 8–11 del 23/11 al 20/12. Release permanece no liberado hasta SDD, TDD, CI/CD, validación de operadores y acta DoD."
+    }
+  ],
+  "sprints": [
+    {
+      "id": 40,
+      "name": "Sprint 1 – Fund del Sistema",
+      "state": "closed",
+      "startDate": "2026-02-22T18:53:24.200Z",
+      "endDate": "2026-02-28T05:00:00.000Z",
+      "completeDate": "2026-03-18T20:21:09.146Z",
+      "goal": "Configurar la base técnica del sistema e implementar el registro inicial de activos y la estructura de evaluación de riesgos."
+    },
+    {
+      "id": 41,
+      "name": "Sprint 2 Riesgos",
+      "state": "closed",
+      "startDate": "2026-03-18T15:47:02.519Z",
+      "endDate": "2026-03-18T21:30:00.000Z",
+      "completeDate": "2026-03-18T15:48:35.104Z",
+      "goal": "Implementar la matriz de riesgos y automatizar el cálculo y clasificación del nivel de riesgo."
+    },
+    {
+      "id": 42,
+      "name": "Sprint 3 RAG",
+      "state": "closed",
+      "startDate": "2026-03-18T20:17:04.265Z",
+      "endDate": "2026-03-27T05:00:00.000Z",
+      "completeDate": "2026-04-24T23:28:28.433Z",
+      "goal": "Implementar la base técnica del motor RAG incluyendo procesamiento de documentos ISO y configuración de base vectorial."
+    },
+    {
+      "id": 43,
+      "name": "S4 – Integración RAG",
+      "state": "closed",
+      "startDate": "2026-04-25T03:42:37.169Z",
+      "endDate": "2026-04-25T05:00:00.000Z",
+      "completeDate": "2026-04-25T03:42:42.992Z",
+      "goal": "Integrar el motor RAG con el módulo de evaluación de riesgos para generar sugerencias automáticas de controles ISO."
+    },
+    {
+      "id": 44,
+      "name": "S5 – Dashboard",
+      "state": "closed",
+      "startDate": "2026-04-25T15:04:39.563Z",
+      "endDate": "2026-05-02T05:00:00.000Z",
+      "completeDate": "2026-05-05T02:30:01.420Z",
+      "goal": "Desarrollar el dashboard ejecutivo para visualización estratégica de riesgos y controles."
+    },
+    {
+      "id": 78,
+      "name": "S5 – Hardening MLOps & Interfa",
+      "state": "closed",
+      "startDate": "2026-04-25T03:51:21.309Z",
+      "endDate": "2026-04-27T05:00:00.000Z",
+      "completeDate": "2026-05-05T03:01:51.613Z",
+      "goal": "Consolidar la arquitectura inteligente mediante trazabilidad forense (Data Lineage) y métricas de certeza RAG. Rediseñar la interfaz visual hacia un entorno experto, validando el rendimiento del modelo mediante metodologías Human-In-The-Loop y un despliegue silencioso (Shadow Deployment)."
+    },
+    {
+      "id": 111,
+      "name": "S5 – Hardening MLOps & Inter 2",
+      "state": "closed",
+      "startDate": "2026-05-05T03:02:06.092Z",
+      "endDate": "2026-05-07T04:11:03.000Z",
+      "completeDate": "2026-05-05T03:02:13.675Z",
+      "goal": ""
+    },
+    {
+      "id": 45,
+      "name": "S6 – Seguridad",
+      "state": "closed",
+      "startDate": "2026-04-24T23:28:58.589Z",
+      "endDate": "2026-05-08T05:00:00.000Z",
+      "completeDate": "2026-04-25T03:41:36.924Z",
+      "goal": "Implementar autenticación segura, control de roles y pipeline básico de despliegue continuo."
+    },
+    {
+      "id": 112,
+      "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+      "state": "closed",
+      "startDate": "2026-05-09T08:00:00.000Z",
+      "endDate": "2026-11-15T18:00:00.000Z",
+      "completeDate": "2026-12-15T16:38:25.751Z",
+      "goal": "Completar la homologación institucional con Gobernación del Cauca, gestión de usuarios RBAC, SoA 93 controles ISO 27002, Mapa Oficial DAFP V7, interoperabilidad Excel (.xlsm), trazabilidad GitHub Actions y Retrospectiva del Ciclo."
+    },
+    {
+      "id": 145,
+      "name": "Sprint 8 — TI3 V4.0 — Estabilidad y sesiones",
+      "state": "future",
+      "startDate": "2026-11-23T13:00:00.000Z",
+      "endDate": "2026-11-30T04:00:00.000Z",
+      "completeDate": null,
+      "goal": "Implementar y validar localmente HU-031, HU-032 y HU-033: expiración segura de sesiones, codificación correcta y navegación/Wizard resiliente; obtener pruebas TDD y preparar validación operativa."
+    },
+    {
+      "id": 146,
+      "name": "Sprint 9 — TI3 V4.0 — Importación y monitoreo",
+      "state": "future",
+      "startDate": "2026-11-30T13:00:00.000Z",
+      "endDate": "2026-12-07T04:00:00.000Z",
+      "completeDate": null,
+      "goal": "Habilitar carga masiva institucional robusta y Dashboard/Riesgos resilientes: HU-034 y HU-035 (13 SP base), SCRUM-46 condicionado a capacidad y evidencia."
+    },
+    {
+      "id": 147,
+      "name": "Sprint 10 — TI3 V4.0 — Homologación y consistencia",
+      "state": "future",
+      "startDate": "2026-12-07T13:00:00.000Z",
+      "endDate": "2026-12-14T04:00:00.000Z",
+      "completeDate": null,
+      "goal": "Validar consistencia de matriz, ficha institucional y reportes: HU-036, HU-037, HU-040 (18 SP base); SCRUM-47 condicionado. Trabajo posible durante festivos y fin de semana."
+    },
+    {
+      "id": 148,
+      "name": "Sprint 11 — TI3 V4.0 — Auditoría, Wizard y release",
+      "state": "active",
+      "startDate": "2026-12-15T16:38:40.000Z",
+      "endDate": "2026-12-21T04:00:00.000Z",
+      "completeDate": null,
+      "goal": "Cerrar flujo de auditoría y Wizard con HU-038 y HU-039 (13 SP base), CI/CD y GLPI SCRUM-48 condicionado, regresión, validación operadores y decisión de liberación V4.0."
+    }
+  ],
+  "issues": [
+    {
+      "key": "SCRUM-5",
+      "summary": "EP1 – Gestión de Activos de Información e Interoperabilidad GLPI/DAFP",
+      "issuetype": "Epic",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T21:22:42.939-0500",
+      "updated": "2026-12-15T15:37:27.423-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Épica 1 enfocada en el inventario centralizado de activos de información, sincronización ETL desde GLPI y valoración bajo los lineamientos MSIP/MIPG y DAFP V7. ✅ Criterios de Aceptación (Definition of Done ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:15:56.041-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-5"
+    },
+    {
+      "key": "SCRUM-6",
+      "summary": "EP2 – Evaluación y Matriz de Riesgos ISO 27005 / DAFP V7",
+      "issuetype": "Epic",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T21:26:47.926-0500",
+      "updated": "2026-12-15T15:37:30.301-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Épica 2 orientada al motor de cálculo matemático de riesgo inherente y residual (Probabilidad x Impacto), clasificación automática MSIP/MIPG y matriz de calor 5x5 interactiva. ✅ Criterios de Aceptación (Def",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:16:01.543-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-6"
+    },
+    {
+      "key": "SCRUM-7",
+      "summary": "EP3 – Motor Inteligente RAG/CAG para Sugerencia de Controles ISO 27002",
+      "issuetype": "Epic",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [
+        "V1.5"
+      ],
+      "created": "2026-02-21T21:28:20.268-0500",
+      "updated": "2026-12-15T15:37:32.985-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Épica 3 que implementa el microservicio de Inteligencia Artificial (FastAPI + ChromaDB + LLM) con Retrieval-Augmented Generation (RAG) y Context-Augmented Generation (CAG) sobre ISO 27001/27002/27005. ✅ Cri",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:16:06.911-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-7"
+    },
+    {
+      "key": "SCRUM-8",
+      "summary": "EP4 – Dashboard Ejecutivo de Riesgos, SoA y Reportes Institucionales",
+      "issuetype": "Epic",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-02-21T21:28:49.177-0500",
+      "updated": "2026-12-15T15:37:35.587-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Épica 4 dedicada a la visualización ejecutiva para la toma de decisiones: KPIs de riesgos, filtros por activo, Declaración de Aplicabilidad (SoA) y exportación oficial DAFP V7. ✅ Criterios de Aceptación (De",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:16:12.725-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-8"
+    },
+    {
+      "key": "SCRUM-9",
+      "summary": "EP5 – Infraestructura Cloud, Seguridad RBAC/JWT y CI/CD con GitHub Actions",
+      "issuetype": "Epic",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-02-21T21:31:25.294-0500",
+      "updated": "2026-12-15T15:37:38.972-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Épica 5 que asegura la arquitectura transversal: contenedorización Docker Compose, seguridad JWT, control de acceso basado en roles (RBAC), pipelines CI/CD en GitHub Actions y puesta en producción VPS con S",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:16:17.827-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-9"
+    },
+    {
+      "key": "SCRUM-10",
+      "summary": "[HU-001] HU1 – Registrar activos de información e integración GLPI en el sistema",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-5",
+      "sprints": [
+        {
+          "id": 40,
+          "name": "Sprint 1 – Fund del Sistema",
+          "state": "closed"
+        },
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T21:51:07.966-0500",
+      "updated": "2026-11-12T17:19:15.723-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Administrador del Sistema, Quiero registrar activos de información y sincronizar el inventario mediante conexión REST con GLPI, Para mantener una base de datos de activos actualizada y auditable bajo I",
+      "comment_count": 5,
+      "last_comment_date": "2026-11-12T17:16:28.209-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-10"
+    },
+    {
+      "key": "SCRUM-11",
+      "summary": "[HU-002] HU2 – Calcular nivel de riesgo inherente y residual (Probabilidad x Impacto)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-6",
+      "sprints": [
+        {
+          "id": 40,
+          "name": "Sprint 1 – Fund del Sistema",
+          "state": "closed"
+        },
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T21:52:38.775-0500",
+      "updated": "2026-11-12T17:19:18.912-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor de Seguridad, Quiero que el sistema calcule automáticamente la magnitud del riesgo inherente y residual multiplicando Probabilidad (1-5) por Impacto (1-5), Para determinar objetivamente la seve",
+      "comment_count": 4,
+      "last_comment_date": "2026-11-12T17:16:33.159-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-11"
+    },
+    {
+      "key": "SCRUM-12",
+      "summary": "[HU-003] HU3 – Configurar entorno base del sistema (Docker Compose & MariaDB)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 3,
+      "parent_key": "SCRUM-9",
+      "sprints": [
+        {
+          "id": 40,
+          "name": "Sprint 1 – Fund del Sistema",
+          "state": "closed"
+        },
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T21:54:25.809-0500",
+      "updated": "2026-11-12T17:19:22.425-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Arquitecto DevSecOps, Quiero configurar el entorno base multicontenedor con Docker Compose (Frontend, Backend, Engine, MariaDB y ChromaDB), Para garantizar portabilidad, aislamiento de red y reproducib",
+      "comment_count": 4,
+      "last_comment_date": "2026-11-12T17:16:38.246-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-12"
+    },
+    {
+      "key": "SCRUM-14",
+      "summary": "[HU-004] HU4 – Implementar matriz de riesgos 5x5 interactiva",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-6",
+      "sprints": [
+        {
+          "id": 41,
+          "name": "Sprint 2 Riesgos",
+          "state": "closed"
+        },
+        {
+          "id": 42,
+          "name": "Sprint 3 RAG",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T22:14:05.286-0500",
+      "updated": "2026-11-12T17:19:24.991-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor y Gestor de Riesgos, Quiero visualizar e interactuar con una matriz de calor 5x5 (Probabilidad vs Impacto), Para identificar gráficamente los cuadrantes de riesgo Bajo, Moderado, Alto y Extremo",
+      "comment_count": 4,
+      "last_comment_date": "2026-11-12T17:16:42.767-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-14"
+    },
+    {
+      "key": "SCRUM-15",
+      "summary": "[HU-005] HU5 – Almacenar evaluaciones de riesgo en base de datos relacional",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-6",
+      "sprints": [
+        {
+          "id": 41,
+          "name": "Sprint 2 Riesgos",
+          "state": "closed"
+        },
+        {
+          "id": 42,
+          "name": "Sprint 3 RAG",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T22:15:13.196-0500",
+      "updated": "2026-11-12T17:19:28.049-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Operador de Auditoría, Quiero que cada evaluación de riesgo (amenaza, vulnerabilidad, probabilidad, impacto, controles y justificación) se almacene de forma transaccional en MariaDB, Para conservar la ",
+      "comment_count": 4,
+      "last_comment_date": "2026-11-12T17:16:47.697-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-15"
+    },
+    {
+      "key": "SCRUM-16",
+      "summary": "[HU-006] HU6 – Clasificar automáticamente el nivel de riesgo MSIP/MIPG (C-I-D)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 3,
+      "parent_key": "SCRUM-6",
+      "sprints": [
+        {
+          "id": 41,
+          "name": "Sprint 2 Riesgos",
+          "state": "closed"
+        },
+        {
+          "id": 42,
+          "name": "Sprint 3 RAG",
+          "state": "closed"
+        },
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T22:16:12.352-0500",
+      "updated": "2026-11-12T17:19:31.037-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor, Quiero que el sistema clasifique automáticamente la criticidad del activo (C-I-D) y la zona de severidad del riesgo según los umbrales del modelo MSIP/MIPG, Para eliminar errores de apreciació",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:30.606-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-16"
+    },
+    {
+      "key": "SCRUM-17",
+      "summary": "[HU-007] HU7 – Procesar documentos normativos ISO para extracción de texto",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 42,
+          "name": "Sprint 3 RAG",
+          "state": "closed"
+        },
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.5"
+      ],
+      "created": "2026-02-21T22:21:53.074-0500",
+      "updated": "2026-11-12T17:19:34.146-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Arquitecto de IA, Quiero procesar y segmentar (chunking semántico) los documentos oficiales ISO/IEC 27001, 27002:2022, 27005:2022 y guías DAFP, Para preparar el corpus normativo que alimenta el motor R",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:33.804-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-17"
+    },
+    {
+      "key": "SCRUM-18",
+      "summary": "[HU-008] HU8 – Configurar base de conocimiento vectorial en ChromaDB",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 42,
+          "name": "Sprint 3 RAG",
+          "state": "closed"
+        },
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.5"
+      ],
+      "created": "2026-02-21T22:23:04.143-0500",
+      "updated": "2026-11-12T17:19:37.461-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Arquitecto de Software, Quiero indexar los embeddings normativos y las evaluaciones históricas en una base de datos vectorial ChromaDB, Para habilitar consultas de similitud coseno de alta velocidad en",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:37.053-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-18"
+    },
+    {
+      "key": "SCRUM-19",
+      "summary": "[HU-009] HU9 – Implementar búsqueda semántica de controles ISO 27002:2022",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 42,
+          "name": "Sprint 3 RAG",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.5"
+      ],
+      "created": "2026-02-21T22:24:26.303-0500",
+      "updated": "2026-11-12T17:19:40.622-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Motor Experto de Auditoría, Quiero ejecutar búsquedas semánticas Top-K sobre la colección vectorial enviando la tipología del activo, amenaza y vulnerabilidad, Para recuperar con precisión los controle",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:40.244-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-19"
+    },
+    {
+      "key": "SCRUM-20",
+      "summary": "[HU-010] HU10 – Generar sugerencias automáticas de controles ISO con IA (RAG)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.5"
+      ],
+      "created": "2026-02-21T22:29:20.722-0500",
+      "updated": "2026-11-12T17:19:43.554-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auxiliar / Operador de Auditoría, Quiero que el sistema experto analice el activo y el escenario de riesgo y me sugiera automáticamente los controles ISO 27002 aplicables, Para asegurar cobertura norma",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:43.193-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-20"
+    },
+    {
+      "key": "SCRUM-21",
+      "summary": "[HU-011] HU11 – Generar justificación normativa contextual asistida (CAG)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.5"
+      ],
+      "created": "2026-02-21T22:30:20.540-0500",
+      "updated": "2026-11-12T17:19:46.880-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auxiliar de Auditoría, Quiero que la IA redacte un borrador de dictamen y justificación técnica mediante Context-Augmented Generation (CAG) al evaluar un control, Para agilizar la documentación técnica",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:46.521-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-21"
+    },
+    {
+      "key": "SCRUM-22",
+      "summary": "[HU-012] HU12 – Mostrar sugerencias de controles e interfaz Wizard paso a paso",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 43,
+          "name": "S4 – Integración RAG",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.5"
+      ],
+      "created": "2026-02-21T22:31:20.819-0500",
+      "updated": "2026-11-12T17:19:49.956-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auxiliar de Auditoría, Quiero navegar por un Wizard interactivo paso a paso donde las sugerencias de la IA se presenten como opciones seleccionables, Para completar la evaluación de un activo de forma ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:49.601-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-22"
+    },
+    {
+      "key": "SCRUM-23",
+      "summary": "[HU-013] HU13 – Visualizar riesgos clasificados por nivel en Dashboard",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-8",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        },
+        {
+          "id": 111,
+          "name": "S5 – Hardening MLOps & Inter 2",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-02-21T22:36:08.073-0500",
+      "updated": "2026-11-12T17:19:53.384-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Director de TI / Auditor Líder, Quiero visualizar en el Dashboard principal los riesgos agrupados y clasificados por nivel de severidad (Extremo, Alto, Moderado, Bajo), Para priorizar la asignación de ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:52.917-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-23"
+    },
+    {
+      "key": "SCRUM-24",
+      "summary": "[HU-014] HU14 – Mostrar indicadores clave de gestión de riesgos (KPIs SGSI)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-8",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        },
+        {
+          "id": 111,
+          "name": "S5 – Hardening MLOps & Inter 2",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-02-21T22:37:34.012-0500",
+      "updated": "2026-11-12T17:19:56.640-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor Principal, Quiero consultar indicadores clave de desempeño (KPIs) sobre total de activos evaluados, porcentaje de mitigación y cobertura ISO 27002, Para monitorear el nivel de madurez del SGSI ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:56.204-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-24"
+    },
+    {
+      "key": "SCRUM-25",
+      "summary": "[HU-015] HU15 – Filtrar riesgos por activo de información y criticidad",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-8",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        },
+        {
+          "id": 44,
+          "name": "S5 – Dashboard",
+          "state": "closed"
+        },
+        {
+          "id": 111,
+          "name": "S5 – Hardening MLOps & Inter 2",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-02-21T22:38:20.575-0500",
+      "updated": "2026-11-12T17:20:00.022-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Operador de Seguridad, Quiero filtrar la matriz y el listado de riesgos por activo de información, tipo de activo y nivel de criticidad, Para enfocar las revisiones técnicas en activos críticos o proce",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:19:59.570-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-25"
+    },
+    {
+      "key": "SCRUM-26",
+      "summary": "[HU-016] HU16 – Implementar autenticación segura con tokens JWT",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-9",
+      "sprints": [
+        {
+          "id": 45,
+          "name": "S6 – Seguridad",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T22:43:08.663-0500",
+      "updated": "2026-11-12T17:20:03.114-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Oficial de Seguridad de la Información, Quiero que el acceso a la plataforma y a todos los endpoints del API esté protegido mediante autenticación JWT firmada y hash bcrypt, Para impedir accesos no aut",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:02.694-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-26"
+    },
+    {
+      "key": "SCRUM-27",
+      "summary": "[HU-017] HU17 – Implementar control de acceso basado en roles (RBAC: Admin, Operador, Consultor)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-9",
+      "sprints": [
+        {
+          "id": 45,
+          "name": "S6 – Seguridad",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V1.0"
+      ],
+      "created": "2026-02-21T22:44:36.963-0500",
+      "updated": "2026-11-12T17:20:06.401-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Administrador del SGSI, Quiero aplicar control de acceso basado en roles (RBAC) diferenciando permisos entre ADMIN, OPERADOR (Auxiliar) y CONSULTOR, Para garantizar segregación de funciones y principio",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:06.038-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-27"
+    },
+    {
+      "key": "SCRUM-28",
+      "summary": "[HU-018] HU18 – Configurar pipeline de integración y despliegue continuo (GitHub Actions CI/CD)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-9",
+      "sprints": [
+        {
+          "id": 45,
+          "name": "S6 – Seguridad",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-02-21T22:45:48.466-0500",
+      "updated": "2026-11-12T17:20:09.431-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Ingeniero DevSecOps, Quiero contar con pipelines automatizados en GitHub Actions para linting, chequeo de tipos, pruebas unitarias, validación de Smart Commits y despliegue por SSH al VPS, Para asegura",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:09.014-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-28"
+    },
+    {
+      "key": "SCRUM-29",
+      "summary": "[HU-101] Aislamiento Contextual Normativo en Motor RAG (Target Isolation)",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 78,
+          "name": "S5 – Hardening MLOps & Interfa",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-04-08T22:09:59.411-0500",
+      "updated": "2026-11-12T17:20:12.647-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Arquitecto de IA, Quiero aplicar aislamiento contextual (Target Isolation) mediante filtros de metadatos en ChromaDB antes de invocar al LLM, Para evitar contaminación cruzada entre cláusulas de distin",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:12.279-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-29"
+    },
+    {
+      "key": "SCRUM-30",
+      "summary": "[HU-102] Trazabilidad Matemática y Forense de Respuestas IA (Data Lineage)",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 78,
+          "name": "S5 – Hardening MLOps & Interfa",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-04-08T22:10:01.105-0500",
+      "updated": "2026-11-12T17:20:15.663-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor Forense, Quiero que cada recomendación o dictamen generado por la IA incluya su linaje de datos (código exacto del control ISO 27002, documento fuente y distancia vectorial), Para que toda deci",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:15.231-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-30"
+    },
+    {
+      "key": "SCRUM-31",
+      "summary": "[HU-103] Tolerancia a Fallos Heurísticos y Resiliencia (Fallback SQL)",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 3,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 78,
+          "name": "S5 – Hardening MLOps & Interfa",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-04-08T22:10:02.796-0500",
+      "updated": "2026-11-12T17:20:18.761-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Arquitecto de Sistemas, Quiero contar con un mecanismo de contingencia (Fallback heurístico sobre catálogos SQL) cuando el servicio externo de LLM supere el umbral de latencia o cuota, Para garantizar ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:18.399-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-31"
+    },
+    {
+      "key": "SCRUM-32",
+      "summary": "[HU-201] Rediseño Tonal de IA Auditora Experta (Auditor Copilot ISO 27002)",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 2,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 78,
+          "name": "S5 – Hardening MLOps & Interfa",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-04-08T22:10:04.250-0500",
+      "updated": "2026-11-12T17:20:21.419-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor Líder, Quiero que el asistente IA utilice un registro lingüístico técnico-normativo propio de auditoría gubernamental colombiana (MIPG, DAFP V7, Ley 1712, ISO 27001), Para que los dictámenes ge",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:21.085-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-32"
+    },
+    {
+      "key": "SCRUM-33",
+      "summary": "[HU-202] Validación Human-In-The-Loop con Chips de Acción Interactivos",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 78,
+          "name": "S5 – Hardening MLOps & Interfa",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-04-08T22:10:05.642-0500",
+      "updated": "2026-11-12T17:20:24.637-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor Responsable, Quiero revisar, editar o aprobar mediante chips de acción cada sugerencia del Copilot antes de que modifique el formulario o la base de datos (Human-In-The-Loop), Para mantener la ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:24.045-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-33"
+    },
+    {
+      "key": "SCRUM-34",
+      "summary": "[HU-203] Medición Visual de Certeza y Métricas RAGAS (Confidence Flagging)",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 3,
+      "parent_key": "SCRUM-7",
+      "sprints": [
+        {
+          "id": 78,
+          "name": "S5 – Hardening MLOps & Interfa",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-04-08T22:10:07.007-0500",
+      "updated": "2026-11-12T17:20:27.578-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor, Quiero visualizar el porcentaje de confianza semántica de cada sugerencia del motor IA y contar con métricas de evaluación RAGAS (Faithfulness, Answer Relevance, Context Precision), Para conoc",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:27.248-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-34"
+    },
+    {
+      "key": "SCRUM-35",
+      "summary": "[HU-301] Despliegue en Producción VPS Cloud con SSL y Validación E2E",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-9",
+      "sprints": [
+        {
+          "id": 78,
+          "name": "S5 – Hardening MLOps & Interfa",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V2.0"
+      ],
+      "created": "2026-04-08T22:10:08.087-0500",
+      "updated": "2026-11-12T17:20:30.810-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Profesor Evaluador y Entidad Usuaria, Quiero acceder al sistema completo mediante una URL pública institucional con HTTPS (https://riesgosti.tics.sedcauca.gov.co) respaldada por pruebas E2E automatizad",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:30.419-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-35"
+    },
+    {
+      "key": "SCRUM-36",
+      "summary": "[HU-019] HU19 – Módulo de Gestión de Usuarios, Roles RBAC y Responsables de Activos",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-10-27T16:43:31.977-0500",
+      "updated": "2026-11-12T17:21:11.871-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Administrador del Sistema, Quiero gestionar de forma integral el ciclo de vida de los usuarios (crear, editar, activar, inactivar, desbloquear y asignar roles RBAC: ADMIN, OPERADOR, CONSULTOR) y vincul",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:33.570-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-36"
+    },
+    {
+      "key": "SCRUM-37",
+      "summary": "[HU-020] HU20 – Autoservicio y Recuperación Segura de Contraseñas con Token JWT",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-10-27T16:43:33.445-0500",
+      "updated": "2026-11-12T17:21:12.062-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Usuario del Sistema, Quiero solicitar la recuperación de mi contraseña de forma autónoma mediante un token criptográfico seguro de 1 hora de vigencia, Para restablecer mi acceso a la plataforma sin dem",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:36.840-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-37"
+    },
+    {
+      "key": "SCRUM-38",
+      "summary": "[HU-021] HU21 – Alineación Estética e Identidad Gobernación del Cauca y PWA",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-10-27T16:43:34.529-0500",
+      "updated": "2026-11-12T17:21:12.253-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Usuario y Auditor de la Entidad, Quiero que la plataforma SmartAuditorIA adopte la línea gráfica oficial de la Gobernación del Cauca / Secretaría de Educación y Cultura y barra GOV.CO, Para garantizar ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:40.122-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-38"
+    },
+    {
+      "key": "SCRUM-39",
+      "summary": "[HU-022] HU22 – Armonización de Catálogos Maestros DAFP V7, Ley 1712 y Escala CIA 1-5",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-10-27T16:43:35.566-0500",
+      "updated": "2026-11-12T17:21:12.496-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor y Administrador de Seguridad, Quiero calificar los activos en escala cuantitativa CIA y Ley 1712 (con cálculo automático de promedio y criticidad) y disponer de los catálogos maestros de amenaz",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:43.286-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-39"
+    },
+    {
+      "key": "SCRUM-40",
+      "summary": "[HU-023] HU23 – Evaluación Multidimensional de Riesgos y Declaración de Aplicabilidad (SoA 93 Controles ISO 27002)",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-10-27T16:43:36.588-0500",
+      "updated": "2026-11-12T17:21:12.664-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Operador de Seguridad y Auditor, Quiero evaluar múltiples escenarios de riesgo por activo y gestionar la Declaración de Aplicabilidad (SoA) completa con los 93 controles de ISO/IEC 27002:2022 agrupados",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:47.078-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-40"
+    },
+    {
+      "key": "SCRUM-41",
+      "summary": "[HU-024] HU24 – Adaptación del Wizard IA con Auditor Copilot (ISO 27005 & DAFP V7) y Matriz 5x5",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-10-27T16:43:37.682-0500",
+      "updated": "2026-11-12T17:21:12.839-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Auditor / Auxiliar, Quiero que el Wizard de evaluación integre selección asistida de amenazas/vulnerabilidades, recomendación de controles por IA (Auditor Copilot) y previsualización en la matriz 5x5, ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:50.472-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-41"
+    },
+    {
+      "key": "SCRUM-42",
+      "summary": "[HU-025] HU25 – Importación/Exportación Masiva Excel (.xlsm/.xlsx) y Mapa Oficial de Riesgos DAFP V7",
+      "issuetype": "Feature",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-10-27T16:43:38.925-0500",
+      "updated": "2026-11-12T17:21:13.010-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Administrador y Auditor, Quiero importar masivamente inventarios de activos desde archivos Excel/CSV (incluyendo formato institucional .xlsm) con enriquecimiento IA y exportar el Mapa Oficial de Riesgo",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:20:53.529-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-42"
+    },
+    {
+      "key": "SCRUM-43",
+      "summary": "EP6 – Homologación Institucional Gobernación del Cauca, Formato Oficial (.xlsm) y Ceremonias Ágiles",
+      "issuetype": "Epic",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-11-12T17:11:51.565-0500",
+      "updated": "2026-12-15T15:37:41.892-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Épica 6 de cierre y homologación institucional: administración integral de usuarios RBAC, autoservicio de contraseñas, identidad visual Gobernación del Cauca PWA, homologación con matriz Excel (.xlsm), SoA ",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:16:23.125-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-43"
+    },
+    {
+      "key": "SCRUM-44",
+      "summary": "[HU-026] HU26 – Ceremonia de Retrospectiva de Ciclo Ágil (Sprints 1 a 7), Evaluación RAGAS y Plan de Mejora Continua",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-11-12T17:11:52.925-0500",
+      "updated": "2026-12-15T15:43:54.293-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Equipo de Ingeniería Ágil y Product Owner (Ing. Leonardo Javier Bastidas Moreno), Quiero ejecutar y documentar la Ceremonia de Retrospectiva del Ciclo (Sprints 1 al 7) evaluando qué funcionó, qué dific",
+      "comment_count": 2,
+      "last_comment_date": "2026-12-15T11:39:09.699-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-44"
+    },
+    {
+      "key": "SCRUM-45",
+      "summary": "[HU-027] HU27 – Automatización de Trazabilidad GitHub Actions ↔ Jira Smart Commits y Showcase Académico",
+      "issuetype": "Task",
+      "status": "Done",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-43",
+      "sprints": [
+        {
+          "id": 112,
+          "name": "S7 – Homologación Institucional, Gobernanza RBAC & Cierre",
+          "state": "closed"
+        }
+      ],
+      "fixVersions": [
+        "V3.0"
+      ],
+      "created": "2026-11-12T17:11:54.046-0500",
+      "updated": "2026-12-15T15:43:56.209-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Arquitecto DevSecOps, Quiero que el 100% de las Historias de Usuario y Tareas en Jira estén enlazadas con sus respectivos commits y workflows de GitHub Actions (ci.yml, deploy.yml, pr_title_checker.yml",
+      "comment_count": 1,
+      "last_comment_date": "2026-11-12T17:21:00.215-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-45"
+    },
+    {
+      "key": "SCRUM-46",
+      "summary": "[HU-028] HU28 – [Mejora Retrospectiva 1] Optimización de Latencia Vectorial (<250ms) y Benchmark en ChromaDB",
+      "issuetype": "Feature",
+      "status": "Ready",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-43",
+      "sprints": [],
+      "fixVersions": [
+        "V4.0-Backlog"
+      ],
+      "created": "2026-11-12T17:11:54.933-0500",
+      "updated": "2026-12-15T10:07:38.426-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Arquitecto de IA (Acción de Mejora #1 derivada de la Retrospectiva HU26), Quiero optimizar los índices HNSW en ChromaDB sobre los 93 controles de ISO/IEC 27002:2022 y automatizar pruebas de carga sinté",
+      "comment_count": 3,
+      "last_comment_date": "2026-12-15T10:07:38.426-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-46"
+    },
+    {
+      "key": "SCRUM-47",
+      "summary": "[HU-029] HU29 – [Mejora Retrospectiva 2] Suite Automatizada de Evaluación Cuantitativa RAGAS en GitHub Actions",
+      "issuetype": "Feature",
+      "status": "Backlog",
+      "priority": "Medium",
+      "sp": 8,
+      "parent_key": "SCRUM-43",
+      "sprints": [],
+      "fixVersions": [
+        "V4.0-Backlog"
+      ],
+      "created": "2026-11-12T17:11:55.991-0500",
+      "updated": "2026-12-15T10:07:39.768-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Investigador de Maestría (Acción de Mejora #2 derivada de la Retrospectiva HU26), Quiero ejecutar automáticamente la batería de métricas RAGAS en cada corrida de GitHub Actions, Para comprobar que Fait",
+      "comment_count": 3,
+      "last_comment_date": "2026-12-15T10:07:39.768-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-47"
+    },
+    {
+      "key": "SCRUM-48",
+      "summary": "[HU-030] HU30 – [Mejora Retrospectiva 3] Job Programado de Sincronización GLPI en Tiempo Real y Webhooks Jira",
+      "issuetype": "Feature",
+      "status": "Backlog",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-43",
+      "sprints": [],
+      "fixVersions": [
+        "V4.0-Backlog"
+      ],
+      "created": "2026-11-12T17:11:56.884-0500",
+      "updated": "2026-11-19T19:36:06.646-0500",
+      "description_excerpt": "📋 Especificación Ágil (Historia de Usuario / Alcance) Como Administrador de Infraestructura (Acciones de Mejora #3 y #4 derivadas de la Retrospectiva HU26), Quiero programar la sincronización desatendida con GLPI y la transición vía webhooks desde GitHub Actio",
+      "comment_count": 2,
+      "last_comment_date": "2026-11-19T19:36:06.646-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-48"
+    },
+    {
+      "key": "SCRUM-49",
+      "summary": "EP-07 | Estabilidad operativa y resiliencia de SmartAuditorIA V4.0 (TI3)",
+      "issuetype": "Epic",
+      "status": "Backlog",
+      "priority": "High",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [],
+      "created": "2026-11-20T07:09:16.933-0500",
+      "updated": "2026-12-15T15:43:58.905-0500",
+      "description_excerpt": "Objetivo de producto Estabilizar la experiencia crítica del operador de SmartAuditorIA en la iteración final TI3 (V4.0): sesiones, navegación, codificación, importación de activos y tableros operativos. Origen verificable Informe de Stiven Fernández y Kevin Co",
+      "comment_count": 0,
+      "last_comment_date": null,
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-49"
+    },
+    {
+      "key": "SCRUM-50",
+      "summary": "EP-08 | Homologación institucional de activos y evaluación de riesgos V4.0 (TI3)",
+      "issuetype": "Epic",
+      "status": "Backlog",
+      "priority": "High",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [],
+      "created": "2026-11-20T07:09:45.353-0500",
+      "updated": "2026-12-15T15:44:00.869-0500",
+      "description_excerpt": "Propósito y trazabilidad Objetivo: adaptar inventario, clasificación, ficha institucional de activos y asistente de evaluación al levantamiento y tratamiento de riesgos del SGSI de la Gobernación del Cauca. Fuentes: informe de Secretaría General (observaciones",
+      "comment_count": 0,
+      "last_comment_date": null,
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-50"
+    },
+    {
+      "key": "SCRUM-51",
+      "summary": "EP-09 | Consistencia de riesgos, auditoría y experiencia operativa V4.0 (TI3)",
+      "issuetype": "Epic",
+      "status": "Backlog",
+      "priority": "High",
+      "sp": null,
+      "parent_key": null,
+      "sprints": [],
+      "fixVersions": [],
+      "created": "2026-11-20T07:09:48.550-0500",
+      "updated": "2026-12-15T15:44:02.480-0500",
+      "description_excerpt": "Propósito y trazabilidad Objetivo: garantizar consistencia entre cálculo de riesgo y sus visualizaciones, consulta/edición de auditorías, seguimiento y reportes utilizables. Fuentes: hallazgos DAS-01, EVA-03, RIE-01, EVA-07, AUD-01, REP-01, REP-02, del informe",
+      "comment_count": 0,
+      "last_comment_date": null,
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-51"
+    },
+    {
+      "key": "SCRUM-52",
+      "summary": "[HU-031] Gestión segura de sesiones e invalidación por inactividad",
+      "issuetype": "Feature",
+      "status": "Testing",
+      "priority": "Highest",
+      "sp": 5,
+      "parent_key": "SCRUM-49",
+      "sprints": [
+        {
+          "id": 145,
+          "name": "Sprint 8 — TI3 V4.0 — Estabilidad y sesiones",
+          "state": "future"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:19.886-0500",
+      "updated": "2026-12-15T10:34:35.347-0500",
+      "description_excerpt": "Historia y valor Como Operador, quiero que la sesión expire con validación del servidor para proteger información SGSI. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: T-01 . La ma",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:32:19.541-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-52"
+    },
+    {
+      "key": "SCRUM-53",
+      "summary": "[HU-032] Calidad UTF-8, ortografía y legibilidad institucional",
+      "issuetype": "Feature",
+      "status": "Testing",
+      "priority": "High",
+      "sp": 5,
+      "parent_key": "SCRUM-49",
+      "sprints": [
+        {
+          "id": 145,
+          "name": "Sprint 8 — TI3 V4.0 — Estabilidad y sesiones",
+          "state": "future"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:23.076-0500",
+      "updated": "2026-12-15T10:34:39.730-0500",
+      "description_excerpt": "Historia y valor Como Operador, quiero textos y símbolos legibles para interpretar correctamente los formularios. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: T-02; observación ",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:32:26.662-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-53"
+    },
+    {
+      "key": "SCRUM-54",
+      "summary": "[HU-033] Navegación resiliente SPA y validación de pasos del Wizard",
+      "issuetype": "Feature",
+      "status": "Testing",
+      "priority": "Highest",
+      "sp": 5,
+      "parent_key": "SCRUM-49",
+      "sprints": [
+        {
+          "id": 145,
+          "name": "Sprint 8 — TI3 V4.0 — Estabilidad y sesiones",
+          "state": "future"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:25.903-0500",
+      "updated": "2026-12-15T10:34:44.192-0500",
+      "description_excerpt": "Historia y valor Como Evaluador, quiero navegar sin bloquear la aplicación ni avanzar sin seleccionar activo. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: EVA-01; EVA-05; observ",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:32:32.122-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-54"
+    },
+    {
+      "key": "SCRUM-55",
+      "summary": "[HU-034] Importación masiva institucional XLSX/XLSM robusta",
+      "issuetype": "Feature",
+      "status": "Testing",
+      "priority": "Highest",
+      "sp": 8,
+      "parent_key": "SCRUM-49",
+      "sprints": [
+        {
+          "id": 146,
+          "name": "Sprint 9 — TI3 V4.0 — Importación y monitoreo",
+          "state": "future"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:29.013-0500",
+      "updated": "2026-12-15T10:34:48.407-0500",
+      "description_excerpt": "Historia y valor Como Gestor de activos, quiero cargar lotes oficiales sin fallos silenciosos y con errores claros. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: ACT-03; ACT-04; ",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:32:37.722-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-55"
+    },
+    {
+      "key": "SCRUM-56",
+      "summary": "[HU-035] Dashboard y KPIs de Riesgos resilientes con categorías homologadas",
+      "issuetype": "Feature",
+      "status": "Testing",
+      "priority": "Highest",
+      "sp": 5,
+      "parent_key": "SCRUM-49",
+      "sprints": [
+        {
+          "id": 146,
+          "name": "Sprint 9 — TI3 V4.0 — Importación y monitoreo",
+          "state": "future"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:31.948-0500",
+      "updated": "2026-12-15T10:34:52.576-0500",
+      "description_excerpt": "Historia y valor Como Operador, quiero ver KPIs fiables y categorías institucionales para decidir sobre riesgos. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: DAS-02; RIE-02; obs",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:32:43.449-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-56"
+    },
+    {
+      "key": "SCRUM-57",
+      "summary": "[HU-036] Unificación de matriz de riesgos responsiva y clasificación coherente",
+      "issuetype": "Feature",
+      "status": "Code Review",
+      "priority": "High",
+      "sp": 5,
+      "parent_key": "SCRUM-51",
+      "sprints": [
+        {
+          "id": 147,
+          "name": "Sprint 10 — TI3 V4.0 — Homologación y consistencia",
+          "state": "future"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:34.625-0500",
+      "updated": "2026-12-15T10:34:56.833-0500",
+      "description_excerpt": "Historia y valor Como Evaluador, quiero una matriz coherente en Dashboard y Wizard para evitar clasificaciones contradictorias. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: DAS-",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:32:49.115-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-57"
+    },
+    {
+      "key": "SCRUM-58",
+      "summary": "[HU-037] Ficha institucional de activos y búsqueda de responsables",
+      "issuetype": "Feature",
+      "status": "Backlog",
+      "priority": "High",
+      "sp": 8,
+      "parent_key": "SCRUM-50",
+      "sprints": [
+        {
+          "id": 147,
+          "name": "Sprint 10 — TI3 V4.0 — Homologación y consistencia",
+          "state": "future"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:37.324-0500",
+      "updated": "2026-12-15T10:32:58.313-0500",
+      "description_excerpt": "Historia y valor Como Gestor SGSI, quiero consultar y mantener clasificación, ficha y responsables de cada activo desde el inventario. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgo",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:32:54.758-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-58"
+    },
+    {
+      "key": "SCRUM-59",
+      "summary": "[HU-038] Auditorías: ver, editar y filtrar con RBAC y evidencia",
+      "issuetype": "Feature",
+      "status": "Code Review",
+      "priority": "High",
+      "sp": 5,
+      "parent_key": "SCRUM-51",
+      "sprints": [
+        {
+          "id": 148,
+          "name": "Sprint 11 — TI3 V4.0 — Auditoría, Wizard y release",
+          "state": "active"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:40.604-0500",
+      "updated": "2026-12-15T10:35:05.390-0500",
+      "description_excerpt": "Historia y valor Como Operador autorizado, quiero consultar y editar auditorías de forma segura. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: AUD-01; observación 7 SG . La matri",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:33:00.434-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-59"
+    },
+    {
+      "key": "SCRUM-60",
+      "summary": "[HU-039] Wizard institucional integral de riesgos y tratamiento",
+      "issuetype": "Feature",
+      "status": "Code Review",
+      "priority": "High",
+      "sp": 8,
+      "parent_key": "SCRUM-50",
+      "sprints": [
+        {
+          "id": 148,
+          "name": "Sprint 11 — TI3 V4.0 — Auditoría, Wizard y release",
+          "state": "active"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:43.422-0500",
+      "updated": "2026-12-15T10:35:09.579-0500",
+      "description_excerpt": "Historia y valor Como Evaluador, quiero completar y consultar evaluaciones y tratamientos con un flujo coherente. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: EVA-02; EVA-04; EV",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:33:06.006-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-60"
+    },
+    {
+      "key": "SCRUM-61",
+      "summary": "[HU-040] Reportes y tendencias: filtros, paginación y gráficas legibles",
+      "issuetype": "Feature",
+      "status": "Backlog",
+      "priority": "Medium",
+      "sp": 5,
+      "parent_key": "SCRUM-51",
+      "sprints": [
+        {
+          "id": 147,
+          "name": "Sprint 10 — TI3 V4.0 — Homologación y consistencia",
+          "state": "future"
+        }
+      ],
+      "fixVersions": [
+        "V4.0-TI3"
+      ],
+      "created": "2026-11-20T07:12:46.013-0500",
+      "updated": "2026-12-15T10:33:15.982-0500",
+      "description_excerpt": "Historia y valor Como Auditor, quiero filtrar informes y tendencias con gráficas completas y exportación coherente. Fuente documental Evaluación de operadores pasantes de ciberseguridad (18/11/2026) y/o Secretaría General del Cauca. Hallazgos: REP-01; REP-02; ",
+      "comment_count": 1,
+      "last_comment_date": "2026-12-15T10:33:12.676-0500",
+      "url": "https://smartauditoria.atlassian.net/browse/SCRUM-61"
+    }
+  ]
+}

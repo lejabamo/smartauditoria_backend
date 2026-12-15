@@ -1,0 +1,140 @@
+{
+  "space_key": "SAUD",
+  "space_id": "360450",
+  "space_url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD",
+  "audit_parent_id": "458753",
+  "audit_parent_url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/458753",
+  "total_pages": 26,
+  "pages": [
+    {
+      "id": "163849",
+      "title": "00 · SmartAuditorIA | Ingeniería y conocimiento del producto",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/163849"
+    },
+    {
+      "id": "557057",
+      "title": "01 · Arquitectura de software: C4 y despliegue",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/557057"
+    },
+    {
+      "id": "360577",
+      "title": "02 · Ingeniería del software y metodología",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/360577"
+    },
+    {
+      "id": "688129",
+      "title": "03 · Modelo espiral y marco Scrum",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/688129"
+    },
+    {
+      "id": "458898",
+      "title": "04 · BPMN y procesos operativos SGSI",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/458898"
+    },
+    {
+      "id": "720897",
+      "title": "05 · Modelo de datos relacional",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/720897"
+    },
+    {
+      "id": "753665",
+      "title": "06 · Ingeniería ETL e inventario de activos",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/753665"
+    },
+    {
+      "id": "557079",
+      "title": "07 · Seguridad de la información y gestión de riesgos",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/557079"
+    },
+    {
+      "id": "786433",
+      "title": "08 · Arquitectura RAG vectorial y ChromaDB",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/786433"
+    },
+    {
+      "id": "229511",
+      "title": "09 · CAG y motor autónomo determinístico",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/229511"
+    },
+    {
+      "id": "819201",
+      "title": "10 · Evaluación experimental del motor IA",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/819201"
+    },
+    {
+      "id": "851969",
+      "title": "11 · Testing, evidencias y CI/CD",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/851969"
+    },
+    {
+      "id": "884737",
+      "title": "12 · Manuales de operación y despliegue",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/884737"
+    },
+    {
+      "id": "917505",
+      "title": "13 · Sprints, releases y planificación",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/917505"
+    },
+    {
+      "id": "950273",
+      "title": "14 · Decisiones de arquitectura y lecciones",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/950273"
+    },
+    {
+      "id": "983041",
+      "title": "15 · Referencias bibliográficas y anexos",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/983041"
+    },
+    {
+      "id": "1212417",
+      "title": "Auditoría de Releases | Versiones V1.0 a V4.0-TI3",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/1212417"
+    },
+    {
+      "id": "884761",
+      "title": "Auditoría de Sprints | 13 contenedores S1–S11 y arrastres Sprint 5",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/884761"
+    },
+    {
+      "id": "458753",
+      "title": "Auditoría integral Jira–GitHub | Inventario oficial SCRUM y controles de evidencia",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/458753"
+    },
+    {
+      "id": "524289",
+      "title": "Biblioteca técnica | 16 documentos de ingeniería SmartAuditorIA",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/524289"
+    },
+    {
+      "id": "1212444",
+      "title": "Evidencias de Pruebas, IA y Cumplimiento DoD",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/1212444"
+    },
+    {
+      "id": "458920",
+      "title": "Product Backlog maestro | Jira SCRUM TI2–TI3",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/458920"
+    },
+    {
+      "id": "884788",
+      "title": "Registro de Decisiones de Arquitectura (ADRs) y Trazabilidad",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/884788"
+    },
+    {
+      "id": "1245185",
+      "title": "Registro de Hallazgos, Desviaciones y Plan de Tratamiento",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/1245185"
+    },
+    {
+      "id": "688151",
+      "title": "Retrospectiva del ciclo TI2 | Sprints 1–7 y mejora continua",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/688151"
+    },
+    {
+      "id": "360562",
+      "title": "SmartAuditorIA — Arquitectura y Auditoría Home",
+      "url": "https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/360562"
+    }
+  ]
+}

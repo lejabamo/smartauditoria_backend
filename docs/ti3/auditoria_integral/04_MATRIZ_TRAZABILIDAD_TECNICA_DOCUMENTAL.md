@@ -1,0 +1,15 @@
+# 4. Matriz de Trazabilidad Técnica y Documental (Jira ↔ GitHub ↔ Confluence)
+
+Esta matriz enlaza cada bloque funcional desde su épica e historias Jira hasta sus commits verificados, pruebas, documentos Word (`docs/ti3/entrega_final/word/`) y páginas reales en Confluence (`SAUD`).
+
+| Épica Jira | Historias | Repositorio Principal | Commits Verificados | Documento Word Institucional | Página Confluence Real (`SAUD`) |
+|---|---|---|---|---|---|
+| [SCRUM-5](https://smartauditoria.atlassian.net/browse/SCRUM-5) (EP-01) | SCRUM-10 | Backend | `724930d` | `06_ETL_e_Inventario_de_Activos.docx` | [Página 753665](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/753665) |
+| [SCRUM-6](https://smartauditoria.atlassian.net/browse/SCRUM-6) (EP-02) | SCRUM-11, 14–16 | Backend / Frontend | `790fce3`, `68b7cd5`, `5078a8f` | `07_Seguridad_y_Gestion_de_Riesgos.docx` | [Página 557079](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/557079) |
+| [SCRUM-7](https://smartauditoria.atlassian.net/browse/SCRUM-7) (EP-03) | SCRUM-17–22, 29–34 | Engine / Frontend | `0643dd4`, `15eb3e2`, `8e9669c`, `4889a77` | `08_RAG.docx`, `09_CAG_y_Motor_Deterministico.docx` | [Páginas 786433 / 229511](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/786433) |
+| [SCRUM-8](https://smartauditoria.atlassian.net/browse/SCRUM-8) (EP-04) | SCRUM-23–25 | Frontend | `0789839`, `f649ae5`, `68b7cd5` | `12_Manuales_de_Operacion.docx` | [Página 884737](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/884737) |
+| [SCRUM-9](https://smartauditoria.atlassian.net/browse/SCRUM-9) (EP-05) | SCRUM-12, 26–28, 35 | Backend / Infra | `953426d`, `c767e2b`, `375f9f5`, `3b7c6c2` | `01_Arquitectura.docx`, `11_Testing_y_CICD.docx` | [Páginas 557057 / 851969](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/557057) |
+| [SCRUM-43](https://smartauditoria.atlassian.net/browse/SCRUM-43) (EP-06) | SCRUM-36–42, 44–48 | Backend / Frontend / Engine | `73ddbfd`, `e0c4efa`, `921dfb0`, `5eafd76` | `13_Sprints_y_Releases.docx`, `10_Evaluacion...docx` | [Páginas 917505 / 688151](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/917505) |
+| [SCRUM-49](https://smartauditoria.atlassian.net/browse/SCRUM-49) (EP-07) | SCRUM-52–56 | Backend / Frontend | `a93c865`, `503b7b8`, `b1e84b2`, `833c7fd`, `63d1816` | `06_ETL...docx`, `07_Seguridad...docx`, `11_Testing...docx` | [Página 458753 (Auditoría)](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/458753) |
+| [SCRUM-50](https://smartauditoria.atlassian.net/browse/SCRUM-50) (EP-08) | SCRUM-58, 60 | Engine / Backend / Frontend | `1d4546c` (`SCRUM-58` en Backlog) | `04_BPMN...docx`, `05_Modelo_de_Datos.docx`, `10_Evaluacion...docx` | [Páginas 458898 / 819201](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/819201) |
+| [SCRUM-51](https://smartauditoria.atlassian.net/browse/SCRUM-51) (EP-09) | SCRUM-57, 59, 61 | Backend / Frontend | `f12efb1`, `b948e0d` (`SCRUM-61` en Backlog) | `07_Seguridad...docx`, `11_Testing...docx` | [Página 458753 (Auditoría)](https://smartauditoria.atlassian.net/wiki/spaces/SAUD/pages/458753) |
