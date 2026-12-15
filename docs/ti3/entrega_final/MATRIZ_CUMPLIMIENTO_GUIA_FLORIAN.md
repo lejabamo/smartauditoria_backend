@@ -65,4 +65,4 @@
 ### Resumen de Control de Calidad Académica
 * **Criterios prioritarios del docente TI3 (Luis Yovany Romo Portilla):** Integración de servicios (`50 %`), prácticas ágiles (`45 %`) y calidad de presentación (`5 %`) trazados íntegramente a evidencias verificables en código, Jira y GitHub.
 * **Componentes estructurales de la guía de referencia verificados:** `26 / 26` cubiertos con rigor y transparencia.
-* **Observaciones administrativas abiertas (no fabricadas):** (1) Diligenciar código estudiantil oficial antes del depósito final en biblioteca; (2) incorporar actas de validación con operadores y cierre de Sprint 7 / CI remota durante el Avance 3.
+* **Observaciones administrativas abiertas (no fabricadas):** (1) Diligenciar código estudiantil oficial antes del depósito final en biblioteca; (2) incorporar actas de validación con operadores y estabilización CI remota (`SCRUM-48`) durante el cierre del Sprint 11 activo / Avance 3 *(Sprint 7 ya cerrado administrativamente el 15/12/2026 11:38 COT, nota en `SCRUM-44`)*.

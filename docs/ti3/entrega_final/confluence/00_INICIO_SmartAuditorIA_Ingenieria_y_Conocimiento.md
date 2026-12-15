@@ -34,6 +34,6 @@ Bienvenido al espacio maestro de ingeniería y transferencia de conocimiento de 
 | 10 | Evaluación experimental del motor IA | [`10_Evaluacion_Experimental_del_Motor_IA.md`](10_Evaluacion_Experimental_del_Motor_IA.md) | Benchmark `n = 10` (15/12/2026), prueba vertical viva y límites |
 | 11 | Testing y CI/CD | [`11_Testing_y_CICD.md`](11_Testing_y_CICD.md) | 135 pruebas locales verdes, matriz HU→DoD y estado `SCRUM-48` |
 | 12 | Manuales de operación | [`12_Manuales_de_Operacion.md`](12_Manuales_de_Operacion.md) | Ambientes, Docker Compose, rollback y operación por módulo |
-| 13 | Sprints y releases | [`13_Sprints_y_Releases.md`](13_Sprints_y_Releases.md) | Estado real Jira (`Sprint 7` activo, `S8–S11` futuros), velocidad y Release Plan |
+| 13 | Sprints y releases | [`13_Sprints_y_Releases.md`](13_Sprints_y_Releases.md) | Estado real Jira (`Sprint 7` closed 15/12 11:38 COT, `S8–S10` future, `Sprint 11` active), velocidad y Release Plan |
 | 14 | Decisiones de arquitectura | [`14_Decisiones_de_Arquitectura.md`](14_Decisiones_de_Arquitectura.md) | ADRs basados en evidencia y lecciones aprendidas |
 | 15 | Referencias y anexos | [`15_Referencias_y_Anexos.md`](15_Referencias_y_Anexos.md) | Repositorios, Jira, evidencias JSON, licencias y bibliografía |

@@ -40,8 +40,8 @@
   <text x="32" y="112" class="h">Sprint 7 (ID 112)</text>
   <text x="32" y="128" class="ts">• 12/12 issues en Done</text>
   <text x="32" y="144" class="ts">• 0 pendientes TI2</text>
-  <text x="32" y="160" class="ts">• Estado Jira: active</text>
-  <text x="32" y="174" class="ts">  (pendiente cierre adm.)</text>
+  <text x="32" y="160" class="ts">• Estado Jira: closed</text>
+  <text x="32" y="174" class="ts">  (15/12 11:38 COT · S-44)</text>
   <text x="32" y="198" class="ts">• Portal TI2 preservado</text>
   <text x="32" y="214" class="ts">• VPS en producción V3</text>
 
@@ -83,7 +83,7 @@
   <rect x="788" y="64" width="172" height="170" class="box-red"/>
   <rect x="788" y="64" width="172" height="28" fill="#CC0000" rx="6"/>
   <text x="874" y="83" class="h-w" text-anchor="middle">Sprint 11 (ID 148)</text>
-  <text x="800" y="108" class="ts">14–20 Dic · future</text>
+  <text x="800" y="108" class="ts">active · 15/12→20/12</text>
   <text x="800" y="126" class="h">13 SP Must-Have</text>
   <text x="800" y="146" class="ts">• SCRUM-59 (5): Code Rev.</text>
   <text x="800" y="164" class="ts">• SCRUM-60 (8): Code Rev.</text>
