@@ -109,11 +109,28 @@ def get_stats():
         base = riesgos_mes_anterior if riesgos_mes_anterior > 0 else (riesgos_ultimo_mes if riesgos_ultimo_mes > 0 else 1)
         tendencia = round(((riesgos_ultimo_mes - riesgos_mes_anterior) / base) * 100)
 
+        # Riesgos mitigados: evaluaciones con reducción residual o tratamiento/controles aplicados
+        try:
+            riesgos_mitigados = db.session.execute(
+                text("""
+                    SELECT COUNT(DISTINCT era.id_evaluacion_riesgo_activo)
+                    FROM evaluacion_riesgo_activo era
+                    WHERE (
+                        era.id_nivel_riesgo_residual_calculado IS NOT NULL
+                        AND era.id_nivel_riesgo_inherente_calculado IS NOT NULL
+                        AND era.id_nivel_riesgo_residual_calculado < era.id_nivel_riesgo_inherente_calculado
+                    ) OR COALESCE(era.justificacion_evaluacion_residual, '') LIKE '%TRATAMIENTO:%'
+                """)
+            ).scalar() or 0
+        except Exception:
+            riesgos_mitigados = 0
+
         return jsonify({
             'total_activos': total_activos,
             'activos_evaluados': activos_evaluados,
             'usuarios_activos': usuarios_activos,
             'riesgos_identificados': total_riesgos,
+            'riesgos_mitigados': int(riesgos_mitigados),
             'tendencia': tendencia,
             'activos_por_tipo': activos_por_tipo,
             'riesgos_por_estado': riesgos_por_estado
@@ -194,25 +211,33 @@ def get_sistemas_info_resumen():
         if by not in ('criticidad', 'secretaria'):
             return jsonify({'error': 'Parametro by inválido'}), 400
 
-        if by == 'criticidad':
-            sql = text("""
-                SELECT COALESCE(nivel_criticidad, 'Sin dato') AS clave, COUNT(*) AS total 
-                FROM activos_detalles_sistemas_informacion 
-                GROUP BY COALESCE(nivel_criticidad, 'Sin dato')
+        col = 'nivel_criticidad' if by == 'criticidad' else 'secretaria_uso'
+        rows = None
+        try:
+            sql = text(f"""
+                SELECT COALESCE({col}, 'Sin dato') AS clave, COUNT(*) AS total
+                FROM activos_detalles_sistemas_informacion
+                GROUP BY COALESCE({col}, 'Sin dato')
             """)
-        else:
-            sql = text("""
-                SELECT COALESCE(secretaria_uso, 'Sin dato') AS clave, COUNT(*) AS total 
-                FROM activos_detalles_sistemas_informacion 
-                GROUP BY COALESCE(secretaria_uso, 'Sin dato')
-            """)
+            rows = db.session.execute(sql).fetchall()
+        except Exception as aux_err:
+            db.session.rollback()
+            logger.debug("Fallback resumen sistemas-info a tabla activos (%s)", str(aux_err))
 
-        rows = db.session.execute(sql).fetchall()
+        if not rows:
+            fallback_col = 'nivel_criticidad_negocio' if by == 'criticidad' else 'oficina_responsable'
+            fallback_sql = text(f"""
+                SELECT COALESCE({fallback_col}, 'Sin dato') AS clave, COUNT(*) AS total
+                FROM activos
+                GROUP BY COALESCE({fallback_col}, 'Sin dato')
+            """)
+            rows = db.session.execute(fallback_sql).fetchall()
+
         data = {row[0]: int(row[1]) for row in rows}
         return jsonify({'by': by, 'data': data}), 200
     except Exception as e:
         logger.error("Error en get_sistemas_info_resumen: %s", str(e), exc_info=True)
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': 'Error interno al consultar resumen de sistemas de información'}), 500
 
 @dashboard_bp.route('/matriz-riesgos', methods=['GET'])
 @consultant_required
@@ -223,80 +248,6 @@ def get_matriz_riesgos():
         activo_id = request.args.get('activo_id', type=int)
         fecha_inicio = request.args.get('fecha_inicio')
         fecha_fin = request.args.get('fecha_fin')
-        
-        # Obtener todas las evaluaciones con filtros
-        base_query = db.session.query(
-            Activo.ID_Activo,
-            Activo.Nombre,
-            db.func.COALESCE(
-                db.text('np_res.Nombre'),
-                db.text('np_inh.Nombre')
-            ).label('probabilidad'),
-            db.func.COALESCE(
-                db.text('ni_res.Nombre'),
-                db.text('ni_inh.Nombre')
-            ).label('impacto'),
-            db.func.COALESCE(
-                db.text('nr_res.Nombre'),
-                db.text('nr_inh.Nombre')
-            ).label('nivel_riesgo'),
-            db.func.COALESCE(
-                evaluacion_riesgo_activo.fecha_evaluacion_residual,
-                evaluacion_riesgo_activo.fecha_evaluacion_inherente
-            ).label('fecha_evaluacion'),
-            UsuarioSistema.nombre_completo.label('nombre_usuario')
-        ).select_from(
-            evaluacion_riesgo_activo
-        ).join(
-            Activo, evaluacion_riesgo_activo.ID_Activo == Activo.ID_Activo
-        ).join(
-            Riesgo, evaluacion_riesgo_activo.ID_Riesgo == Riesgo.ID_Riesgo
-        ).outerjoin(
-            db.text('niveles_probabilidad np_inh'),
-            evaluacion_riesgo_activo.id_nivel_probabilidad_inherente == db.text('np_inh.ID_NivelProbabilidad')
-        ).outerjoin(
-            db.text('niveles_impacto ni_inh'),
-            evaluacion_riesgo_activo.id_nivel_impacto_inherente == db.text('ni_inh.ID_NivelImpacto')
-        ).outerjoin(
-            db.text('nivelesriesgo nr_inh'),
-            evaluacion_riesgo_activo.id_nivel_riesgo_inherente_calculado == db.text('nr_inh.ID_NivelRiesgo')
-        ).outerjoin(
-            db.text('niveles_probabilidad np_res'),
-            evaluacion_riesgo_activo.id_nivel_probabilidad_residual == db.text('np_res.ID_NivelProbabilidad')
-        ).outerjoin(
-            db.text('niveles_impacto ni_res'),
-            evaluacion_riesgo_activo.id_nivel_impacto_residual == db.text('ni_res.ID_NivelImpacto')
-        ).outerjoin(
-            db.text('nivelesriesgo nr_res'),
-            evaluacion_riesgo_activo.id_nivel_riesgo_residual_calculado == db.text('nr_res.ID_NivelRiesgo')
-        ).outerjoin(
-            UsuarioSistema,
-            db.func.COALESCE(
-                evaluacion_riesgo_activo.id_evaluador_residual,
-                evaluacion_riesgo_activo.id_evaluador_inherente
-            ) == UsuarioSistema.id_usuario
-        ).filter(
-            db.text('np_inh.Nombre IS NOT NULL'),
-            db.text('ni_inh.Nombre IS NOT NULL')
-        )
-        
-        # Aplicar filtros
-        if activo_id:
-            base_query = base_query.filter(Activo.ID_Activo == activo_id)
-        if fecha_inicio:
-            base_query = base_query.filter(
-                db.func.COALESCE(
-                    evaluacion_riesgo_activo.fecha_evaluacion_residual,
-                    evaluacion_riesgo_activo.fecha_evaluacion_inherente
-                ) >= fecha_inicio
-            )
-        if fecha_fin:
-            base_query = base_query.filter(
-                db.func.COALESCE(
-                    evaluacion_riesgo_activo.fecha_evaluacion_residual,
-                    evaluacion_riesgo_activo.fecha_evaluacion_inherente
-                ) <= fecha_fin
-            )
         
         # Obtener todas las evaluaciones para determinar el riesgo más crítico de cada activo
         sql = text("""
@@ -309,23 +260,25 @@ def get_matriz_riesgos():
                 COALESCE(era.fecha_evaluacion_residual, era.fecha_evaluacion_inherente) as fecha_evaluacion,
                 u.nombre_completo as nombre_usuario,
                 CASE 
-                    WHEN COALESCE(nr_res.Nombre, nr_inh.Nombre) = 'ALTO' THEN 3
-                    WHEN COALESCE(nr_res.Nombre, nr_inh.Nombre) = 'MEDIO' THEN 2
+                    WHEN UPPER(COALESCE(nr_res.Nombre, nr_inh.Nombre)) IN ('EXTREMO', 'CRÍTICO', 'CRITICO') THEN 4
+                    WHEN UPPER(COALESCE(nr_res.Nombre, nr_inh.Nombre)) = 'ALTO' THEN 3
+                    WHEN UPPER(COALESCE(nr_res.Nombre, nr_inh.Nombre)) IN ('MODERADO', 'MEDIO') THEN 2
                     ELSE 1
                 END as score_nivel,
                 CASE 
-                    WHEN COALESCE(np_res.Nombre, np_inh.Nombre) = 'Frecuente' THEN 4
-                    WHEN COALESCE(np_res.Nombre, np_inh.Nombre) = 'Probable' THEN 3
-                    WHEN COALESCE(np_res.Nombre, np_inh.Nombre) = 'Ocasional' THEN 2
-                    WHEN COALESCE(np_res.Nombre, np_inh.Nombre) = 'Posible' THEN 1
-                    ELSE 0
+                    WHEN LOWER(COALESCE(np_res.Nombre, np_inh.Nombre)) IN ('casi seguro', 'frecuente') THEN 5
+                    WHEN LOWER(COALESCE(np_res.Nombre, np_inh.Nombre)) = 'probable' THEN 4
+                    WHEN LOWER(COALESCE(np_res.Nombre, np_inh.Nombre)) IN ('posible', 'ocasional') THEN 3
+                    WHEN LOWER(COALESCE(np_res.Nombre, np_inh.Nombre)) = 'improbable' THEN 2
+                    WHEN LOWER(COALESCE(np_res.Nombre, np_inh.Nombre)) IN ('rara vez', 'raro') THEN 1
+                    ELSE 1
                 END as score_prob,
                 CASE 
-                    WHEN COALESCE(ni_res.Nombre, ni_inh.Nombre) = 'Catastrófico' THEN 4
-                    WHEN COALESCE(ni_res.Nombre, ni_inh.Nombre) = 'Mayor' THEN 3
-                    WHEN COALESCE(ni_res.Nombre, ni_inh.Nombre) = 'Moderado' THEN 2
-                    WHEN COALESCE(ni_res.Nombre, ni_inh.Nombre) = 'Menor' THEN 1
-                    ELSE 0
+                    WHEN LOWER(COALESCE(ni_res.Nombre, ni_inh.Nombre)) IN ('catastrófico', 'catastrofico') THEN 5
+                    WHEN LOWER(COALESCE(ni_res.Nombre, ni_inh.Nombre)) = 'mayor' THEN 4
+                    WHEN LOWER(COALESCE(ni_res.Nombre, ni_inh.Nombre)) = 'moderado' THEN 3
+                    WHEN LOWER(COALESCE(ni_res.Nombre, ni_inh.Nombre)) = 'menor' THEN 2
+                    ELSE 1
                 END as score_impacto
             FROM evaluacion_riesgo_activo era
             JOIN activos a ON era.ID_Activo = a.ID_Activo
@@ -367,34 +320,45 @@ def get_matriz_riesgos():
             logger.debug("Primera fila: activo_id=%s, probabilidad=%s, impacto=%s",
                          rows[0].id_activo, rows[0].probabilidad, rows[0].impacto)
         
-        # Mapeo de niveles a índices de matriz (case insensitive)
+        # Mapeo canónico DAFP V7 (5x5) con soporte a alias legados
+        probabilidades_canon = ['Casi seguro', 'Probable', 'Posible', 'Improbable', 'Rara vez']
+        impactos_canon = ['Insignificante', 'Menor', 'Moderado', 'Mayor', 'Catastrófico']
         probabilidades_map = {
-            'Frecuente': 0,
-            'Probable': 1,
-            'Ocasional': 2,
-            'Posible': 3,
-            'Improbable': 4
+            'casi seguro': 0,
+            'frecuente': 0,
+            'probable': 1,
+            'posible': 2,
+            'ocasional': 2,
+            'improbable': 3,
+            'rara vez': 4,
+            'raro': 4,
         }
-        
         impactos_map = {
-            'Insignificante': 0,
-            'Menor': 1,
-            'Moderado': 2,
-            'Mayor': 3,
-            'Catastrófico': 4
+            'insignificante': 0,
+            'menor': 1,
+            'moderado': 2,
+            'mayor': 3,
+            'catastrófico': 4,
+            'catastrofico': 4,
         }
-        
-        # Inicializar matriz 5x5
-        matriz = [[{'cantidad': 0, 'nivel': 'BAJO', 'activos': []} for _ in range(5)] for _ in range(5)]
-        
-        # Función para determinar nivel de riesgo
-        def determinar_nivel_riesgo(prob, imp):
-            if (prob in ['Frecuente', 'Probable'] and imp in ['Mayor', 'Catastrófico']):
+
+        def determinar_nivel_riesgo_dafp(prob_idx_val: int, imp_idx_val: int) -> str:
+            # prob_idx_val: 0 (Casi seguro=5) .. 4 (Rara vez=1)
+            # imp_idx_val:  0 (Insignificante=1) .. 4 (Catastrófico=5)
+            score = (5 - prob_idx_val) * (imp_idx_val + 1)
+            if score >= 16:
+                return 'EXTREMO'
+            if score >= 10:
                 return 'ALTO'
-            elif (prob in ['Posible', 'Improbable'] and imp in ['Insignificante', 'Menor']):
-                return 'BAJO'
-            else:
-                return 'MEDIO'
+            if score >= 5:
+                return 'MODERADO'
+            return 'BAJO'
+
+        # Inicializar matriz 5x5 con nivel DAFP V7 precalculado por celda
+        matriz = [
+            [{'cantidad': 0, 'nivel': determinar_nivel_riesgo_dafp(pi, ii), 'activos': []} for ii in range(5)]
+            for pi in range(5)
+        ]
         
         # Agrupar evaluaciones por activo para determinar su posición en la matriz
         # Cada activo se posiciona en la celda de su riesgo más crítico
@@ -411,41 +375,16 @@ def get_matriz_riesgos():
                              activo_id, row.nombre_activo)
                 continue
             
-            # Buscar en el mapeo, si no está usar valores por defecto seguros
-            prob_idx = probabilidades_map.get(probabilidad)
-            imp_idx = impactos_map.get(impacto)
-            
-            # Si no está en el mapeo, intentar normalizar (case insensitive)
+            # Buscar en el mapeo canónico DAFP V7 (case-insensitive con alias)
+            prob_idx = probabilidades_map.get(probabilidad.lower().strip())
+            imp_idx = impactos_map.get(impacto.lower().strip())
             if prob_idx is None:
-                prob_lower = probabilidad.lower().strip()
-                for key, idx in probabilidades_map.items():
-                    if key.lower() == prob_lower:
-                        prob_idx = idx
-                        break
-                if prob_idx is None:
-                    logger.debug("Probabilidad '%s' no en mapeo para activo %s, usando 'Posible'",
-                                 probabilidad, activo_id)
-                    prob_idx = 3  # Usar 'Posible' como default
-            
+                prob_idx = 2  # 'Posible' como fallback seguro
             if imp_idx is None:
-                imp_lower = impacto.lower().strip()
-                for key, idx in impactos_map.items():
-                    if key.lower() == imp_lower:
-                        imp_idx = idx
-                        break
-                if imp_idx is None:
-                    logger.debug("Impacto '%s' no en mapeo para activo %s, usando 'Menor'",
-                                 impacto, activo_id)
-                    imp_idx = 1  # Usar 'Menor' como default
-            
-            # Validar índices
-            if prob_idx < 0 or prob_idx >= 5 or imp_idx < 0 or imp_idx >= 5:
-                logger.warning("Índices fuera de rango para activo %s: prob_idx=%s, imp_idx=%s",
-                               activo_id, prob_idx, imp_idx)
-                continue
-            
-            nivel_calculado = determinar_nivel_riesgo(probabilidad, impacto)
-            nivel_riesgo = row.nivel_riesgo or nivel_calculado
+                imp_idx = 1   # 'Menor' como fallback seguro
+
+            nivel_calculado = determinar_nivel_riesgo_dafp(prob_idx, imp_idx)
+            nivel_riesgo = nivel_calculado
             
             # Usar scores calculados en SQL para determinar criticidad
             score_nivel = getattr(row, 'score_nivel', 1)
@@ -497,20 +436,8 @@ def get_matriz_riesgos():
         # Llenar matriz con activos únicos por celda
         for celda_key, activos in activos_por_celda.items():
             prob_idx, imp_idx = map(int, celda_key.split('_'))
-            nivel = determinar_nivel_riesgo(
-                list(probabilidades_map.keys())[list(probabilidades_map.values()).index(prob_idx)],
-                list(impactos_map.keys())[list(impactos_map.values()).index(imp_idx)]
-            )
-            
-            # Determinar nivel más alto entre los activos de esta celda
-            niveles_activos = [a.get('nivel_riesgo', nivel) for a in activos]
-            if 'ALTO' in niveles_activos:
-                nivel_final = 'ALTO'
-            elif 'MEDIO' in niveles_activos:
-                nivel_final = 'MEDIO'
-            else:
-                nivel_final = 'BAJO'
-            
+            nivel_final = determinar_nivel_riesgo_dafp(prob_idx, imp_idx)
+
             matriz[prob_idx][imp_idx] = {
                 'cantidad': len(activos),
                 'nivel': nivel_final,
@@ -520,27 +447,26 @@ def get_matriz_riesgos():
         # Calcular estadísticas (total de activos evaluados únicos)
         total_activos_evaluados = len(activos_data)
         
-        # Log para debug
-        logger.debug("Total de activos únicos procesados: %d", total_activos_evaluados)
-        logger.debug("Activos en activos_data: %s", list(activos_data.keys()))
-        
-        # Contar activos por nivel
+        # Contar activos por nivel DAFP V7
+        activos_extremos = sum(1 for a in activos_data.values() if a['nivel_riesgo'] == 'EXTREMO')
         activos_altos = sum(1 for a in activos_data.values() if a['nivel_riesgo'] == 'ALTO')
-        activos_medios = sum(1 for a in activos_data.values() if a['nivel_riesgo'] == 'MEDIO')
+        activos_medios = sum(1 for a in activos_data.values() if a['nivel_riesgo'] in ('MODERADO', 'MEDIO'))
         activos_bajos = sum(1 for a in activos_data.values() if a['nivel_riesgo'] == 'BAJO')
         
         # Calcular suma de celdas para verificar
         suma_celdas = sum(sum(celda['cantidad'] for celda in fila) for fila in matriz)
-        logger.debug("Suma de celdas en matriz: %d", suma_celdas)
         
         return jsonify({
             'matriz': matriz,
+            'probabilidades': probabilidades_canon,
+            'impactos': impactos_canon,
             'estadisticas': {
                 'total': total_activos_evaluados,
+                'extremos': activos_extremos,
                 'altos': activos_altos,
                 'medios': activos_medios,
                 'bajos': activos_bajos,
-                'suma_celdas': suma_celdas  # Agregar para verificar consistencia
+                'suma_celdas': suma_celdas
             }
         }), 200
     except Exception as e:

@@ -55,23 +55,29 @@ def get_usuarios():
         estado = request.args.get('estado')
         rol_filtro = request.args.get('rol')
         
-        query = UsuarioSistema.query
-        
+        # Precarga en una sola consulta (elimina patrón N+1 de 1+2N queries)
+        rows = (
+            db.session.query(UsuarioSistema, UsuarioAuth, Rol)
+            .outerjoin(UsuarioAuth, UsuarioAuth.id_usuario_sistema == UsuarioSistema.id_usuario)
+            .outerjoin(Rol, Rol.id_rol == UsuarioAuth.id_rol)
+        )
         if puesto:
-            query = query.filter(UsuarioSistema.puesto_organizacion == puesto)
+            rows = rows.filter(UsuarioSistema.puesto_organizacion == puesto)
         if estado:
-            query = query.filter(UsuarioSistema.estado_usuario == estado)
-        
-        usuarios = query.all()
+            rows = rows.filter(UsuarioSistema.estado_usuario == estado)
+
+        seen_users = set()
         resultado = []
-        
-        for u in usuarios:
-            auth = u.usuarios_auth.first() if hasattr(u, 'usuarios_auth') else None
-            
+
+        for u, auth, rol_obj in rows.all():
+            if u.id_usuario in seen_users:
+                continue
+            seen_users.add(u.id_usuario)
+
             rol_nombre = None
             id_rol = None
-            if auth and auth.rol:
-                rol_nombre = auth.rol.nombre_rol
+            if auth and rol_obj:
+                rol_nombre = rol_obj.nombre_rol
                 id_rol = auth.id_rol
             elif u.puesto_organizacion in ['ADMIN', 'OPERADOR', 'CONSULTOR', 'Administrador', 'Operador', 'Consultor']:
                 rol_nombre = u.puesto_organizacion.upper() if u.puesto_organizacion.upper() in ['ADMIN', 'OPERADOR', 'CONSULTOR'] else ('ADMIN' if 'Admin' in u.puesto_organizacion else 'OPERADOR')

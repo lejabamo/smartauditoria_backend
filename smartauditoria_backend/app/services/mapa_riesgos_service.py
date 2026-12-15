@@ -39,6 +39,30 @@ class MapaRiesgosService:
         imp_dict = {i.ID_NivelImpacto: i for i in niveles_impacto.query.all()}
         nr_dict = {nr.ID_NivelRiesgo: nr for nr in nivelesriesgo.query.all()}
 
+        # Precarga en bloque de controles aplicados por evaluación (elimina patrón N+1)
+        eval_ids = [ev.id_evaluacion_riesgo_activo for ev, _, _ in all_evals if ev]
+        controls_by_eval: Dict[int, List[str]] = {}
+        controls_table_available = True
+        if eval_ids:
+            try:
+                placeholders = ", ".join(f":id_{i}" for i in range(len(eval_ids)))
+                params = {f"id_{i}": eid for i, eid in enumerate(eval_ids)}
+                ctrls_db = db.session.execute(
+                    text(f"""
+                        SELECT rca.id_evaluacion_riesgo_activo, c.codigo_control_iso, c.Nombre,
+                               c.Tipo_Control, rca.efectividad_real_observada
+                        FROM riesgocontrolaplicado rca
+                        JOIN controles c ON rca.ID_Control = c.ID_Control
+                        WHERE rca.id_evaluacion_riesgo_activo IN ({placeholders})
+                    """),
+                    params,
+                ).fetchall()
+                for c in ctrls_db:
+                    label = f"{c.codigo_control_iso or ''} {c.Nombre} ({c.Tipo_Control or 'Preventivo'} - Eficacia {c.efectividad_real_observada or 'Alta'})".strip()
+                    controls_by_eval.setdefault(c.id_evaluacion_riesgo_activo, []).append(label)
+            except Exception:
+                controls_table_available = False
+
         filas: List[Dict[str, Any]] = []
 
         for idx, (eval_row, activo, riesgo) in enumerate(all_evals):
@@ -90,21 +114,10 @@ class MapaRiesgosService:
             if not clean_just_res:
                 clean_just_res = "Evaluación del riesgo residual completada bajo metodología DAFP V7."
 
-            # Consultar controles aplicados
-            ctrl_texts = []
-            try:
-                ctrls_db = db.session.execute(
-                    text("""
-                        SELECT c.codigo_control_iso, c.Nombre, c.Tipo_Control, rca.efectividad_real_observada
-                        FROM riesgocontrolaplicado rca
-                        JOIN controles c ON rca.ID_Control = c.ID_Control
-                        WHERE rca.id_evaluacion_riesgo_activo = :eval_id
-                    """),
-                    {"eval_id": eval_row.id_evaluacion_riesgo_activo}
-                ).fetchall()
-                for c in ctrls_db:
-                    ctrl_texts.append(f"{c.codigo_control_iso or ''} {c.Nombre} ({c.Tipo_Control or 'Preventivo'} - Eficacia {c.efectividad_real_observada or 'Alta'})".strip())
-            except Exception:
+            # Controles aplicados precargados en bloque (O(1) sin N+1)
+            if controls_table_available:
+                ctrl_texts = controls_by_eval.get(eval_row.id_evaluacion_riesgo_activo, [])
+            else:
                 ctrl_texts = ["A.5.15 Control de acceso (Preventivo - Eficacia Alta)"]
 
             es_iccn_val = getattr(activo, "es_iccn", False) if activo else False

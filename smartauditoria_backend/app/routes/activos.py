@@ -65,8 +65,9 @@ def get_activos():
                 }
                 activos_list.append(activo_dict)
         except Exception as e:
-            logger.warning("Error obteniendo sistemas de información: %s", str(e))
-            # Si hay error, continuar solo con activos de hardware
+            db.session.rollback()
+            logger.debug("Tabla auxiliar activos_detalles_sistemas_informacion no compatible (%s)", str(e))
+            # Si la tabla auxiliar no existe o tiene esquema distinto, continuar con activos principales
         
         return jsonify(activos_list), 200
     except Exception as e:
