@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #1A1A1A; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #4B5563; }
+      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .h-w { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1F2937; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #4B5563; }
+      .badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; }
+      .box { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.3; rx: 8; }
+      .box-red { fill: #FEF2F2; stroke: #CC0000; stroke-width: 1.5; rx: 8; }
+      .box-blue { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.5; rx: 8; }
+      .box-green { fill: #F0FDF4; stroke: #15803D; stroke-width: 1.5; rx: 8; }
+      .box-amber { fill: #FFFBEB; stroke: #B45309; stroke-width: 1.5; rx: 8; }
+      .box-dark { fill: #1F2937; stroke: #111827; stroke-width: 1.5; rx: 8; }
+      .arr { stroke: #374151; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .arr-red { stroke: #CC0000; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
+      .arr-dash { stroke: #6B7280; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC0000"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="960" height="440"/>
+
+  <rect x="0" y="0" width="960" height="44" fill="#1F2937"/>
+  <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 4. Arquitectura de Despliegue por Ambientes (Desarrollo Local, Staging Docker y Producción VPS)</text>
+
+  <!-- Ambiente 1: Local Dev -->
+  <rect x="20" y="64" width="290" height="354" class="box-blue"/>
+  <rect x="20" y="64" width="290" height="30" fill="#1D4ED8" rx="6"/>
+  <text x="34" y="84" class="h-w">1. Ambiente Local / Pruebas (Activo TI3)</text>
+  <text x="34" y="112" class="h">Rama: feature/ti3-avance2-integracion</text>
+  <rect x="34" y="124" width="262" height="58" class="box"/>
+  <text x="44" y="142" class="h">Frontend Vite 7.1 / Vitest 4.1</text>
+  <text x="44" y="158" class="ts">Node v24 · React 19.1 · 49 pruebas OK</text>
+  <text x="44" y="172" class="ts">Build estático dist/ (0 errores)</text>
+
+  <rect x="34" y="194" width="262" height="62" class="box"/>
+  <text x="44" y="212" class="h">Flask 3.0 Core API (.venv Py 3.12)</text>
+  <text x="44" y="228" class="ts">SQLAlchemy 2.0 + SQLite en memoria</text>
+  <text x="44" y="244" class="ts">51 pruebas Pytest + integración :18001</text>
+
+  <rect x="34" y="268" width="262" height="68" class="box"/>
+  <text x="44" y="286" class="h">FastAPI Engine (.venv Py 3.12)</text>
+  <text x="44" y="302" class="ts">Uvicorn :18001 · ChromaDB local (85 chunks)</text>
+  <text x="44" y="318" class="ts">CAG Autónomo (93 controles) · 35 pruebas OK</text>
+
+  <rect x="34" y="348" width="262" height="56" class="box-green"/>
+  <text x="44" y="366" class="h">Datos sintéticos aislados</text>
+  <text x="44" y="382" class="ts">Sin impacto a BD institucional real</text>
+  <text x="44" y="395" class="ts">Evidencia JSON + logs locales verificados</text>
+
+  <!-- Ambiente 2: Docker Compose Staging -->
+  <rect x="335" y="64" width="290" height="354" class="box-amber"/>
+  <rect x="335" y="64" width="290" height="30" fill="#B45309" rx="6"/>
+  <text x="349" y="84" class="h-w">2. Orquestación Docker (Staging Previsto)</text>
+  <text x="349" y="112" class="h">docker-compose.yml (5 contenedores)</text>
+
+  <rect x="349" y="124" width="262" height="48" class="box"/>
+  <text x="359" y="142" class="h">smartauditoria_frontend (:5173 → :80)</text>
+  <text x="359" y="158" class="ts">Nginx sirviendo SPA compilada</text>
+
+  <rect x="349" y="182" width="262" height="48" class="box"/>
+  <text x="359" y="200" class="h">smartauditoria_backend (:5000)</text>
+  <text x="359" y="216" class="ts">Gunicorn 21.2 + Flask Core API</text>
+
+  <rect x="349" y="240" width="262" height="48" class="box"/>
+  <text x="359" y="258" class="h">smartauditoria_engine (:8001)</text>
+  <text x="359" y="274" class="ts">FastAPI + Uvicorn (usuario no-root)</text>
+
+  <rect x="349" y="298" width="126" height="52" class="box"/>
+  <text x="357" y="316" class="h">MariaDB 10.11</text>
+  <text x="357" y="332" class="ts">:3306 · sgsri_db</text>
+
+  <rect x="485" y="298" width="126" height="52" class="box"/>
+  <text x="493" y="316" class="h">Chroma 0.5.3</text>
+  <text x="493" y="332" class="ts">:8000 · vector_db</text>
+
+  <rect x="349" y="360" width="262" height="44" class="box-red"/>
+  <text x="359" y="378" class="h">Pendiente Avance 3 (SCRUM-48)</text>
+  <text x="359" y="394" class="ts">Validación E2E y firma de operadores</text>
+
+  <!-- Ambiente 3: Producción VPS -->
+  <rect x="650" y="64" width="290" height="354" class="box-red"/>
+  <rect x="650" y="64" width="290" height="30" fill="#CC0000" rx="6"/>
+  <text x="664" y="84" class="h-w">3. Producción VPS (Congelado TI2)</text>
+  <text x="664" y="112" class="h">Línea base V3.x (Sin cambios TI3 aún)</text>
+
+  <rect x="664" y="124" width="262" height="54" class="box"/>
+  <text x="674" y="142" class="h">Reverse Proxy TLS / HTTPS (:443)</text>
+  <text x="674" y="158" class="ts">Terminación SSL + cabeceras seguridad</text>
+  <text x="674" y="170" class="ts">Enrutamiento /api/* → Backend</text>
+
+  <rect x="664" y="188" width="262" height="62" class="box"/>
+  <text x="674" y="206" class="h">Servicios Aplicativos Productivos</text>
+  <text x="674" y="222" class="ts">SPA estática + Flask Core + Motor IA</text>
+  <text x="674" y="238" class="ts">Endpoint /api/health monitoreado</text>
+
+  <rect x="664" y="260" width="262" height="62" class="box"/>
+  <text x="674" y="278" class="h">Persistencia Institucional Protegida</text>
+  <text x="674" y="294" class="ts">MariaDB productiva (sin alterar)</text>
+  <text x="674" y="310" class="ts">Respaldos previos obligatorios a release</text>
+
+  <rect x="664" y="334" width="262" height="70" class="box-dark"/>
+  <text x="674" y="354" class="h-w">Política de Control de Cambio</text>
+  <text x="674" y="370" class="ts" style="fill:#E5E7EB;">• Prohibido despliegue directo sin staging</text>
+  <text x="674" y="384" class="ts" style="fill:#E5E7EB;">• Rollback por tag Git + backup BD</text>
+  <text x="674" y="398" class="ts" style="fill:#E5E7EB;">• Sin exposición de IPs o credenciales</text>
+
+  <path d="M 310 240 L 335 240" class="arr"/>
+  <path d="M 625 240 L 650 240" class="arr-dash"/>
+
+</svg>

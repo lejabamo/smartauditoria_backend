@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
+
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #1A1A1A; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #4B5563; }
+      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .h-w { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1F2937; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #4B5563; }
+      .badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; }
+      .box { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.3; rx: 8; }
+      .box-red { fill: #FEF2F2; stroke: #CC0000; stroke-width: 1.5; rx: 8; }
+      .box-blue { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.5; rx: 8; }
+      .box-green { fill: #F0FDF4; stroke: #15803D; stroke-width: 1.5; rx: 8; }
+      .box-amber { fill: #FFFBEB; stroke: #B45309; stroke-width: 1.5; rx: 8; }
+      .box-dark { fill: #1F2937; stroke: #111827; stroke-width: 1.5; rx: 8; }
+      .arr { stroke: #374151; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .arr-red { stroke: #CC0000; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
+      .arr-dash { stroke: #6B7280; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC0000"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1040" height="560"/>
+
+  <rect x="0" y="0" width="1040" height="44" fill="#1F2937"/>
+  <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 6. Modelo Entidad-Relación Verificado desde SQLAlchemy (17 Tablas en smartauditoria_backend/app/models.py)</text>
+
+  <!-- Dominio 1: Seguridad & RBAC -->
+  <rect x="18" y="58" width="246" height="236" class="box-red"/>
+  <text x="30" y="78" class="h" style="fill:#CC0000;">Dominio 1: Identidad y RBAC</text>
+
+  <rect x="30" y="90" width="222" height="52" class="box"/>
+  <text x="38" y="106" class="h" style="font-size:10.5px;">roles_auth (6 cols)</text>
+  <text x="38" y="121" class="ts">PK id_rol · nombre_rol (ADMIN/OP/CON)</text>
+  <text x="38" y="134" class="ts">permisos (JSON) · activo</text>
+
+  <rect x="30" y="154" width="222" height="60" class="box"/>
+  <text x="38" y="170" class="h" style="font-size:10.5px;">usuarios_auth (10 cols)</text>
+  <text x="38" y="185" class="ts">PK id_usuario_auth · email (UQ)</text>
+  <text x="38" y="198" class="ts">FK id_rol → roles_auth · FK id_usuario_sistema</text>
+  <text x="38" y="210" class="ts">password_hash (bcrypt) · activo</text>
+
+  <rect x="30" y="224" width="222" height="58" class="box"/>
+  <text x="38" y="240" class="h" style="font-size:10.5px;">sesiones_usuario (8 cols)</text>
+  <text x="38" y="255" class="ts">PK id_sesion · FK id_usuario_auth</text>
+  <text x="38" y="268" class="ts">token (JWT) · activa · fecha_expiracion</text>
+
+  <!-- Dominio 2: Activos y Usuarios Sistema -->
+  <rect x="284" y="58" width="256" height="236" class="box-blue"/>
+  <text x="296" y="78" class="h" style="fill:#1D4ED8;">Dominio 2: Inventario de Activos</text>
+
+  <rect x="296" y="90" width="232" height="54" class="box"/>
+  <text x="304" y="106" class="h" style="font-size:10.5px;">usuarios_sistema (11 cols)</text>
+  <text x="304" y="121" class="ts">PK id_usuario · Nombre · Cargo · Área</text>
+  <text x="304" y="135" class="ts">Propietarios, Custodios y Evaluadores</text>
+
+  <rect x="296" y="156" width="232" height="68" class="box"/>
+  <text x="304" y="172" class="h" style="font-size:10.5px;">activos (44 cols — Núcleo SGSI)</text>
+  <text x="304" y="187" class="ts">PK ID_Activo · Nombre · Tipo_Activo · CIA</text>
+  <text x="304" y="200" class="ts">FK ID_Propietario, ID_Custodio → usuarios_sistema</text>
+  <text x="304" y="213" class="ts">TRD, Ley 1712, ICCN, macroproceso, criticidad</text>
+
+  <rect x="296" y="234" width="232" height="48" class="box"/>
+  <text x="304" y="250" class="h" style="font-size:10.5px;">incidentes (11 cols)</text>
+  <text x="304" y="265" class="ts">PK ID_Incidente · FK ID_Activo · Severidad</text>
+
+  <!-- Dominio 3: Riesgos, Catálogos y Evaluación -->
+  <rect x="560" y="58" width="462" height="280" class="box-amber"/>
+  <text x="572" y="78" class="h" style="fill:#B45309;">Dominio 3: Gestión y Evaluación de Riesgos (10 FKs en tabla central)</text>
+
+  <rect x="572" y="90" width="196" height="56" class="box"/>
+  <text x="580" y="106" class="h" style="font-size:10.5px;">riesgos (13 cols)</text>
+  <text x="580" y="121" class="ts">PK ID_Riesgo · Nombre · Tipo_Riesgo</text>
+  <text x="580" y="134" class="ts">Amenaza · Vulnerabilidad · Estado</text>
+
+  <rect x="784" y="90" width="226" height="56" class="box"/>
+  <text x="792" y="106" class="h" style="font-size:10.5px;">riesgo_activo (8 cols — N:M)</text>
+  <text x="792" y="121" class="ts">PK id · FK id_riesgo → riesgos</text>
+  <text x="792" y="134" class="ts">FK ID_Activo → activos</text>
+
+  <rect x="572" y="158" width="438" height="84" class="box-red"/>
+  <text x="582" y="175" class="h" style="font-size:11px;">evaluacion_riesgo_activo (17 cols · 10 FKs · Persistencia Wizard &amp; IA)</text>
+  <text x="582" y="191" class="ts">PK ID_Evaluacion · FK ID_Riesgo · FK ID_Activo · FK id_evaluador_inherente / _residual</text>
+  <text x="582" y="205" class="ts">FKs prob/imp/nivel inherente &amp; residual → niveles_probabilidad, niveles_impacto, nivelesriesgo</text>
+  <text x="582" y="219" class="ts">Justificaciones + controles_aplicados (JSON) + estrategia_tratamiento / plan_accion (JSON)</text>
+  <text x="582" y="233" class="ts" style="fill:#B91C1C;">* Brecha documentada: SQL crudo usa nivelesprobabilidad vs ORM niveles_probabilidad</text>
+
+  <rect x="572" y="254" width="140" height="72" class="box"/>
+  <text x="580" y="270" class="h" style="font-size:10px;">niveles_probabilidad</text>
+  <text x="580" y="285" class="ts">6 cols (Valor 1..5)</text>
+  <text x="580" y="300" class="h" style="font-size:10px;">niveles_impacto</text>
+  <text x="580" y="315" class="ts">6 cols (Valor 1..5)</text>
+
+  <rect x="722" y="254" width="136" height="72" class="box"/>
+  <text x="730" y="270" class="h" style="font-size:10px;">nivelesriesgo</text>
+  <text x="730" y="285" class="ts">7 cols · PK ID_NivelRiesgo</text>
+  <text x="730" y="300" class="ts">Zonas BAJO..EXTREMO</text>
+  <text x="730" y="315" class="ts">Rango Min/Max</text>
+
+  <rect x="868" y="254" width="142" height="72" class="box"/>
+  <text x="876" y="270" class="h" style="font-size:10px;">controles_seguridad</text>
+  <text x="876" y="285" class="ts">7 cols · Catálogo SoA</text>
+  <text x="876" y="300" class="ts">ISO/IEC 27002:2022</text>
+  <text x="876" y="315" class="ts">93 controles (Mig. 004)</text>
+
+  <!-- Dominio 4: Auditorías, Hallazgos, Planes y Evidencias -->
+  <rect x="18" y="354" width="1004" height="186" class="box-green"/>
+  <text x="30" y="376" class="h" style="fill:#15803D;">Dominio 4: Auditoría Interna, No Conformidades, Planes de Acción y Evidencia Documental</text>
+
+  <rect x="34" y="392" width="222" height="128" class="box"/>
+  <text x="44" y="410" class="h" style="font-size:10.5px;">auditorias (11 cols)</text>
+  <text x="44" y="426" class="ts">PK id_auditoria</text>
+  <text x="44" y="440" class="ts">FK id_auditor_responsable → usuarios_sistema</text>
+  <text x="44" y="454" class="ts">nombre · norma_referencia · alcance</text>
+  <text x="44" y="468" class="ts">estado (Planificada/En Curso/Finalizada)</text>
+  <text x="44" y="482" class="ts">API REST GET/PUT + RBAC (SCRUM-59)</text>
+
+  <rect x="284" y="392" width="222" height="128" class="box"/>
+  <text x="294" y="410" class="h" style="font-size:10.5px;">hallazgos_auditoria (9 cols)</text>
+  <text x="294" y="426" class="ts">PK id_hallazgo</text>
+  <text x="294" y="440" class="ts">FK id_auditoria → auditorias (1:N)</text>
+  <text x="294" y="454" class="ts">tipo (NC Mayor/Menor/Oportunidad)</text>
+  <text x="294" y="468" class="ts">clausula_iso · descripcion · estado</text>
+  <text x="294" y="482" class="ts">fecha_deteccion</text>
+
+  <rect x="534" y="392" width="222" height="128" class="box"/>
+  <text x="544" y="410" class="h" style="font-size:10.5px;">planes_accion_correccion (8 cols)</text>
+  <text x="544" y="426" class="ts">PK id_plan</text>
+  <text x="544" y="440" class="ts">FK id_hallazgo → hallazgos_auditoria</text>
+  <text x="544" y="454" class="ts">accion_correctiva · responsable</text>
+  <text x="544" y="468" class="ts">fecha_compromiso · avance_pct</text>
+  <text x="544" y="482" class="ts">estado_cierre</text>
+
+  <rect x="784" y="392" width="222" height="128" class="box"/>
+  <text x="794" y="410" class="h" style="font-size:10.5px;">documentos_adjuntos (12 cols)</text>
+  <text x="794" y="426" class="ts">PK id_documento</text>
+  <text x="794" y="440" class="ts">FK subido_por → usuarios_auth</text>
+  <text x="794" y="454" class="ts">entidad_tipo · entidad_id (polimórfica)</text>
+  <text x="794" y="468" class="ts">nombre_archivo · hash/ruta · mime_type</text>
+  <text x="794" y="482" class="ts">Evidencia auditable SGSI</text>
+
+  <!-- Relaciones principales -->
+  <path d="M 140 142 L 140 154" class="arr"/>
+  <path d="M 140 214 L 140 224" class="arr"/>
+  <path d="M 252 184 L 296 118" class="arr"/>
+  <path d="M 412 144 L 412 156" class="arr"/>
+  <path d="M 412 224 L 412 234" class="arr"/>
+  <path d="M 528 190 L 572 190" class="arr-red"/>
+  <path d="M 768 118 L 784 118" class="arr"/>
+  <path d="M 670 146 L 670 158" class="arr"/>
+  <path d="M 256 456 L 284 456" class="arr"/>
+  <path d="M 506 456 L 534 456" class="arr"/>
+
+</svg>

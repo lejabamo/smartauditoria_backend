@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 440" width="1020" height="440">
+
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #1A1A1A; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #4B5563; }
+      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .h-w { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1F2937; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #4B5563; }
+      .badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; }
+      .box { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.3; rx: 8; }
+      .box-red { fill: #FEF2F2; stroke: #CC0000; stroke-width: 1.5; rx: 8; }
+      .box-blue { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.5; rx: 8; }
+      .box-green { fill: #F0FDF4; stroke: #15803D; stroke-width: 1.5; rx: 8; }
+      .box-amber { fill: #FFFBEB; stroke: #B45309; stroke-width: 1.5; rx: 8; }
+      .box-dark { fill: #1F2937; stroke: #111827; stroke-width: 1.5; rx: 8; }
+      .arr { stroke: #374151; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .arr-red { stroke: #CC0000; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
+      .arr-dash { stroke: #6B7280; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC0000"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1020" height="440"/>
+
+  <rect x="0" y="0" width="1020" height="44" fill="#1F2937"/>
+  <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 10. Arquitectura Híbrida del Motor Inteligente: CAG, Motor Determinístico, RAG Vectorial y Fallback</text>
+
+  <!-- Entrada Flask -->
+  <rect x="18" y="164" width="150" height="122" class="box-blue"/>
+  <text x="93" y="186" class="h" text-anchor="middle">Flask Core API</text>
+  <text x="93" y="204" class="ts" text-anchor="middle">RAGClientV2</text>
+  <text x="93" y="220" class="ts" text-anchor="middle">Header X-API-KEY</text>
+  <text x="93" y="236" class="ts" text-anchor="middle">Timeout + Circuit</text>
+  <text x="93" y="252" class="ts" text-anchor="middle">Fallback local si</text>
+  <text x="93" y="266" class="ts" text-anchor="middle">Engine caído (200)</text>
+
+  <!-- Barrera Seguridad FastAPI -->
+  <rect x="192" y="64" width="808" height="354" class="box"/>
+  <rect x="192" y="64" width="808" height="28" fill="#CC0000" rx="6"/>
+  <text x="206" y="83" class="h-w">smartauditoria_engine (FastAPI :8001) — Middleware security_barrier (403 sin X-API-KEY)</text>
+
+  <!-- Ruta A: CAG + Determinístico (Primaria Copilot) -->
+  <rect x="210" y="108" width="772" height="132" class="box-green"/>
+  <text x="224" y="128" class="h" style="fill:#15803D;">Ruta A (Primaria Copilot): GeminiCAGService — Catálogo Estructurado ISO 27002:2022 (93/93 controles)</text>
+
+  <rect x="224" y="142" width="174" height="82" class="box"/>
+  <text x="311" y="160" class="h" text-anchor="middle" style="font-size:10.5px;">Catálogo en Memoria</text>
+  <text x="311" y="176" class="ts" text-anchor="middle">iso_27002_2022_catalog.json</text>
+  <text x="311" y="191" class="ts" text-anchor="middle">93 controles (Cl. 5, 6, 7, 8)</text>
+  <text x="311" y="206" class="ts" text-anchor="middle">Cobertura: 100 %</text>
+
+  <rect x="424" y="142" width="248" height="82" class="box-green"/>
+  <text x="548" y="160" class="h" text-anchor="middle" style="font-size:10.5px;">Motor Autónomo Determinístico</text>
+  <text x="548" y="176" class="ts" text-anchor="middle">Activo sin API key (has_gemini=False)</text>
+  <text x="548" y="191" class="ts" text-anchor="middle">priority_map (+50) + tipo (+15) + kw (+5)</text>
+  <text x="548" y="206" class="ts" text-anchor="middle">P@3=0.4333 · p50=1.61ms · Action Chips</text>
+
+  <rect x="698" y="142" width="268" height="82" class="box-amber" stroke-dasharray="5,3"/>
+  <text x="832" y="160" class="h" text-anchor="middle" style="font-size:10.5px;">Modo LLM Opcional (Gemini 2.0 Flash)</text>
+  <text x="832" y="176" class="ts" text-anchor="middle">Solo si GEMINI_API_KEY activa</text>
+  <text x="832" y="191" class="ts" text-anchor="middle">System Instruction precargada (CAG)</text>
+  <text x="832" y="206" class="ts" text-anchor="middle">Si error/timeout → Fallback Determinístico</text>
+
+  <path d="M 398 183 L 424 183" class="arr"/>
+  <path d="M 672 183 L 698 183" class="arr-dash"/>
+
+  <!-- Ruta B: RAG Vectorial Blindado -->
+  <rect x="210" y="256" width="772" height="146" class="box-blue"/>
+  <text x="224" y="276" class="h" style="fill:#1D4ED8;">Ruta B (Pipeline RAG Vectorial Blindado): RAGPipeline — Cobertura actual ChromaDB 36/93 (38.71 % · SCRUM-46)</text>
+
+  <rect x="224" y="290" width="112" height="94" class="box-red"/>
+  <text x="280" y="310" class="h" text-anchor="middle" style="font-size:10px;">1. Sanitizer</text>
+  <text x="280" y="326" class="ts" text-anchor="middle">Blue Team</text>
+  <text x="280" y="341" class="ts" text-anchor="middle">9 patrones</text>
+  <text x="280" y="356" class="ts" text-anchor="middle">Prompt Inj.→</text>
+  <text x="280" y="370" class="ts" text-anchor="middle" style="fill:#B91C1C;font-weight:700;">ATACADO</text>
+
+  <rect x="352" y="290" width="124" height="94" class="box"/>
+  <text x="414" y="310" class="h" text-anchor="middle" style="font-size:10px;">2. HybridRetriever</text>
+  <text x="414" y="326" class="ts" text-anchor="middle">ChromaDB 'langchain'</text>
+  <text x="414" y="341" class="ts" text-anchor="middle">85 chunks PDF ISO</text>
+  <text x="414" y="356" class="ts" text-anchor="middle">all-MiniLM-L6-v2</text>
+  <text x="414" y="370" class="ts" text-anchor="middle">p50=40.27ms</text>
+
+  <rect x="492" y="290" width="112" height="94" class="box"/>
+  <text x="548" y="310" class="h" text-anchor="middle" style="font-size:10px;">3. HardFilter</text>
+  <text x="548" y="326" class="ts" text-anchor="middle">Dominios de</text>
+  <text x="548" y="341" class="ts" text-anchor="middle">control válidos</text>
+  <text x="548" y="356" class="ts" text-anchor="middle">Si vacío →</text>
+  <text x="548" y="370" class="ts" text-anchor="middle" style="font-weight:700;">Evidence Lock</text>
+
+  <rect x="620" y="290" width="110" height="94" class="box"/>
+  <text x="675" y="310" class="h" text-anchor="middle" style="font-size:10px;">4. Generator</text>
+  <text x="675" y="326" class="ts" text-anchor="middle">Sugerencias</text>
+  <text x="675" y="341" class="ts" text-anchor="middle">con contexto</text>
+  <text x="675" y="356" class="ts" text-anchor="middle">aumentado</text>
+
+  <rect x="746" y="290" width="110" height="94" class="box-green"/>
+  <text x="801" y="310" class="h" text-anchor="middle" style="font-size:10px;">5. Validator</text>
+  <text x="801" y="326" class="ts" text-anchor="middle">Anti-Alucinación</text>
+  <text x="801" y="341" class="ts" text-anchor="middle">Verifica citas</text>
+  <text x="801" y="356" class="ts" text-anchor="middle">A.X.Y vs chunks</text>
+  <text x="801" y="370" class="ts" text-anchor="middle">Umbral ≥ 0.8</text>
+
+  <rect x="872" y="290" width="96" height="94" class="box-dark"/>
+  <text x="920" y="310" class="h-w" text-anchor="middle" style="font-size:10px;">6. Tracer</text>
+  <text x="920" y="326" class="ts" style="fill:#E5E7EB;" text-anchor="middle">ForensicTracer</text>
+  <text x="920" y="341" class="ts" style="fill:#E5E7EB;" text-anchor="middle">trace_id +</text>
+  <text x="920" y="356" class="ts" style="fill:#E5E7EB;" text-anchor="middle">decision_path</text>
+
+  <path d="M 336 337 L 352 337" class="arr"/>
+  <path d="M 476 337 L 492 337" class="arr"/>
+  <path d="M 604 337 L 620 337" class="arr"/>
+  <path d="M 730 337 L 746 337" class="arr"/>
+  <path d="M 856 337 L 872 337" class="arr"/>
+
+  <path d="M 168 205 L 210 175" class="arr-red"/>
+  <path d="M 168 245 L 210 335" class="arr"/>
+
+</svg>
