@@ -8,52 +8,130 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/portal.css" />
   <style>
-    .explorer-grid {
-      display: grid;
-      grid-template-columns: 235px minmax(0, 1.35fr) minmax(300px, 0.95fr);
-      gap: 1rem;
-      align-items: start;
+    /* Ancho completo para maximizar la legibilidad del diagrama central */
+    .top-bar-inner, .header-inner, .footer-inner { max-width: 100%; padding-left: 1.25rem; padding-right: 1.25rem; }
+    .page-container.wide-explorer {
+      max-width: 100%;
+      padding: 1.05rem 1.25rem 2.25rem;
     }
-    .pane {
+    .compact-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .compact-head .section-title { font-size: 1.25rem; }
+    .compact-head .section-sub { font-size: 0.82rem; margin-top: 0.12rem; }
+
+    /* Layout de 3 paneles con prioridad absoluta al centro */
+    .explorer-shell {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1rem;
+      padding: 0.75rem;
+    }
+    .explorer-shell:fullscreen {
+      padding: 0.85rem;
+      background: var(--bg);
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .explorer-shell:fullscreen .explorer-grid {
+      flex: 1;
+    }
+    .explorer-shell:fullscreen .diagram-viewport {
+      height: calc(100vh - 125px);
+    }
+
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 192px minmax(0, 1fr) 280px;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+    .explorer-grid.hide-left {
+      grid-template-columns: minmax(0, 1fr) 280px;
+    }
+    .explorer-grid.hide-right {
+      grid-template-columns: 192px minmax(0, 1fr);
+    }
+    .explorer-grid.hide-left.hide-right {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .explorer-grid.hide-left .pane-left { display: none; }
+    .explorer-grid.hide-right .pane-right { display: none; }
+
+    .pane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      min-width: 0;
+    }
+    .pane-center {
+      display: flex;
+      flex-direction: column;
+      padding: 0.65rem 0.75rem 0.75rem;
+    }
+    .pane-right {
+      max-height: clamp(540px, calc(100vh - 170px), 820px);
+      overflow-y: auto;
     }
     .pane-title {
-      font-size: 0.72rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.69rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--ink-600);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
+    .pane-close-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-600);
+      border-radius: 4px;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .pane-close-btn:hover { border-color: var(--uv-red); color: var(--uv-red); background: var(--uv-red-soft); }
+
     .search-input {
       width: 100%;
-      padding: 0.45rem 0.65rem;
+      padding: 0.38rem 0.55rem;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-family: inherit;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
       color: var(--ink-900);
       background: var(--surface);
     }
-    .comp-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .comp-list { display: flex; flex-direction: column; gap: 0.3rem; }
     .comp-btn {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
       width: 100%;
-      padding: 0.55rem 0.65rem;
+      padding: 0.48rem 0.55rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-900);
-      font-size: 0.81rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
+      line-height: 1.25;
       transition: border-color 0.12s, background 0.12s;
     }
     .comp-btn:hover { background: var(--bg); border-color: var(--ink-600); }
@@ -65,73 +143,162 @@
     .comp-btn svg { flex-shrink: 0; }
     .comp-btn.hidden { display: none; }
 
-    .view-toolbar {
+    /* Barra superior compacta de vistas + controles de zoom y paneles */
+    .center-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.65rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.55rem;
       border-bottom: 1px solid var(--border);
     }
-    .svg-canvas {
+    .view-tabs {
+      display: flex;
+      gap: 0.32rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .view-tabs .filter-btn {
+      font-size: 0.73rem;
+      padding: 0.28rem 0.65rem;
+    }
+    .canvas-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.28rem;
+      flex-wrap: wrap;
+    }
+    .ctrl-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+      margin: 0 0.15rem;
+    }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      height: 30px;
+      padding: 0 0.5rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--ink-900);
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .tool-btn:hover { background: var(--bg); border-color: var(--ink-900); }
+    .tool-btn.active-toggle { background: var(--uv-red-soft); border-color: var(--uv-red); color: var(--uv-red); }
+    .tool-btn.icon-only { padding: 0; width: 30px; justify-content: center; }
+    .zoom-readout {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-700);
+      min-width: 42px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Viewport interactivo que llena el espacio util sin huecos verticales */
+    .diagram-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(435px, calc(100vh - 215px), 740px);
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 0.55rem;
-      min-height: 410px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .diagram-viewport.panning { cursor: grabbing; }
+    .viewport-stage {
+      width: 100%;
+      height: 100%;
+      transform-origin: 0 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .svg-canvas svg, .svg-canvas img {
-      max-width: 100%;
-      height: auto;
+    .viewport-stage svg {
+      width: 100%;
+      height: 100%;
       display: block;
     }
+    .viewport-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .viewport-hint {
+      position: absolute;
+      left: 0.65rem;
+      bottom: 0.55rem;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.7rem;
+      color: var(--ink-600);
+      pointer-events: none;
+    }
+
     /* Nodos y conexiones SVG interactivas */
     .arch-node { cursor: pointer; transition: opacity 0.14s; }
-    .arch-node .node-box { fill: #FFFFFF; stroke: #1A1A1A; stroke-width: 1.6; transition: stroke 0.14s, fill 0.14s, stroke-width 0.14s; }
-    .arch-node:hover .node-box, .arch-node:focus .node-box { stroke: #9B1D1C; stroke-width: 2.2; }
-    .arch-node.selected .node-box { fill: #FAF5F5; stroke: #9B1D1C; stroke-width: 2.6; }
-    .arch-node.dimmed { opacity: 0.42; }
-    .arch-edge { stroke: #626262; stroke-width: 1.6; fill: none; transition: stroke 0.14s, opacity 0.14s; cursor: pointer; }
-    .arch-edge.active-edge { stroke: #9B1D1C; stroke-width: 2.5; }
-    .arch-edge.dimmed { opacity: 0.25; }
+    .arch-node .node-box { fill: #FFFFFF; stroke: #1A1A1A; stroke-width: 1.9; transition: stroke 0.14s, fill 0.14s, stroke-width 0.14s; }
+    .arch-node .node-bar { fill: #1A1A1A; transition: fill 0.14s; }
+    .arch-node:hover .node-box, .arch-node:focus .node-box { stroke: #9B1D1C; stroke-width: 2.6; }
+    .arch-node.selected .node-box { fill: #FAF5F5; stroke: #9B1D1C; stroke-width: 3.2; }
+    .arch-node.selected .node-bar { fill: #9B1D1C; }
+    .arch-node.dimmed { opacity: 0.36; }
+    .arch-edge { stroke: #626262; stroke-width: 2.0; fill: none; transition: stroke 0.14s, opacity 0.14s; cursor: pointer; }
+    .arch-edge.active-edge { stroke: #9B1D1C; stroke-width: 3.1; }
+    .arch-edge.dimmed { opacity: 0.22; }
+    .edge-lbl-bg { fill: #FFFFFF; stroke: #E5E5E5; stroke-width: 1; }
+    .edge-lbl-bg.active-lbl { stroke: #9B1D1C; fill: #FAF5F5; }
+    .edge-lbl-txt { font-family: Inter, 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 700; fill: #454545; }
+    .edge-lbl-txt.active-lbl { fill: #9B1D1C; }
 
-    /* Panel contextual derecho */
-    .ctx-block { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    /* Panel contextual derecho compacto */
+    .ctx-block { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
     .ctx-block:last-child { border-bottom: none; padding-bottom: 0; }
-    .ctx-label { font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-600); margin-bottom: 0.25rem; }
-    .ctx-text { font-size: 0.81rem; color: var(--ink-800); line-height: 1.45; }
-    .jump-list { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.25rem; }
+    .ctx-label { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-600); margin-bottom: 0.2rem; }
+    .ctx-text { font-size: 0.78rem; color: var(--ink-800); line-height: 1.42; }
+    .jump-list { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.2rem; }
     .jump-btn {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.42rem 0.6rem;
+      gap: 0.45rem;
+      padding: 0.38rem 0.52rem;
       border-radius: 5px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-900);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       cursor: pointer;
       text-align: left;
     }
     .jump-btn:hover { border-color: var(--uv-red); color: var(--uv-red); background: var(--uv-red-soft); }
-    .link-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
+    .link-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.22rem; }
     .link-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      padding: 0.22rem 0.55rem;
+      padding: 0.2rem 0.48rem;
       border-radius: 4px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink-900);
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       font-weight: 600;
       text-decoration: none;
     }
@@ -140,6 +307,7 @@
     .link-pill.red:hover { background: var(--uv-red); color: #FFFFFF; }
 
     /* Comparador IA */
+    .ai-wrap { max-width: 1480px; margin: 0 auto; }
     .ai-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -155,13 +323,26 @@
     }
     .ai-box strong { display: block; font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-600); margin-bottom: 0.25rem; }
     .ai-box p { font-size: 0.8rem; color: var(--ink-900); line-height: 1.45; }
+    .static-thumb {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem;
+      cursor: zoom-in;
+    }
+    .static-thumb img { width: 100%; height: auto; display: block; }
 
     @media (max-width: 1120px) {
-      .explorer-grid { grid-template-columns: 1fr; }
-      .ai-grid { grid-template-columns: 1fr; }
+      .explorer-grid, .explorer-grid.hide-left, .explorer-grid.hide-right {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pane-right { max-height: none; }
+      .diagram-viewport { height: 460px; }
+      .ai-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 760px) {
-      .ai-kv { grid-template-columns: 1fr; }
+      .ai-kv { grid-template-columns: minmax(0, 1fr); }
+      .diagram-viewport { height: 360px; }
     }
   </style>
 </head>
@@ -175,8 +356,8 @@
       <div class="top-bar-links">
         <a href="../avance1/index.html">Avance 1</a>
         <a href="../../index.html" class="hist-link">Portal TI2 (Histórico)</a>
-        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud</a>
-        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener" class="inline-ext">Jira Cloud <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener" class="inline-ext">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
       </div>
     </div>
   </div>
@@ -200,215 +381,324 @@
     </div>
   </header>
 
-  <main class="page-container">
-    <!-- EXPLORADOR DE ARQUITECTURA DE 3 ÁREAS -->
-    <section class="section-block" id="arquitectura">
-      <div class="section-head">
+  <main class="page-container wide-explorer">
+    <!-- EXPLORADOR DE ARQUITECTURA DE ANCHO COMPLETO -->
+    <section class="section-block" id="arquitectura" style="margin-bottom:2rem;">
+      <div class="compact-head">
         <div>
           <span class="section-kicker">Explorador interactivo de arquitectura</span>
           <h2 class="section-title">Componentes, contratos y vistas del sistema</h2>
-          <p class="section-sub">Seleccione cualquier componente en el panel lateral o directamente en el diagrama C4 para resaltar sus conexiones y consultar contratos, pruebas, Jira y código.</p>
+          <p class="section-sub">Seleccione un componente en el panel izquierdo o directamente sobre el diagrama C4. Use el zoom, arrastre o el modo sin paneles laterales durante la sustentación.</p>
         </div>
+        <a href="#evaluacion-ia" class="btn btn-secondary" style="font-size:0.78rem;padding:0.42rem 0.85rem;">Ir al comparador RAG / CAG</a>
       </div>
 
-      <div class="explorer-grid">
-        <!-- ÁREA A: NAVEGADOR DE COMPONENTES -->
-        <aside class="pane" aria-label="Navegador de componentes">
-          <div class="pane-title">A. Componentes</div>
-          <input type="search" id="compSearch" class="search-input" placeholder="Buscar componente..." aria-label="Buscar componente" />
-          <div class="comp-list" id="compList" role="tablist" aria-orientation="vertical">
-            <button type="button" class="comp-btn" data-comp="frontend" role="tab">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <span>Frontend React</span>
-            </button>
-            <button type="button" class="comp-btn active" data-comp="flask" role="tab">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-              <span>Core API Flask</span>
-            </button>
-            <button type="button" class="comp-btn" data-comp="engine" role="tab">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
-              <span>Motor IA FastAPI</span>
-            </button>
-            <button type="button" class="comp-btn" data-comp="mariadb" role="tab">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-              <span>MariaDB</span>
-            </button>
-            <button type="button" class="comp-btn" data-comp="chromadb" role="tab">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-              <span>ChromaDB</span>
-            </button>
-            <button type="button" class="comp-btn" data-comp="security" role="tab">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>Seguridad y autenticación</span>
-            </button>
-            <button type="button" class="comp-btn" data-comp="integrations" role="tab">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              <span>Servicios e integraciones</span>
-            </button>
-          </div>
-        </aside>
-
-        <!-- ÁREA B: DIAGRAMA CENTRAL INTERACTIVO -->
-        <section class="pane" aria-label="Diagrama arquitectónico central">
-          <div class="view-toolbar">
-            <div class="filter-bar" id="viewTabs" role="tablist" aria-label="Vistas arquitectónicas">
-              <button type="button" class="filter-btn active" data-view="c4_containers">C4 Contenedores</button>
-              <button type="button" class="filter-btn" data-view="c4_context">C4 Contexto</button>
-              <button type="button" class="filter-btn" data-view="deploy">Despliegue</button>
-              <button type="button" class="filter-btn" data-view="data">Modelo de datos</button>
-              <button type="button" class="filter-btn" data-view="sequence">Secuencia vertical</button>
-              <button type="button" class="filter-btn" data-view="bpmn">BPMN funcional</button>
+      <div class="explorer-shell" id="explorerShell">
+        <div class="explorer-grid" id="explorerGrid">
+          <!-- ÁREA A: NAVEGADOR COMPACTO DE COMPONENTES (192px) -->
+          <aside class="pane pane-left" aria-label="Navegador de componentes">
+            <div class="pane-title">
+              <span>A. Componentes</span>
+              <button type="button" class="pane-close-btn" id="btnCloseLeft" title="Ocultar navegador izquierdo" aria-label="Ocultar navegador izquierdo">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
             </div>
-            <button type="button" class="btn btn-ghost" id="btnExpandDiag">Ampliar</button>
-          </div>
+            <input type="search" id="compSearch" class="search-input" placeholder="Buscar..." aria-label="Buscar componente" />
+            <div class="comp-list" id="compList" role="tablist" aria-orientation="vertical">
+              <button type="button" class="comp-btn" data-comp="frontend" role="tab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span>Frontend React</span>
+              </button>
+              <button type="button" class="comp-btn active" data-comp="flask" role="tab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                <span>Core API Flask</span>
+              </button>
+              <button type="button" class="comp-btn" data-comp="engine" role="tab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+                <span>Motor IA FastAPI</span>
+              </button>
+              <button type="button" class="comp-btn" data-comp="mariadb" role="tab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                <span>MariaDB</span>
+              </button>
+              <button type="button" class="comp-btn" data-comp="chromadb" role="tab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>ChromaDB</span>
+              </button>
+              <button type="button" class="comp-btn" data-comp="security" role="tab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Seguridad y auth</span>
+              </button>
+              <button type="button" class="comp-btn" data-comp="integrations" role="tab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span>Integraciones</span>
+              </button>
+            </div>
+          </aside>
 
-          <!-- Vista interactiva nativa C4 Contenedores -->
-          <div class="svg-canvas" id="interactiveC4">
-            <svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama interactivo C4 Contenedores de SmartAuditorIA">
-              <defs>
-                <marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#626262"/>
-                </marker>
-                <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1D1C"/>
-                </marker>
-              </defs>
-              <rect x="0" y="0" width="820" height="430" fill="#FFFFFF"/>
-              <text x="16" y="24" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#1A1A1A">C4 Nivel 2 — Contenedores Interactivos (clic en cualquier nodo o conexión)</text>
+          <!-- ÁREA B: DIAGRAMA CENTRAL MAXIMIZADO CON ZOOM, PAN Y ENFOQUE -->
+          <section class="pane pane-center" aria-label="Diagrama arquitectónico central">
+            <div class="center-toolbar">
+              <div class="view-tabs" id="viewTabs" role="tablist" aria-label="Vistas arquitectónicas">
+                <button type="button" class="filter-btn active" data-view="c4_containers">C4 Contenedores</button>
+                <button type="button" class="filter-btn" data-view="c4_context">C4 Contexto</button>
+                <button type="button" class="filter-btn" data-view="deploy">Despliegue</button>
+                <button type="button" class="filter-btn" data-view="data">Modelo de datos</button>
+                <button type="button" class="filter-btn" data-view="sequence">Secuencia</button>
+                <button type="button" class="filter-btn" data-view="bpmn">BPMN</button>
+              </div>
 
-              <!-- Conexiones seleccionables -->
-              <path class="arch-edge" data-from="frontend" data-to="flask" d="M 192 145 L 250 145" marker-end="url(#arrN)"/>
-              <text x="221" y="136" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#626262" text-anchor="middle">JWT</text>
+              <div class="canvas-controls" role="toolbar" aria-label="Controles de visualización del diagrama">
+                <button type="button" class="tool-btn icon-only" id="btnZoomOut" title="Alejar (-)" aria-label="Alejar diagrama">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+                <span class="zoom-readout" id="zoomReadout" aria-live="polite">100%</span>
+                <button type="button" class="tool-btn icon-only" id="btnZoomIn" title="Acercar (+)" aria-label="Acercar diagrama">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+                <button type="button" class="tool-btn" id="btnFit" title="Ajustar a pantalla (0)" aria-label="Ajustar diagrama a pantalla">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+                  <span>Ajustar</span>
+                </button>
+                <button type="button" class="tool-btn" id="btnFocusNode" title="Enfocar componente seleccionado" aria-label="Enfocar componente seleccionado">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                  <span>Enfocar</span>
+                </button>
+                <span class="ctrl-sep" aria-hidden="true"></span>
+                <button type="button" class="tool-btn icon-only" id="btnToggleLeft" title="Mostrar u ocultar panel izquierdo" aria-label="Mostrar u ocultar panel izquierdo" aria-pressed="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                </button>
+                <button type="button" class="tool-btn icon-only" id="btnToggleRight" title="Mostrar u ocultar panel derecho" aria-label="Mostrar u ocultar panel derecho" aria-pressed="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                </button>
+                <button type="button" class="tool-btn" id="btnToggleBoth" title="Ocultar o restaurar ambos paneles laterales" aria-label="Ocultar o restaurar ambos paneles laterales">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/></svg>
+                  <span id="lblBothPanels">Solo diagrama</span>
+                </button>
+                <button type="button" class="tool-btn" id="btnFullscreen" title="Pantalla completa" aria-label="Pantalla completa del explorador">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Pantalla completa</span>
+                </button>
+                <button type="button" class="tool-btn icon-only" id="btnExpandDiag" title="Abrir archivo SVG en vista ampliada" aria-label="Abrir vista ampliada">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </button>
+              </div>
+            </div>
 
-              <path class="arch-edge" data-from="flask" data-to="engine" d="M 436 125 L 502 105" marker-end="url(#arrN)"/>
-              <text x="468" y="104" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#626262" text-anchor="middle">X-API-KEY</text>
+            <!-- Viewport unificado con zoom y pan para C4 interactivo y vistas complementarias -->
+            <div class="diagram-viewport" id="diagramViewport" aria-label="Lienzo interactivo de arquitectura">
+              <div class="viewport-stage" id="viewportStage">
+                <!-- C4 Nivel 2 Interactivo: proporciones amplias y tipografía de alta legibilidad -->
+                <svg id="c4Svg" viewBox="0 0 1120 610" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama interactivo C4 Contenedores de SmartAuditorIA">
+                  <defs>
+                    <marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#626262"/>
+                    </marker>
+                    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1D1C"/>
+                    </marker>
+                  </defs>
 
-              <path class="arch-edge" data-from="flask" data-to="mariadb" d="M 436 175 L 502 225" marker-end="url(#arrN)"/>
-              <text x="468" y="218" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#626262" text-anchor="middle">SQL / ORM</text>
+                  <rect x="0" y="0" width="1120" height="610" fill="#FFFFFF"/>
 
-              <path class="arch-edge" data-from="engine" data-to="chromadb" d="M 664 105 L 700 105" marker-end="url(#arrN)"/>
-              <path class="arch-edge" data-from="security" data-to="flask" d="M 343 298 L 343 216" stroke-dasharray="4,3" marker-end="url(#arrN)"/>
-              <path class="arch-edge" data-from="security" data-to="frontend" d="M 248 338 L 106 338 L 106 216" stroke-dasharray="4,3" marker-end="url(#arrN)"/>
-              <path class="arch-edge" data-from="integrations" data-to="flask" d="M 556 338 L 410 338 L 410 216" stroke-dasharray="4,3" marker-end="url(#arrN)"/>
-              <path class="arch-edge" data-from="integrations" data-to="engine" d="M 684 298 L 684 166" stroke-dasharray="4,3" marker-end="url(#arrN)"/>
+                  <!-- Encabezado técnico del lienzo -->
+                  <text x="20" y="28" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#1A1A1A">C4 Nivel 2 — Contenedores Interactivos de SmartAuditorIA V4.0</text>
+                  <text x="1100" y="28" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#626262" text-anchor="end">Clic en cualquier nodo o conexión para inspeccionar</text>
 
-              <!-- Nodo: Frontend React -->
-              <g class="arch-node" data-node="frontend" tabindex="0" role="button" aria-label="Seleccionar Frontend React">
-                <rect class="node-box" x="18" y="76" width="174" height="140" rx="8"/>
-                <text x="30" y="100" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#1A1A1A">Frontend React</text>
-                <text x="30" y="116" font-family="Inter,sans-serif" font-size="9.5" fill="#626262">React 19.1 · TS 5.8 · Vite 7</text>
-                <text x="30" y="138" font-family="Inter,sans-serif" font-size="9.5" fill="#454545">AuthContext + IdleModal</text>
-                <text x="30" y="154" font-family="Inter,sans-serif" font-size="9.5" fill="#454545">Dashboard (allSettled)</text>
-                <text x="30" y="170" font-family="Inter,sans-serif" font-size="9.5" fill="#454545">Wizard + ErrorBoundary</text>
-                <text x="30" y="196" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#9B1D1C">49 tests Vitest locales</text>
-              </g>
+                  <!-- CONEXIONES INTERACTIVAS -->
+                  <!-- Frontend -> Flask -->
+                  <path class="arch-edge" data-from="frontend" data-to="flask" d="M 278 165 L 352 165" marker-end="url(#arrN)"/>
+                  <g class="edge-lbl-group" data-from="frontend" data-to="flask">
+                    <rect class="edge-lbl-bg" x="289" y="138" width="52" height="20" rx="4"/>
+                    <text class="edge-lbl-txt" x="315" y="152" text-anchor="middle">JWT</text>
+                  </g>
 
-              <!-- Nodo: Core API Flask -->
-              <g class="arch-node selected" data-node="flask" tabindex="0" role="button" aria-label="Seleccionar Core API Flask">
-                <rect class="node-box" x="250" y="76" width="186" height="140" rx="8"/>
-                <text x="262" y="100" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#1A1A1A">Core API Flask (:5000)</text>
-                <text x="262" y="116" font-family="Inter,sans-serif" font-size="9.5" fill="#626262">Python 3.12 · SQLAlchemy 2</text>
-                <text x="262" y="138" font-family="Inter,sans-serif" font-size="9.5" fill="#454545">RBAC 401/403 + Sesiones</text>
-                <text x="262" y="154" font-family="Inter,sans-serif" font-size="9.5" fill="#454545">ETL .xlsm 27 cols sin macros</text>
-                <text x="262" y="170" font-family="Inter,sans-serif" font-size="9.5" fill="#454545">RAGClientV2 + Fallback</text>
-                <text x="262" y="196" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#9B1D1C">51 tests Pytest locales</text>
-              </g>
+                  <!-- Flask -> Engine -->
+                  <path class="arch-edge" data-from="flask" data-to="engine" d="M 622 135 L 700 135" marker-end="url(#arrN)"/>
+                  <g class="edge-lbl-group" data-from="flask" data-to="engine">
+                    <rect class="edge-lbl-bg" x="625" y="106" width="72" height="20" rx="4"/>
+                    <text class="edge-lbl-txt" x="661" y="120" text-anchor="middle">X-API-KEY</text>
+                  </g>
 
-              <!-- Nodo: Motor IA FastAPI -->
-              <g class="arch-node" data-node="engine" tabindex="0" role="button" aria-label="Seleccionar Motor IA FastAPI">
-                <rect class="node-box" x="502" y="48" width="162" height="118" rx="8"/>
-                <text x="514" y="70" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" fill="#1A1A1A">Motor IA (:8001)</text>
-                <text x="514" y="85" font-family="Inter,sans-serif" font-size="9.5" fill="#626262">FastAPI · Pydantic v2</text>
-                <text x="514" y="105" font-family="Inter,sans-serif" font-size="9.5" fill="#454545">CAG 93 controles ISO</text>
-                <text x="514" y="120" font-family="Inter,sans-serif" font-size="9.5" fill="#454545">RAGPipeline blindado</text>
-                <text x="514" y="144" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#9B1D1C">35 tests Pytest locales</text>
-              </g>
+                  <!-- Engine -> ChromaDB -->
+                  <path class="arch-edge" data-from="engine" data-to="chromadb" d="M 910 135 L 964 135" marker-end="url(#arrN)"/>
+                  <g class="edge-lbl-group" data-from="engine" data-to="chromadb">
+                    <rect class="edge-lbl-bg" x="914" y="106" width="46" height="20" rx="4"/>
+                    <text class="edge-lbl-txt" x="937" y="120" text-anchor="middle">Top-K</text>
+                  </g>
 
-              <!-- Nodo: ChromaDB -->
-              <g class="arch-node" data-node="chromadb" tabindex="0" role="button" aria-label="Seleccionar ChromaDB">
-                <rect class="node-box" x="700" y="48" width="104" height="118" rx="8"/>
-                <text x="710" y="72" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#1A1A1A">ChromaDB</text>
-                <text x="710" y="88" font-family="Inter,sans-serif" font-size="9" fill="#626262">v0.5.3</text>
-                <text x="710" y="108" font-family="Inter,sans-serif" font-size="9" fill="#454545">85 chunks</text>
-                <text x="710" y="123" font-family="Inter,sans-serif" font-size="9" fill="#454545">36/93 ISO</text>
-                <text x="710" y="144" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="#626262">38,71 %</text>
-              </g>
+                  <!-- Flask -> MariaDB -->
+                  <path class="arch-edge" data-from="flask" data-to="mariadb" d="M 622 215 L 664 215 L 664 316 L 700 316" marker-end="url(#arrN)"/>
+                  <g class="edge-lbl-group" data-from="flask" data-to="mariadb">
+                    <rect class="edge-lbl-bg" x="625" y="255" width="76" height="20" rx="4"/>
+                    <text class="edge-lbl-txt" x="663" y="269" text-anchor="middle">SQL / ORM</text>
+                  </g>
 
-              <!-- Nodo: MariaDB -->
-              <g class="arch-node" data-node="mariadb" tabindex="0" role="button" aria-label="Seleccionar MariaDB">
-                <rect class="node-box" x="502" y="188" width="302" height="84" rx="8"/>
-                <text x="516" y="212" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" fill="#1A1A1A">MariaDB 10.11 (:3306) / SQLite Tests</text>
-                <text x="516" y="230" font-family="Inter,sans-serif" font-size="9.5" fill="#626262">17 tablas SQLAlchemy: activos (44 cols), evaluacion_riesgo_activo</text>
-                <text x="516" y="246" font-family="Inter,sans-serif" font-size="9.5" fill="#626262">(10 FKs), sesiones_usuario, auditorias, controles_seguridad</text>
-              </g>
+                  <!-- Seguridad -> Flask -->
+                  <path class="arch-edge" data-from="security" data-to="flask" d="M 487 424 L 487 272" stroke-dasharray="5,4" marker-end="url(#arrN)"/>
+                  <g class="edge-lbl-group" data-from="security" data-to="flask">
+                    <rect class="edge-lbl-bg" x="441" y="336" width="92" height="20" rx="4"/>
+                    <text class="edge-lbl-txt" x="487" y="350" text-anchor="middle">401 / 403 RBAC</text>
+                  </g>
 
-              <!-- Nodo transversal: Seguridad -->
-              <g class="arch-node" data-node="security" tabindex="0" role="button" aria-label="Seleccionar Seguridad y autenticación">
-                <rect class="node-box" x="248" y="298" width="224" height="76" rx="8" stroke-dasharray="5,3"/>
-                <text x="260" y="322" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#1A1A1A">Seguridad y Autenticación</text>
-                <text x="260" y="340" font-family="Inter,sans-serif" font-size="9.2" fill="#626262">JWT HS256 + Revocación BD · RBAC 3 roles</text>
-                <text x="260" y="355" font-family="Inter,sans-serif" font-size="9.2" fill="#626262">X-API-KEY · PromptSanitizer · Evidence Lock</text>
-              </g>
+                  <!-- Seguridad -> Frontend -->
+                  <path class="arch-edge" data-from="security" data-to="frontend" d="M 326 485 L 148 485 L 148 272" stroke-dasharray="5,4" marker-end="url(#arrN)"/>
+                  <g class="edge-lbl-group" data-from="security" data-to="frontend">
+                    <rect class="edge-lbl-bg" x="90" y="336" width="116" height="20" rx="4"/>
+                    <text class="edge-lbl-txt" x="148" y="350" text-anchor="middle">Idle 14+1 min</text>
+                  </g>
 
-              <!-- Nodo transversal: Servicios e integraciones -->
-              <g class="arch-node" data-node="integrations" tabindex="0" role="button" aria-label="Seleccionar Servicios e integraciones">
-                <rect class="node-box" x="502" y="298" width="302" height="76" rx="8" stroke-dasharray="5,3"/>
-                <text x="514" y="322" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#1A1A1A">Servicios e Integraciones</text>
-                <text x="514" y="340" font-family="Inter,sans-serif" font-size="9.2" fill="#626262">Plantilla Cauca .xlsm (27 cabeceras) · Fallback :19999</text>
-                <text x="514" y="355" font-family="Inter,sans-serif" font-size="9.2" fill="#626262">Docker Compose (5 servicios) · Gemini opcional (inactivo)</text>
-              </g>
+                  <!-- Integraciones -> Flask (borde superior limpio, sin cruzar Seguridad) -->
+                  <path class="arch-edge" data-from="integrations" data-to="flask" d="M 700 448 L 682 448 L 682 396 L 574 396 L 574 272" stroke-dasharray="5,4" marker-end="url(#arrN)"/>
+                  <g class="edge-lbl-group" data-from="integrations" data-to="flask">
+                    <rect class="edge-lbl-bg" x="530" y="346" width="88" height="20" rx="4"/>
+                    <text class="edge-lbl-txt" x="574" y="360" text-anchor="middle">ETL / Fallback</text>
+                  </g>
 
-              <rect x="18" y="392" width="786" height="26" rx="5" fill="#F7F7F7" stroke="#E5E5E5"/>
-              <text x="411" y="409" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#454545" text-anchor="middle">Integración vertical verificada el 15/12/2026: Flask -> FastAPI :18001 (18,37 ms) -> BD (4,93 ms) + Fallback controlado (:19999)</text>
-            </svg>
-          </div>
+                  <!-- Integraciones -> Engine -->
+                  <path class="arch-edge" data-from="integrations" data-to="engine" d="M 1052 424 L 1052 385 L 882 385 L 882 224" stroke-dasharray="5,4" marker-end="url(#arrN)"/>
 
-          <!-- Vista de diagramas complementarios (C4 Contexto, Despliegue, DER, Secuencia, BPMN) -->
-          <div class="svg-canvas" id="staticDiagramView" style="display:none;cursor:zoom-in;">
-            <img id="staticDiagramImg" src="" alt="Diagrama técnico seleccionado" />
-          </div>
-        </section>
+                  <!-- NODO: Frontend React -->
+                  <g class="arch-node" data-node="frontend" data-cx="148" data-cy="165" tabindex="0" role="button" aria-label="Seleccionar Frontend React">
+                    <rect class="node-box" x="20" y="58" width="258" height="214" rx="10"/>
+                    <rect class="node-bar" x="20" y="58" width="258" height="8" rx="3"/>
+                    <text x="36" y="94" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#1A1A1A">Frontend React</text>
+                    <text x="36" y="116" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" font-weight="600" fill="#626262">React 19.1 · TypeScript 5.8 · Vite 7</text>
+                    <line x1="36" y1="128" x2="262" y2="128" stroke="#E5E5E5" stroke-width="1"/>
+                    <text x="36" y="152" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">AuthContext + IdleTimeoutModal</text>
+                    <text x="36" y="176" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">Dashboard resiliente (allSettled)</text>
+                    <text x="36" y="200" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">Wizard 8 pasos + ErrorBoundary</text>
+                    <text x="36" y="224" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">Matriz DAFP V7 5x5 compartida</text>
+                    <text x="36" y="254" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#9B1D1C">49 tests Vitest locales aprobados</text>
+                  </g>
 
-        <!-- ÁREA C: PANEL CONTEXTUAL DINÁMICO -->
-        <aside class="pane" aria-label="Panel contextual del componente" aria-live="polite">
-          <div class="pane-title">C. Detalle contextual</div>
-          <h3 id="ctxName" style="font-size:1.08rem;font-weight:800;color:var(--ink-900);margin-bottom:0.15rem;">Core API Flask</h3>
-          <div id="ctxShort" style="font-size:0.74rem;color:var(--uv-red);font-weight:700;margin-bottom:0.5rem;">Backend API :5000</div>
+                  <!-- NODO: Core API Flask -->
+                  <g class="arch-node selected" data-node="flask" data-cx="487" data-cy="165" tabindex="0" role="button" aria-label="Seleccionar Core API Flask">
+                    <rect class="node-box" x="352" y="58" width="270" height="214" rx="10"/>
+                    <rect class="node-bar" x="352" y="58" width="270" height="8" rx="3"/>
+                    <text x="368" y="94" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#1A1A1A">Core API Flask (:5000)</text>
+                    <text x="368" y="116" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" font-weight="600" fill="#626262">Python 3.12 · Flask 3 · SQLAlchemy 2</text>
+                    <line x1="368" y1="128" x2="606" y2="128" stroke="#E5E5E5" stroke-width="1"/>
+                    <text x="368" y="152" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">JWT HS256 + Revocación BD (401)</text>
+                    <text x="368" y="176" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">ETL .xlsm 27 cabeceras sin macros</text>
+                    <text x="368" y="200" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">Auditorías REST + RBAC (403)</text>
+                    <text x="368" y="224" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">RAGClientV2 con Fallback seguro</text>
+                    <text x="368" y="254" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#9B1D1C">51 tests Pytest locales aprobados</text>
+                  </g>
 
-          <div class="ctx-block">
-            <div class="ctx-label">Función principal</div>
-            <p class="ctx-text" id="ctxRole"></p>
-          </div>
-          <div class="ctx-block">
-            <div class="ctx-label">Tecnologías verificadas</div>
-            <p class="ctx-text" id="ctxTech"></p>
-          </div>
-          <div class="ctx-block">
-            <div class="ctx-label">Relaciones y contratos (1 clic para saltar)</div>
-            <div class="jump-list" id="ctxContracts"></div>
-          </div>
-          <div class="ctx-block">
-            <div class="ctx-label">Seguridad</div>
-            <p class="ctx-text" id="ctxSec"></p>
-          </div>
-          <div class="ctx-block">
-            <div class="ctx-label">Pruebas relacionadas</div>
-            <p class="ctx-text" id="ctxTests"></p>
-          </div>
-          <div class="ctx-block">
-            <div class="ctx-label">Historias Jira</div>
-            <div class="link-pills" id="ctxJira"></div>
-          </div>
-          <div class="ctx-block">
-            <div class="ctx-label">Código GitHub y evidencia</div>
-            <div class="link-pills" id="ctxCode"></div>
-          </div>
-        </aside>
+                  <!-- NODO: Motor IA FastAPI -->
+                  <g class="arch-node" data-node="engine" data-cx="805" data-cy="141" tabindex="0" role="button" aria-label="Seleccionar Motor IA FastAPI">
+                    <rect class="node-box" x="700" y="58" width="210" height="166" rx="10"/>
+                    <rect class="node-bar" x="700" y="58" width="210" height="8" rx="3"/>
+                    <text x="714" y="92" font-family="Inter,Segoe UI,sans-serif" font-size="15.5" font-weight="800" fill="#1A1A1A">Motor IA (:8001)</text>
+                    <text x="714" y="112" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#626262">FastAPI · Pydantic v2</text>
+                    <line x1="714" y1="124" x2="896" y2="124" stroke="#E5E5E5" stroke-width="1"/>
+                    <text x="714" y="146" font-family="Inter,Segoe UI,sans-serif" font-size="12.2" fill="#2E2E2E">CAG local 93 controles ISO</text>
+                    <text x="714" y="168" font-family="Inter,Segoe UI,sans-serif" font-size="12.2" fill="#2E2E2E">RAGPipeline blindado</text>
+                    <text x="714" y="190" font-family="Inter,Segoe UI,sans-serif" font-size="12.2" fill="#2E2E2E">Contrato trd / ley_1712</text>
+                    <text x="714" y="212" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#9B1D1C">35 tests Pytest locales</text>
+                  </g>
+
+                  <!-- NODO: ChromaDB -->
+                  <g class="arch-node" data-node="chromadb" data-cx="1032" data-cy="141" tabindex="0" role="button" aria-label="Seleccionar ChromaDB">
+                    <rect class="node-box" x="964" y="58" width="136" height="166" rx="10"/>
+                    <rect class="node-bar" x="964" y="58" width="136" height="8" rx="3"/>
+                    <text x="976" y="92" font-family="Inter,Segoe UI,sans-serif" font-size="14.5" font-weight="800" fill="#1A1A1A">ChromaDB</text>
+                    <text x="976" y="112" font-family="Inter,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="#626262">Vector Store 0.5.3</text>
+                    <line x1="976" y1="124" x2="1088" y2="124" stroke="#E5E5E5" stroke-width="1"/>
+                    <text x="976" y="146" font-family="Inter,Segoe UI,sans-serif" font-size="11.8" fill="#2E2E2E">85 chunks ISO</text>
+                    <text x="976" y="168" font-family="Inter,Segoe UI,sans-serif" font-size="11.8" fill="#2E2E2E">36 / 93 controles</text>
+                    <text x="976" y="190" font-family="Inter,Segoe UI,sans-serif" font-size="11.8" font-weight="700" fill="#626262">Cobertura 38,71 %</text>
+                    <text x="976" y="212" font-family="Inter,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#9B1D1C">SCRUM-46</text>
+                  </g>
+
+                  <!-- NODO: MariaDB -->
+                  <g class="arch-node" data-node="mariadb" data-cx="900" data-cy="316" tabindex="0" role="button" aria-label="Seleccionar MariaDB">
+                    <rect class="node-box" x="700" y="256" width="400" height="114" rx="10"/>
+                    <rect class="node-bar" x="700" y="256" width="400" height="8" rx="3"/>
+                    <text x="716" y="290" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#1A1A1A">MariaDB 10.11 (:3306) / SQLite Tests</text>
+                    <text x="716" y="314" font-family="Inter,Segoe UI,sans-serif" font-size="11.8" fill="#2E2E2E">17 tablas SQLAlchemy: activos (44 cols), evaluacion_riesgo_activo</text>
+                    <text x="716" y="336" font-family="Inter,Segoe UI,sans-serif" font-size="11.8" fill="#2E2E2E">(10 FKs), sesiones_usuario, auditorias y controles_seguridad</text>
+                    <text x="716" y="358" font-family="Inter,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#626262">Migraciones SQL 003/004 · Producción VPS congelada (TI2)</text>
+                  </g>
+
+                  <!-- NODO TRANSVERSAL: Seguridad y Autenticación -->
+                  <g class="arch-node" data-node="security" data-cx="496" data-cy="484" tabindex="0" role="button" aria-label="Seleccionar Seguridad y autenticación">
+                    <rect class="node-box" x="326" y="424" width="340" height="116" rx="10" stroke-dasharray="6,4"/>
+                    <text x="342" y="454" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#1A1A1A">Seguridad y Autenticación</text>
+                    <text x="342" y="478" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">JWT HS256 + Revocación BD · RBAC 3 roles</text>
+                    <text x="342" y="500" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">X-API-KEY · PromptSanitizer · Evidence Lock</text>
+                    <text x="342" y="524" font-family="Inter,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#9B1D1C">SCRUM-52 · SCRUM-55 · SCRUM-59 · SCRUM-60</text>
+                  </g>
+
+                  <!-- NODO TRANSVERSAL: Servicios e Integraciones -->
+                  <g class="arch-node" data-node="integrations" data-cx="900" data-cy="484" tabindex="0" role="button" aria-label="Seleccionar Servicios e integraciones">
+                    <rect class="node-box" x="700" y="424" width="400" height="116" rx="10" stroke-dasharray="6,4"/>
+                    <text x="716" y="454" font-family="Inter,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#1A1A1A">Servicios e Integraciones</text>
+                    <text x="716" y="478" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">Plantilla Cauca .xlsm (27 cabeceras) · Fallback :19999</text>
+                    <text x="716" y="500" font-family="Inter,Segoe UI,sans-serif" font-size="12.5" fill="#2E2E2E">Docker Compose (5 servicios) · Gemini opcional (inactivo)</text>
+                    <text x="716" y="524" font-family="Inter,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#626262">CI remota y GLPI pendientes en SCRUM-48</text>
+                  </g>
+
+                  <!-- Barra de resumen de integración verificada -->
+                  <rect x="20" y="558" width="1080" height="36" rx="6" fill="#F7F7F7" stroke="#E5E5E5"/>
+                  <text x="560" y="581" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">Integración vertical verificada (15/12/2026): Flask a FastAPI :18001 (18,37 ms) a BD (4,93 ms) + Fallback controlado (:19999)</text>
+                </svg>
+
+                <!-- Imagen para vistas complementarias (C4 Contexto, Despliegue, DER, Secuencia, BPMN) -->
+                <img id="staticDiagramImg" src="" alt="Diagrama técnico seleccionado" style="display:none;" />
+              </div>
+
+              <div class="viewport-hint" id="viewportHint">Rueda del ratón: zoom · Arrastrar: desplazar · Clic en nodo: inspeccionar</div>
+            </div>
+          </section>
+
+          <!-- ÁREA C: PANEL CONTEXTUAL DINÁMICO CONTRAÍBLE (280px) -->
+          <aside class="pane pane-right" aria-label="Panel contextual del componente" aria-live="polite">
+            <div class="pane-title">
+              <span>C. Detalle contextual</span>
+              <button type="button" class="pane-close-btn" id="btnCloseRight" title="Ocultar panel derecho" aria-label="Ocultar panel derecho">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <h3 id="ctxName" style="font-size:1.02rem;font-weight:800;color:var(--ink-900);margin-bottom:0.12rem;">Core API Flask</h3>
+            <div id="ctxShort" style="font-size:0.73rem;color:var(--uv-red);font-weight:700;margin-bottom:0.45rem;">Backend API :5000</div>
+
+            <div class="ctx-block">
+              <div class="ctx-label">Función principal</div>
+              <p class="ctx-text" id="ctxRole"></p>
+            </div>
+            <div class="ctx-block">
+              <div class="ctx-label">Tecnologías verificadas</div>
+              <p class="ctx-text" id="ctxTech"></p>
+            </div>
+            <div class="ctx-block">
+              <div class="ctx-label">Relaciones y contratos (1 clic)</div>
+              <div class="jump-list" id="ctxContracts"></div>
+            </div>
+            <div class="ctx-block">
+              <div class="ctx-label">Seguridad</div>
+              <p class="ctx-text" id="ctxSec"></p>
+            </div>
+            <div class="ctx-block">
+              <div class="ctx-label">Pruebas relacionadas</div>
+              <p class="ctx-text" id="ctxTests"></p>
+            </div>
+            <div class="ctx-block">
+              <div class="ctx-label">Historias Jira</div>
+              <div class="link-pills" id="ctxJira"></div>
+            </div>
+            <div class="ctx-block">
+              <div class="ctx-label">Código GitHub y evidencia</div>
+              <div class="link-pills" id="ctxCode"></div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- SECCIÓN 2: COMPARADOR INTEGRADO DE INTELIGENCIA ARTIFICIAL -->
-    <section class="section-block" id="evaluacion-ia">
+    <section class="section-block ai-wrap" id="evaluacion-ia">
       <div class="section-head">
         <div>
           <span class="section-kicker">Inteligencia artificial integrada</span>
@@ -442,14 +732,14 @@
           </div>
 
           <div style="display:flex;flex-direction:column;gap:0.75rem;">
-            <div class="svg-canvas" style="min-height:auto;cursor:zoom-in;" role="button" tabindex="0"
+            <div class="static-thumb" role="button" tabindex="0"
                  data-lightbox-src="diagramas/benchmark_rag_cag_chart.svg"
                  data-lightbox-title="Benchmark experimental RAG vs. CAG autónomo local (n = 10)"
                  data-lightbox-meta="15/12/2026 · evidencias/benchmark_rag_cag_2026_12_15.json"
                  data-lightbox-url="https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/benchmark_rag_cag_2026_12_15.json">
               <img src="diagramas/benchmark_rag_cag_chart.svg" alt="Benchmark comparativo RAG vs CAG" />
             </div>
-            <div class="svg-canvas" style="min-height:auto;cursor:zoom-in;" role="button" tabindex="0"
+            <div class="static-thumb" role="button" tabindex="0"
                  data-lightbox-src="diagramas/arquitectura_ia_rag_cag.svg"
                  data-lightbox-title="Arquitectura híbrida del Motor IA (CAG, Determinístico y RAG)"
                  data-lightbox-meta="15/12/2026 · smartauditoria_engine"
@@ -471,6 +761,8 @@
 
   <script src="assets/portal.js"></script>
   <script>
+  (function() {
+    'use strict';
     var COMPS = {"frontend": {"name": "Frontend React", "short": "SPA React 19.1", "role": "Interfaz web modular para inventario de activos, Dashboard resiliente, Wizard de riesgos de 8 pasos, auditorías y reportes.", "tech": "React 19.1.1, TypeScript 5.8.3, Vite 7.1.2, Material UI 7.3.2, TanStack Query 5.87, Recharts 3.2.1, Axios 1.11.", "contracts": [{"target": "flask", "label": "Core API Flask", "proto": "HTTPS REST JSON + Bearer JWT (/api/*)"}, {"target": "security", "label": "Seguridad y autenticación", "proto": "IdleTimeoutModal 14+1 min + BroadcastChannel"}], "security": "Protección de rutas, aviso de inactividad de 60 s, sincronización de cierre entre pestañas, aislamiento de fallos con RouteErrorBoundary y guardián UTF-8.", "tests": "49 pruebas Vitest aprobadas en 8 suites (auth_idle, utf8_orthography, RouteErrorBoundary, dashboard_resilience, risk_matrix_dafp) + build Vite limpio (0 errores).", "jira": ["SCRUM-52", "SCRUM-53", "SCRUM-54", "SCRUM-56", "SCRUM-57", "SCRUM-61"], "code": [{"label": "Dashboard.tsx (commit 63d1816)", "url": "https://github.com/lejabamo/smartauditoria_frontend/commit/63d1816"}, {"label": "riskMatrixDafp.ts (commit f12efb1)", "url": "https://github.com/lejabamo/smartauditoria_frontend/commit/f12efb1"}, {"label": "RouteErrorBoundary (commit b1e84b2)", "url": "https://github.com/lejabamo/smartauditoria_frontend/commit/b1e84b2"}], "evidence": {"label": "Arquitectura y Contratos (GitHub)", "url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md"}}, "flask": {"name": "Core API Flask", "short": "Backend API :5000", "role": "Orquestador transaccional REST: gestión de activos, parser ETL institucional (.xlsm), evaluación de riesgos, auditorías RBAC y cliente hacia el Motor IA.", "tech": "Python 3.12, Flask 3.0.0, SQLAlchemy 2.0.44, PyJWT 2.8.0, bcrypt 4.0.1, openpyxl 3.1.5, Marshmallow 3.20, Gunicorn 21.2.", "contracts": [{"target": "mariadb", "label": "MariaDB", "proto": "SQLAlchemy ORM / SQL transaccional (:3306)"}, {"target": "engine", "label": "Motor IA FastAPI", "proto": "HTTP JSON + X-API-KEY (RAGClientV2 con fallback)"}, {"target": "frontend", "label": "Frontend React", "proto": "API REST /api/activos, /evaluacion-riesgos, /auditorias, /copilot"}], "security": "Decoradores @require_auth (verifica sesiones_usuario en BD, 401 SESSION_REVOKED), @admin_required, @operator_required, @consultant_required (403 RBAC) y límite 50 MB sin macros en ETL.", "tests": "51 pruebas Pytest aprobadas: test_auth_session_revocation, test_bulk_upload_xlsm_cauca (500 filas), test_auditorias_crud_rbac_api y test_vertical_service_integration.", "jira": ["SCRUM-52", "SCRUM-55", "SCRUM-58", "SCRUM-59", "SCRUM-60"], "code": [{"label": "bulk_activos_service.py (833c7fd)", "url": "https://github.com/lejabamo/smartauditoria_backend/commit/833c7fd"}, {"label": "routes/auditorias.py (b948e0d)", "url": "https://github.com/lejabamo/smartauditoria_backend/commit/b948e0d"}, {"label": "test_vertical_service_integration.py", "url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/smartauditoria_backend/tests/integration/test_vertical_service_integration.py"}], "evidence": {"label": "Evidencia integración vertical JSON", "url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/vertical_integration_2026_12_15.json"}}, "engine": {"name": "Motor IA FastAPI", "short": "Engine IA :8001", "role": "Microservicio de asistencia normativa ISO/IEC 27002:2022 y DAFP V7 mediante arquitectura híbrida CAG, motor autónomo determinístico y pipeline RAG blindado.", "tech": "Python 3.12, FastAPI >=0.110, Uvicorn, Pydantic v2, ChromaDB 0.5.3, Sentence-Transformers, catálogo estructurado de 93 controles ISO.", "contracts": [{"target": "flask", "label": "Core API Flask", "proto": "POST /api/v1/copilot/evaluate-risk y /suggest-controls (X-API-KEY)"}, {"target": "chromadb", "label": "ChromaDB", "proto": "Búsqueda coseno Top-K sobre colección langchain"}, {"target": "integrations", "label": "Servicios e integraciones", "proto": "Gemini 2.0 Flash opcional (no activo en pruebas locales)"}], "security": "Middleware security_barrier (403 sin X-API-KEY), PromptSanitizer (9 patrones contra Prompt Injection -> ATACADO), Evidence Lock, Validator anti-alucinación y contenedor no-root (UID 1000).", "tests": "35 pruebas Pytest Engine aprobadas + verificación viva en puerto :18001 (18,37 ms) tras corregir contrato trd/ley_1712 en commit 1d4546c.", "jira": ["SCRUM-60", "SCRUM-46", "SCRUM-47"], "code": [{"label": "gemini_cag_service.py (1d4546c)", "url": "https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c"}, {"label": "rag_pipeline.py", "url": "https://github.com/lejabamo/smartauditoria_engine/blob/feature/ti3-avance2-integracion/smartauditoria_engine/app/core/pipeline/rag_pipeline.py"}, {"label": "sanitizer.py y validator.py", "url": "https://github.com/lejabamo/smartauditoria_engine/tree/feature/ti3-avance2-integracion/smartauditoria_engine/app/core/pipeline"}], "evidence": {"label": "Evaluación empírica RAG/CAG (MD)", "url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/EVALUACION_RAG_CAG_AVANCE2.md"}}, "mariadb": {"name": "MariaDB", "short": "BD Relacional :3306", "role": "Persistencia transaccional de identidad/sesiones, inventario de activos (44 columnas), riesgos, catálogos normativos, evaluaciones inherente/residual y auditorías.", "tech": "MariaDB 10.11 (Docker/Producción), SQLite en memoria (suites Pytest), 17 modelos SQLAlchemy en app/models.py y migraciones SQL 003 y 004.", "contracts": [{"target": "flask", "label": "Core API Flask", "proto": "Consultas ORM y transacciones commit/rollback"}, {"target": "security", "label": "Seguridad y autenticación", "proto": "Tablas roles_auth, usuarios_auth y sesiones_usuario"}], "security": "Integridad referencial mediante llaves foráneas (10 FKs en evaluacion_riesgo_activo), contraseñas hasheadas con bcrypt y revocación persistente de sesiones. Brecha abierta: unificar nivelesprobabilidad vs niveles_probabilidad vía Alembic.", "tests": "Validado en 51 pruebas backend con BD sintética aislada (500 activos ETL, evaluacion_riesgo_activo y auditorias). Producción congelada sin cambios.", "jira": ["SCRUM-52", "SCRUM-55", "SCRUM-58", "SCRUM-59", "SCRUM-60"], "code": [{"label": "app/models.py (17 modelos)", "url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/smartauditoria_backend/app/models.py"}, {"label": "Migraciones SQL 003 y 004", "url": "https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion/smartauditoria_backend/migrations"}], "evidence": {"label": "Modelo Entidad-Relación (17 tablas)", "url": "diagramas/modelo_entidad_relacion.svg"}}, "chromadb": {"name": "ChromaDB", "short": "Vector Store :8000", "role": "Almacén vectorial persistente para recuperación semántica de fragmentos normativos ISO dentro del pipeline RAG blindado.", "tech": "ChromaDB 0.5.3 (chroma.sqlite3), colección activa langchain con 85 chunks indexados desde ISO_27001_2022_Espa_.pdf y embeddings all-MiniLM-L6-v2.", "contracts": [{"target": "engine", "label": "Motor IA FastAPI", "proto": "HybridRetriever consulta distancia coseno Top-K"}], "security": "Operación local offline sin transmisión de datos institucionales a terceros; respaldo de Evidence Lock ante colección vacía o baja similitud (OOD = 0,3111 < 0,75).", "tests": "Auditoría empírica del 15/12/2026: 36/93 controles recuperables (38,71 %), Precision@3 = 0,1667, p50 = 40,27 ms, p95 = 340,02 ms. Brecha documentada en SCRUM-46.", "jira": ["SCRUM-46", "SCRUM-47"], "code": [{"label": "chroma_adapter.py", "url": "https://github.com/lejabamo/smartauditoria_engine/blob/feature/ti3-avance2-integracion/smartauditoria_engine/app/core/vector_store/chroma_adapter.py"}], "evidence": {"label": "Benchmark JSON crudo (15/12/2026)", "url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/benchmark_rag_cag_2026_12_15.json"}}, "security": {"name": "Seguridad y autenticación", "short": "JWT + RBAC + Blue Team", "role": "Capa transversal de control de acceso, ciclo de vida de sesiones, sanitización de archivos y defensa frente a ataques sobre el componente de IA.", "tech": "JWT HS256, tabla sesiones_usuario, RBAC 3 roles (ADMIN, OPERADOR, CONSULTOR), X-API-KEY servicio-a-servicio, openpyxl read_only (sin macros), PromptSanitizer y Validator.", "contracts": [{"target": "frontend", "label": "Frontend React", "proto": "IdleTimeoutModal 14+1 min y cierre sincronizado multipestaña"}, {"target": "flask", "label": "Core API Flask", "proto": "401 SESSION_REVOKED y 403 RBAC en rutas protegidas"}, {"target": "engine", "label": "Motor IA FastAPI", "proto": "403 sin X-API-KEY y estado ATACADO ante Prompt Injection"}], "security": "Controles verificados con pruebas negativas explícitas (revocación post-logout, Consultor bloqueado en PUT auditoría, archivo corrupto 400, >50 MB 413, Prompt Injection bloqueado).", "tests": "test_auth_session_revocation.py, auth_idle.test.tsx, test_auditorias_crud_rbac_api.py, test_sanitizer.py y casos borde del benchmark 15/12.", "jira": ["SCRUM-52", "SCRUM-55", "SCRUM-59", "SCRUM-60"], "code": [{"label": "auth/decorators.py (a93c865)", "url": "https://github.com/lejabamo/smartauditoria_backend/commit/a93c865"}, {"label": "core/pipeline/sanitizer.py", "url": "https://github.com/lejabamo/smartauditoria_engine/blob/feature/ti3-avance2-integracion/smartauditoria_engine/app/core/pipeline/sanitizer.py"}], "evidence": {"label": "Secuencia de sesiones y revocación", "url": "diagramas/secuencia_sesiones_rbac.svg"}}, "integrations": {"name": "Servicios e integraciones", "short": "ETL, Fallback y CI/CD", "role": "Intercambio controlado con fuentes externas: plantilla institucional Cauca (.xlsm 27 cabeceras), contingencia RAGClientV2, LLM opcional y automatización CI/CD.", "tech": "openpyxl 3.1.5 (sin macros), HTTP httpx/requests con fallback determinístico, Docker Compose (5 contenedores), GitHub Actions y conector GLPI previsto.", "contracts": [{"target": "flask", "label": "Core API Flask", "proto": "Ingesta .xlsm 27 cols y fallback HTTP 200 si Engine inaccesible"}, {"target": "engine", "label": "Motor IA FastAPI", "proto": "Gemini 2.0 Flash opt-in (desactivado en pruebas locales)"}], "security": "Prohibida la ejecución de macros VBA, gestión de secretos únicamente mediante variables de entorno, y política estricta de no despliegue productivo sin staging.", "tests": "Lote sintético 500 activos .xlsm OK, contingencia Engine caído (:19999) HTTP 200 OK; estabilización de ci.yml remoto y GLPI pendientes en SCRUM-48.", "jira": ["SCRUM-55", "SCRUM-60", "SCRUM-48"], "code": [{"label": "rag_client.py (Fallback Flask)", "url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/smartauditoria_backend/app/infrastructure/ia_client/rag_client.py"}, {"label": "docker-compose.yml", "url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docker-compose.yml"}], "evidence": {"label": "Pipeline ETL 27 cabeceras (SVG)", "url": "diagramas/flujo_etl_activos_cauca.svg"}}};
     var AI_MODES = {"rag": {"title": "RAG Vectorial Blindado (RAGPipeline + ChromaDB)", "route": "Flask RAGClientV2 -> FastAPI -> PromptSanitizer -> HybridRetriever (ChromaDB) -> HardFilter (Evidence Lock) -> Generator -> Validator -> ForensicTracer", "source": "Base vectorial persistente chroma.sqlite3, colección langchain (85 chunks extraídos de ISO_27001_2022_Espa_.pdf, modelo all-MiniLM-L6-v2).", "operation": "Recupera fragmentos por similitud coseno, filtra por dominio del activo, bloquea si no hay evidencia suficiente (Evidence Lock) y valida que los códigos ISO citados existan en los chunks recuperados.", "controls": "36 / 93 controles ISO/IEC 27002:2022 recuperables actualmente (38,71 % de cobertura; faltan 57 controles).", "metrics": "Muestra exploratoria n = 10 (15/12/2026): Precision@3 = 0,1667 · Recall@3 = 0,1667 · Latencia p50 = 40,27 ms · p95 = 340,02 ms · OOD score = 0,3111 (< 0,75) · Prompt Injection bloqueado (ATACADO).", "example": "Caso documentado TC-IA-02 (Desarrollo seguro): recuperó A.8.28 (Codificación segura) en Top-3 junto con A.8.23 y A.8.30 (Precision@3 = 0,6667 en 113,21 ms). No es consulta en vivo.", "limits": "Chunking grueso por página PDF y embeddings anglófonos degradan la recuperación en español jurídico. Requiere re-indexación 93/93 (SCRUM-46) y evaluación RAGAS (SCRUM-47, pendiente).", "code_url": "https://github.com/lejabamo/smartauditoria_engine/blob/feature/ti3-avance2-integracion/smartauditoria_engine/app/core/pipeline/rag_pipeline.py", "evid_url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/benchmark_rag_cag_2026_12_15.json", "highlight": ["engine", "chromadb"]}, "cag": {"title": "CAG Autónomo Local (GeminiCAGService — Ruta Primaria Activa)", "route": "Flask RAGClientV2 -> FastAPI security_barrier (X-API-KEY) -> GeminiCAGService (Catálogo JSON 93 controles en RAM) -> Motor Autónomo Local -> Action Chips + service_origin", "source": "Catálogo estructurado canónico app/data/iso_27002_2022_catalog.json con los 93 controles ISO/IEC 27002:2022 (Cláusulas 5, 6, 7 y 8) cargados en memoria.", "operation": "Opera de forma dual: si GEMINI_API_KEY está configurada y autorizada, inyecta el catálogo como contexto; durante todo el experimento del 15/12/2026 operó exclusivamente en modo autónomo local (has_gemini = False, sin invocación de Gemini).", "controls": "93 / 93 controles ISO/IEC 27002:2022 disponibles (100 % de cobertura estructural del catálogo; cobertura no equivale a precisión perfecta).", "metrics": "Muestra exploratoria n = 10 (15/12/2026): Precision@3 = 0,4333 (2,6x RAG) · Recall@3 = 0,4333 · Latencia p50 = 1,61 ms · p95 = 4,94 ms · Prueba vertical viva Flask-Engine: 18,37 ms.", "example": "Caso documentado en prueba vertical viva (15/12/2026): activo sintético con TRD y Ley 1712 recibió controles A.8.11, A.5.15, A.5.18 y A.8.2 con confidence = 0,96 y service_origin = smartauditoria_engine_cag. No es inferencia en vivo.", "limits": "En modo autónomo local depende del emparejamiento léxico y reglas contextuales; n = 10 no puede extrapolarse como garantía general. Gemini no participó en el benchmark medido.", "code_url": "https://github.com/lejabamo/smartauditoria_engine/commit/1d4546c", "evid_url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/EVALUACION_RAG_CAG_AVANCE2.md", "highlight": ["flask", "engine"]}, "det": {"title": "Motor Determinístico y Fallback de Resiliencia", "route": "Nivel 1: _autonomous_suggest_controls (priority_map +50, nombre +30, tipo +15, keywords +5) | Nivel 2: RAGClientV2 Fallback local si FastAPI Engine cae (:19999)", "source": "Reglas explícitas en gemini_cag_service.py (7 dominios priority_map + 7 categorías threat_catalog DAFP V7) y conjunto mínimo seguro ISO en rag_client.py.", "operation": "Puntúa de forma 100 % reproducible cada control mediante función aditiva sin aleatoriedad; si el servicio FastAPI resulta inalcanzable, Flask responde HTTP 200 con controles mínimos ISO (A.5.15, A.8.24, A.5.12) sin interrumpir el Wizard.", "controls": "93 controles puntuables en Nivel 1 (Engine) y 3 controles base garantizados en Nivel 2 (contingencia Flask).", "metrics": "100 % reproducible (misma entrada = idéntica salida), costo cero por inferencia, operación offline privada; fallback ante puerto caído (:19999) verificado en 2022,58 ms con HTTP 200.", "example": "Caso documentado Paso 6 (vertical_integration_2026_12_15.json): al apuntar Flask a 127.0.0.1:19999 (caído), retornó HTTP 200 con [A.5.15, A.8.24, A.5.12] preservando continuidad operativa.", "limits": "Rigidez semántica ante sinónimos no contemplados en priority_map; el módulo legado rag_retriever.py con random.uniform NO participa en rutas productivas y está marcado para retiro.", "code_url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/smartauditoria_backend/app/infrastructure/ia_client/rag_client.py", "evid_url": "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/vertical_integration_2026_12_15.json", "highlight": ["flask", "engine"]}};
     var VIEWS = {
@@ -482,7 +774,74 @@
       bpmn: { label: 'Proceso Operativo SGSI (BPMN 2.0)', img: 'diagramas/bpmn_proceso_sgsi_v4.svg', interactive: false }
     };
 
-    var state = { comp: 'flask', view: 'c4_containers', ai: 'cag' };
+    var state = { comp: 'flask', view: 'c4_containers', ai: 'cag', leftOpen: true, rightOpen: true };
+    var vp = { scale: 1, tx: 0, ty: 0, dragging: false, moved: false, startX: 0, startY: 0, origTx: 0, origTy: 0 };
+
+    var gridEl = document.getElementById('explorerGrid');
+    var viewportEl = document.getElementById('diagramViewport');
+    var stageEl = document.getElementById('viewportStage');
+    var zoomEl = document.getElementById('zoomReadout');
+
+    function applyTransform() {
+      stageEl.style.transform = 'translate(' + vp.tx.toFixed(1) + 'px, ' + vp.ty.toFixed(1) + 'px) scale(' + vp.scale.toFixed(3) + ')';
+      zoomEl.textContent = Math.round(vp.scale * 100) + '%';
+    }
+
+    function resetView() {
+      vp.scale = 1;
+      vp.tx = 0;
+      vp.ty = 0;
+      applyTransform();
+    }
+
+    function zoomAt(factor, cx, cy) {
+      var rect = viewportEl.getBoundingClientRect();
+      var px = (typeof cx === 'number') ? cx : rect.width / 2;
+      var py = (typeof cy === 'number') ? cy : rect.height / 2;
+      var next = Math.min(2.6, Math.max(0.65, vp.scale * factor));
+      var ratio = next / vp.scale;
+      vp.tx = px - (px - vp.tx) * ratio;
+      vp.ty = py - (py - vp.ty) * ratio;
+      vp.scale = next;
+      applyTransform();
+    }
+
+    function focusSelectedNode() {
+      if (state.view !== 'c4_containers') {
+        selectView('c4_containers');
+      }
+      var node = document.querySelector('.arch-node[data-node="' + state.comp + '"]');
+      if (!node) return;
+      var rect = viewportEl.getBoundingClientRect();
+      var ncx = parseFloat(node.getAttribute('data-cx') || '560');
+      var ncy = parseFloat(node.getAttribute('data-cy') || '305');
+      // Convert SVG viewBox (1120 x 610) coordinates under preserveAspectRatio="xMidYMid meet"
+      var sFit = Math.min(rect.width / 1120, rect.height / 610);
+      var offX = (rect.width - 1120 * sFit) / 2;
+      var offY = (rect.height - 610 * sFit) / 2;
+      var xStage = offX + ncx * sFit;
+      var yStage = offY + ncy * sFit;
+      var targetScale = 1.45;
+      vp.scale = targetScale;
+      vp.tx = rect.width / 2 - xStage * targetScale;
+      vp.ty = rect.height / 2 - yStage * targetScale;
+      applyTransform();
+    }
+
+    function syncPanelsUI() {
+      gridEl.classList.toggle('hide-left', !state.leftOpen);
+      gridEl.classList.toggle('hide-right', !state.rightOpen);
+      var bL = document.getElementById('btnToggleLeft');
+      var bR = document.getElementById('btnToggleRight');
+      var bBoth = document.getElementById('btnToggleBoth');
+      bL.classList.toggle('active-toggle', state.leftOpen);
+      bL.setAttribute('aria-pressed', state.leftOpen ? 'true' : 'false');
+      bR.classList.toggle('active-toggle', state.rightOpen);
+      bR.setAttribute('aria-pressed', state.rightOpen ? 'true' : 'false');
+      var bothHidden = (!state.leftOpen && !state.rightOpen);
+      bBoth.classList.toggle('active-toggle', bothHidden);
+      document.getElementById('lblBothPanels').textContent = bothHidden ? 'Mostrar paneles' : 'Solo diagrama';
+    }
 
     function syncUrl() {
       try {
@@ -505,7 +864,6 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
 
-      // Resaltado en SVG interactivo C4
       var connected = {};
       connected[key] = true;
       d.contracts.forEach(function(c) { connected[c.target] = true; });
@@ -521,8 +879,15 @@
         e.classList.toggle('dimmed', !act);
         e.setAttribute('marker-end', act ? 'url(#arrR)' : 'url(#arrN)');
       });
+      document.querySelectorAll('.edge-lbl-group').forEach(function(g) {
+        var f = g.getAttribute('data-from'), t = g.getAttribute('data-to');
+        var act = (f === key || t === key);
+        var bg = g.querySelector('.edge-lbl-bg');
+        var tx = g.querySelector('.edge-lbl-txt');
+        if (bg) bg.classList.toggle('active-lbl', act);
+        if (tx) tx.classList.toggle('active-lbl', act);
+      });
 
-      // Panel contextual
       document.getElementById('ctxName').textContent = d.name;
       document.getElementById('ctxShort').textContent = d.short;
       document.getElementById('ctxRole').textContent = d.role;
@@ -536,7 +901,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'jump-btn';
-        b.innerHTML = '<span><strong>' + c.label + '</strong><br><span style="color:#626262;font-size:0.71rem;">' + c.proto + '</span></span><span style="font-weight:700;">Ver</span>';
+        b.innerHTML = '<span><strong>' + c.label + '</strong><br><span style="color:#626262;font-size:0.7rem;">' + c.proto + '</span></span><span style="font-weight:700;">Ver</span>';
         b.onclick = function() { selectComponent(c.target); };
         cBox.appendChild(b);
       });
@@ -561,17 +926,22 @@
       document.querySelectorAll('[data-view]').forEach(function(b) {
         b.classList.toggle('active', b.getAttribute('data-view') === vkey);
       });
-      var c4 = document.getElementById('interactiveC4');
-      var st = document.getElementById('staticDiagramView');
+      var svgEl = document.getElementById('c4Svg');
+      var imgEl = document.getElementById('staticDiagramImg');
       if (v.interactive) {
-        c4.style.display = 'flex';
-        st.style.display = 'none';
+        svgEl.style.display = 'block';
+        imgEl.style.display = 'none';
+        document.getElementById('btnFocusNode').style.display = 'inline-flex';
+        document.getElementById('viewportHint').textContent = 'Rueda del ratón: zoom · Arrastrar: desplazar · Clic en nodo: inspeccionar';
       } else {
-        c4.style.display = 'none';
-        st.style.display = 'flex';
-        document.getElementById('staticDiagramImg').src = v.img;
-        st.onclick = function() { window.openLightbox(v.img, v.label, 'Corte documental 15/12/2026', 'Diagrama técnico verificado de SmartAuditorIA V4.0.', 'https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md'); };
+        svgEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        imgEl.src = v.img;
+        imgEl.alt = v.label;
+        document.getElementById('btnFocusNode').style.display = 'none';
+        document.getElementById('viewportHint').textContent = v.label + ' · Rueda del ratón: zoom · Arrastrar: desplazar';
       }
+      resetView();
       document.getElementById('btnExpandDiag').onclick = function() {
         window.openLightbox(v.img, v.label, 'Corte documental 15/12/2026', 'Diagrama técnico verificado de SmartAuditorIA V4.0.', 'https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md');
       };
@@ -598,18 +968,101 @@
       syncUrl();
     }
 
+    // Zoom por rueda del ratón y pan por arrastre sin interferir con clics en nodos
+    viewportEl.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      var rect = viewportEl.getBoundingClientRect();
+      var factor = e.deltaY < 0 ? 1.14 : 0.88;
+      zoomAt(factor, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+
+    viewportEl.addEventListener('pointerdown', function(e) {
+      if (e.button !== 0) return;
+      vp.dragging = true;
+      vp.moved = false;
+      vp.startX = e.clientX;
+      vp.startY = e.clientY;
+      vp.origTx = vp.tx;
+      vp.origTy = vp.ty;
+      viewportEl.classList.add('panning');
+    });
+    window.addEventListener('pointermove', function(e) {
+      if (!vp.dragging) return;
+      var dx = e.clientX - vp.startX;
+      var dy = e.clientY - vp.startY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) vp.moved = true;
+      if (vp.moved) {
+        vp.tx = vp.origTx + dx;
+        vp.ty = vp.origTy + dy;
+        applyTransform();
+      }
+    });
+    window.addEventListener('pointerup', function() {
+      if (!vp.dragging) return;
+      vp.dragging = false;
+      viewportEl.classList.remove('panning');
+      setTimeout(function() { vp.moved = false; }, 40);
+    });
+
+    document.getElementById('btnZoomIn').addEventListener('click', function() { zoomAt(1.2); });
+    document.getElementById('btnZoomOut').addEventListener('click', function() { zoomAt(0.84); });
+    document.getElementById('btnFit').addEventListener('click', resetView);
+    document.getElementById('btnFocusNode').addEventListener('click', focusSelectedNode);
+
+    document.getElementById('btnToggleLeft').addEventListener('click', function() {
+      state.leftOpen = !state.leftOpen;
+      syncPanelsUI();
+    });
+    document.getElementById('btnCloseLeft').addEventListener('click', function() {
+      state.leftOpen = false;
+      syncPanelsUI();
+    });
+    document.getElementById('btnToggleRight').addEventListener('click', function() {
+      state.rightOpen = !state.rightOpen;
+      syncPanelsUI();
+    });
+    document.getElementById('btnCloseRight').addEventListener('click', function() {
+      state.rightOpen = false;
+      syncPanelsUI();
+    });
+    document.getElementById('btnToggleBoth').addEventListener('click', function() {
+      if (state.leftOpen || state.rightOpen) {
+        state.leftOpen = false;
+        state.rightOpen = false;
+      } else {
+        state.leftOpen = true;
+        state.rightOpen = true;
+      }
+      syncPanelsUI();
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', function() {
+      var shell = document.getElementById('explorerShell');
+      if (!document.fullscreenElement) {
+        if (shell.requestFullscreen) shell.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    });
+
     document.addEventListener('DOMContentLoaded', function() {
       document.querySelectorAll('.comp-btn').forEach(function(b) {
         b.addEventListener('click', function() { selectComponent(this.getAttribute('data-comp')); });
       });
       document.querySelectorAll('.arch-node').forEach(function(n) {
-        n.addEventListener('click', function() { selectComponent(this.getAttribute('data-node')); });
+        n.addEventListener('click', function() {
+          if (vp.moved) return;
+          selectComponent(this.getAttribute('data-node'));
+        });
         n.addEventListener('keydown', function(e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectComponent(this.getAttribute('data-node')); }
         });
       });
       document.querySelectorAll('.arch-edge').forEach(function(e) {
-        e.addEventListener('click', function() { selectComponent(this.getAttribute('data-to')); });
+        e.addEventListener('click', function() {
+          if (vp.moved) return;
+          selectComponent(this.getAttribute('data-to'));
+        });
       });
       document.querySelectorAll('[data-view]').forEach(function(b) {
         b.addEventListener('click', function() { selectView(this.getAttribute('data-view')); });
@@ -625,10 +1078,13 @@
       });
 
       var q = new URLSearchParams(window.location.search);
+      if (q.get('panels') === 'none') { state.leftOpen = false; state.rightOpen = false; }
+      syncPanelsUI();
       selectComponent(q.get('comp') || 'flask');
       selectView(q.get('view') || 'c4_containers');
       selectAi(q.get('ai') || 'cag');
     });
+  })();
   </script>
 </body>
 </html>
