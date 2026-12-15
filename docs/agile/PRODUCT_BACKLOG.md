@@ -133,3 +133,17 @@
 | **[SCRUM-46](https://smartauditoria.atlassian.net/browse/SCRUM-46)** | Estabilización Pipelines CI/CD GitHub Actions | EP-03 | Sprint 9 | **Should** | **5 SP** | Workflows ci.yml ejecutando en verde en repositorios de backend y engine. | 📋 **Trabajo Condicionado (Sprint 9)** — Sujeto a capacidad remanente sin comprometer entregables de la Gobernación del Cauca. |
 | **[SCRUM-47](https://smartauditoria.atlassian.net/browse/SCRUM-47)** | Re-indexación Catálogo 93 Controles ISO 27002 en ChromaDB | EP-03 | Sprint 10 | **Should** | **8 SP** | 100% controles ISO indexados con metadatos completos y script de benchmarking RAG con Precision@3 $\ge 0.70$. | 📋 **Trabajo Condicionado (Sprint 10)** — Sujeto a capacidad remanente sin comprometer entregables de la Gobernación del Cauca. |
 | **[SCRUM-48](https://smartauditoria.atlassian.net/browse/SCRUM-48)** | Validación Integral E2E en VPS de Producción | EP-05 | Sprint 11 | **Should** | **5 SP** | Script e2e_vps_validation.py pasando al 100% contra endpoints HTTPS y base de datos de producción. | 📋 **Trabajo Condicionado (Sprint 11)** — Sujeto a capacidad remanente sin comprometer entregables de la Gobernación del Cauca. |
+
+
+---
+
+## 6. Corte de Seguimiento — Segundo Avance TI3 (15 de diciembre de 2026)
+
+* **Rama de desarrollo publicada en GitHub (`frontend`, `backend`, `engine`):** `feature/ti3-avance2-integracion` (sin merge a `main` ni despliegue a producción).
+* **Smart Commits atómicos verificados:** `a93c865` (`SCRUM-52`), `503b7b8` (`SCRUM-53`), `b1e84b2` (`SCRUM-54`), `1d4546c` (`SCRUM-60`), `833c7fd` (`SCRUM-55`), `63d1816` (`SCRUM-56`), `f12efb1` (`SCRUM-57`), `b948e0d` (`SCRUM-59`).
+* **Pruebas automatizadas locales verificadas (135/135):** Backend `51 passed`, Engine IA `35 passed`, Frontend `49 passed` (8 suites), Build Vite `0 errores`.
+* **Estados sincronizados en Jira Cloud (sin falsos Done):**
+  * `Testing` (28 SP): `SCRUM-52`, `SCRUM-53`, `SCRUM-54`, `SCRUM-55`, `SCRUM-56`.
+  * `Code Review` (18 SP): `SCRUM-57`, `SCRUM-59`, `SCRUM-60`.
+  * `Backlog` / `Ready` (13 SP Must + 18 SP Should): `SCRUM-58`, `SCRUM-61`, `SCRUM-46`, `SCRUM-47`, `SCRUM-48`.
+* **Evidencias documentales completas:** [`docs/ti3/avance_2/`](../ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md).

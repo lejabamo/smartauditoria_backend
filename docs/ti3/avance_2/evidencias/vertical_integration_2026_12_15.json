@@ -1,0 +1,67 @@
+{
+  "execution_timestamp": "2026-12-15 10:05:09",
+  "engine_endpoint": "http://127.0.0.1:18001/api/v1",
+  "steps": [
+    {
+      "step": "1. Engine Health & Security Barrier (X-API-KEY)",
+      "health_status": 200,
+      "health_body": {
+        "status": "ok",
+        "version": "1.0.0",
+        "engine": "RAG-Certified"
+      },
+      "unauthorized_status": 403,
+      "passed": true
+    },
+    {
+      "step": "2. Crear Activo en Flask Core API -> BD",
+      "http_status": 201,
+      "activo_id": 1,
+      "latency_ms": 6.83,
+      "passed": true
+    },
+    {
+      "step": "3. Evaluación Vector de Riesgo (Flask -> HTTP -> Engine FastAPI)",
+      "http_status": 200,
+      "latency_ms": 11.49,
+      "amenaza_sugerida": "Fuga, exfiltración o divulgación no autorizada de información clasificada/reservada",
+      "nivel_riesgo_sugerido": "ALTO",
+      "chips_count": 4,
+      "passed": true
+    },
+    {
+      "step": "4. Sugerencia Controles ISO 27002 (Flask -> HTTP -> Engine FastAPI)",
+      "http_status": 200,
+      "latency_ms": 4.8,
+      "controles_sugeridos": [
+        "A.8.11",
+        "A.5.15",
+        "A.5.18",
+        "A.8.2"
+      ],
+      "confidence": 0.96,
+      "passed": true
+    },
+    {
+      "step": "5. Persistencia Evaluación Inherente/Residual y Tratamiento en BD",
+      "eval_status": 201,
+      "eval_id": 1,
+      "nivel_inherente": 3,
+      "nivel_residual": 2,
+      "tratamiento_status": 201,
+      "latency_ms": 4.93,
+      "passed": true
+    },
+    {
+      "step": "6. Contingencia / Fallback con Engine Inaccesible (Puerto 19999)",
+      "http_status": 200,
+      "latency_ms": 2022.58,
+      "fallback_controls": [
+        "A.5.15",
+        "A.8.24",
+        "A.5.12"
+      ],
+      "passed": true
+    }
+  ]
+}

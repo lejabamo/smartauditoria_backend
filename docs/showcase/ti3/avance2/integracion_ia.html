@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integración de Servicios e IA — SmartAuditorIA V4.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --primary: #CC0000;
+  --primary-dark: #990000;
+  --primary-light: #FEF2F2;
+  --dark: #1A1A1A;
+  --bg: #F8F9FA;
+  --slate-900: #0F172A;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50: #F8FAFC;
+  --emerald-700: #047857;
+  --emerald-50: #ECFDF5;
+  --amber-700: #B45309;
+  --amber-50: #FFFBEB;
+  --blue-700: #1D4ED8;
+  --blue-50: #EFF6FF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.5;
+}
+.top-banner {
+  background: var(--dark);
+  color: #E2E8F0;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.v-pill {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  margin-right: 0.5rem;
+  font-size: 0.7rem;
+}
+.top-banner a { color: #CBD5E1; text-decoration: none; font-weight: 600; }
+.top-banner a:hover { color: #fff; text-decoration: underline; }
+.inst-header {
+  background: #fff;
+  border-bottom: 3px solid var(--primary);
+  padding: 0.85rem 1.5rem;
+}
+.inst-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.inst-brand { display: flex; align-items: center; gap: 0.85rem; }
+.inst-logo-badge {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.inst-title-group h1 { font-size: 1.25rem; font-weight: 800; color: var(--slate-900); }
+.inst-title-group p { font-size: 0.78rem; color: var(--slate-500); }
+.nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav-links a {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  background: var(--slate-100);
+  transition: all 0.15s ease;
+}
+.nav-links a:hover { background: var(--slate-200); color: var(--slate-900); }
+.nav-links a.active { background: var(--primary); color: #fff; }
+.container { max-width: 1240px; margin: 1.5rem auto; padding: 0 1.25rem; }
+.card {
+  background: #fff;
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 1.35rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin-bottom: 0.75rem;
+  border-left: 4px solid var(--primary);
+  padding-left: 0.65rem;
+}
+.card h3 { font-size: 0.96rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.4rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.metric-card {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  padding: 0.85rem;
+  text-align: center;
+}
+.metric-value { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+.metric-label { font-size: 0.76rem; color: var(--slate-600); font-weight: 600; margin-top: 0.2rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+th, td { border: 1px solid var(--slate-200); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+th { background: var(--slate-100); font-weight: 700; color: var(--slate-900); }
+tr:nth-child(even) td { background: #FCFDFF; }
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-testing { background: var(--blue-50); color: var(--blue-700); border: 1px solid #BFDBFE; }
+.badge-review { background: var(--amber-50); color: var(--amber-700); border: 1px solid #FDE68A; }
+.badge-backlog { background: var(--slate-100); color: var(--slate-700); border: 1px solid #CBD5E1; }
+.badge-ok { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid #A7F3D0; }
+.badge-warn { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #FECACA; }
+code {
+  background: var(--slate-100);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  color: var(--slate-900);
+}
+footer {
+  background: #fff;
+  border-top: 1px solid var(--slate-200);
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--slate-500);
+  margin-top: 2rem;
+}
+@media (max-width: 900px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <div class="top-banner">
+    <div>
+      <span class="v-pill">TI3 AVANCE 2</span>
+      <span>SmartAuditorIA V4.0 — Integración de Servicios, IA y Gestión Ágil (15 Dic 2026)</span>
+    </div>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="../avance1/index.html">Avance 1</a>
+      <a href="../../index.html" style="color:#F87171;">Portal TI2 (Histórico)</a>
+      <a href="https://smartauditoria.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Jira Cloud</a>
+      <a href="https://github.com/lejabamo/smartauditoria_backend/tree/feature/ti3-avance2-integracion" target="_blank" rel="noopener">GitHub Rama TI3</a>
+    </div>
+  </div>
+  <header class="inst-header">
+    <div class="inst-container">
+      <div class="inst-brand">
+        <div class="inst-logo-badge">UV</div>
+        <div class="inst-title-group">
+          <h1>SmartAuditorIA</h1>
+          <p>Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes • Universidad del Valle</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Navegación Avance 2">
+        <a href="index.html" class="">Resumen</a>
+        <a href="presentacion.html" class="">Presentación</a>
+        <a href="trazabilidad.html" class="">Trazabilidad &amp; DoD</a>
+        <a href="integracion_ia.html" class="active">Integración &amp; IA</a>
+        <a href="scrum.html" class="">Scrum &amp; Release Plan</a>
+      </nav>
+    </div>
+  </header>
+  
+<main class="container">
+  <div class="card">
+    <h2>Evaluación Empírica de Integración Inteligente RAG / CAG (15 de diciembre de 2026)</h2>
+    <p style="font-size:0.87rem; color:var(--slate-700); margin-bottom:1rem;">
+      Todas las métricas reportadas provienen de ejecución experimental directa sobre la colección real <code>chroma.sqlite3</code> y la instancia local de <code>SmartAuditorIA Engine</code>. No se reportan cifras estimadas.
+    </p>
+    <div class="grid-4" style="margin-bottom:1rem;">
+      <div class="metric-card"><div class="metric-value">38.71%</div><div class="metric-label">Cobertura ChromaDB (36/93)</div></div>
+      <div class="metric-card"><div class="metric-value">0.1667</div><div class="metric-label">RAG Vector Precision@3 (n=10)</div></div>
+      <div class="metric-card"><div class="metric-value" style="color:#047857;">0.4333</div><div class="metric-label">CAG Autónomo Precision@3 (n=10)</div></div>
+      <div class="metric-card"><div class="metric-value" style="color:#1D4ED8;">18.37 ms</div><div class="metric-label">Latencia HTTP Flask → Engine</div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspecto Evaluado</th><th>Resultado Medido Real</th><th>Interpretación y Decisión Técnica</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Qué es CAG en SmartAuditorIA</strong></td><td><code>GeminiCAGService</code> carga el catálogo estructurado completo de <strong>93/93 controles ISO 27002:2022</strong>. En pruebas locales opera en modo autónomo determinístico (<code>has_gemini=False</code>).</td><td>Se mantiene como ruta primaria del Copilot (2.6× mejor P@3 y latencia p95 de 4.94 ms).</td></tr>
+          <tr><td><strong>Cobertura ChromaDB (<code>SCRUM-46</code>)</strong></td><td>Colección <code>langchain</code>: 85 chunks de <code>ISO_27001_2022_Espa_.pdf.pdf</code> → <strong>36/93 controles</strong>; faltan 57. Latencia p50 = 40.27 ms, p95 = 340.02 ms.</td><td>Permanece en <code>Ready</code>: se requiere re-indexación granular por control con embeddings multilingües.</td></tr>
+          <tr><td><strong>Bug de Contrato Detectado Hoy</strong></td><td><code>suggest_controls()</code> no aceptaba <code>trd</code> ni <code>ley_1712</code> del router FastAPI, causando fallback silencioso.</td><td>Corregido en commit <code>1d4546c</code> y validado con aserción <code>service_origin == "smartauditoria_engine_cag"</code>.</td></tr>
+          <tr><td><strong>Casos Borde y Seguridad</strong></td><td>Contexto vacío → <code>Evidence Lock</code> (<code>confidence=0.0</code>); Prompt Injection → <code>ATACADO</code>; OOD → similitud <code>0.3111 &lt; 0.75</code>; Engine caído → Fallback <code>200 OK</code>.</td><td>Comportamiento seguro verificado ante ausencia de evidencia o caída del servicio.</td></tr>
+          <tr><td><strong>Evaluación RAGAS (<code>SCRUM-47</code>)</strong></td><td>No implementada (paquete <code>ragas</code> no instalado).</td><td>Registrado explícitamente en <code>Backlog</code> para el Avance 3.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+  <footer>
+    SmartAuditorIA V4.0 • Trabajo Integrador 3 — Segundo Avance (Semana 6) • Universidad del Valle • Secretaría de Educación y Cultura del Cauca
+  </footer>
+  
+</body>
+</html>

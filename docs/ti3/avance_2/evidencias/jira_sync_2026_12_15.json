@@ -1,0 +1,52 @@
+[
+  {
+    "key": "SCRUM-52",
+    "target_status": "Testing",
+    "ok": true
+  },
+  {
+    "key": "SCRUM-53",
+    "target_status": "Testing",
+    "ok": true
+  },
+  {
+    "key": "SCRUM-54",
+    "target_status": "Testing",
+    "ok": true
+  },
+  {
+    "key": "SCRUM-55",
+    "target_status": "Testing",
+    "ok": true
+  },
+  {
+    "key": "SCRUM-56",
+    "target_status": "Testing",
+    "ok": true
+  },
+  {
+    "key": "SCRUM-57",
+    "target_status": "Code Review",
+    "ok": true
+  },
+  {
+    "key": "SCRUM-59",
+    "target_status": "Code Review",
+    "ok": true
+  },
+  {
+    "key": "SCRUM-60",
+    "target_status": "Code Review",
+    "ok": true
+  },
+  {
+    "key": "SCRUM-46",
+    "target_status": null,
+    "ok": true
+  },
+  {
+    "key": "SCRUM-47",
+    "target_status": null,
+    "ok": true
+  }
+]

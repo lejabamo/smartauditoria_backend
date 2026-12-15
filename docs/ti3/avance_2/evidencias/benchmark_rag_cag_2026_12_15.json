@@ -1,0 +1,804 @@
+{
+  "execution_timestamp": "2026-12-15 09:58:30",
+  "environment": "Local sintético (smartauditoria_engine .venv Python 3.12)",
+  "engine_version": "SmartAuditorIA Engine v2 (FastAPI /app/main.py)",
+  "ragas_status": "PENDIENTE (SCRUM-47 no implementado; paquete ragas no instalado)",
+  "corpus_audit": {
+    "vector_store": "ChromaDB PersistentClient (smartauditoria_engine/chroma_db)",
+    "collections": [
+      "langchain"
+    ],
+    "active_collection": "langchain",
+    "total_chunks": 85,
+    "indexed_sources": [
+      "C:\\Users\\Administrador1\\Desktop\\Riesgos\\sgsri\\Docs\\presentacinsemana1ynormativasiso\\ISO_27001_2022_Espa_.pdf.pdf"
+    ],
+    "iso_27002_catalog_total": 93,
+    "controls_covered_in_chroma": 36,
+    "coverage_percentage": 38.71,
+    "missing_controls_count": 57,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2 (local cache)",
+    "embedding_model_load_seconds": 0.405
+  },
+  "rag_vector_benchmark": {
+    "sample_size": 10,
+    "k": 3,
+    "mean_precision_at_3": 0.1667,
+    "mean_recall_at_3": 0.1667,
+    "latency_p50_ms": 40.27,
+    "latency_p95_ms": 340.02,
+    "min_latency_ms": 18.42,
+    "max_latency_ms": 340.02,
+    "cases": [
+      {
+        "case_id": "TC-IA-01",
+        "clause": "Cláusula 5/8 (Accesos)",
+        "expected_controls": [
+          "A.5.15",
+          "A.5.17",
+          "A.8.5"
+        ],
+        "retrieved_controls": [
+          "A.7.10"
+        ],
+        "hits": [],
+        "relevant_chunks_in_top3": 0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "latency_ms": 340.02,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "a5686fde-63c6-4273-bd48-2abccd80908e",
+            "cosine_distance": 0.747,
+            "similarity_score": 0.6265,
+            "page_label": "20",
+            "detected_controls": [],
+            "snippet": "ocurrir;    c) implementar cualquier acción necesaria;    d) revisar la eficacia de cualquier acción correctiva tomada; y    e) hacer cambio"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "de1122a3-e4b6-4248-8dba-b9d4b147822e",
+            "cosine_distance": 0.7898,
+            "similarity_score": 0.6051,
+            "page_label": "25",
+            "detected_controls": [
+              "A.7.10"
+            ],
+            "snippet": "y ambientales  Control   Se debe diseñar e implementar la protección contra las amenazas físicas  y medioambientales, como las catástrofes n"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "71db2c43-ba14-474f-8761-b4812787e86a",
+            "cosine_distance": 0.8178,
+            "similarity_score": 0.5911,
+            "page_label": "11",
+            "detected_controls": [],
+            "snippet": "d) las acciones para abordar estos riesgos y oportunidades; y    e) la manera de:    1) integrar e implementar las acciones en sus procesos "
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-02",
+        "clause": "Cláusula 8 (Desarrollo)",
+        "expected_controls": [
+          "A.8.25",
+          "A.8.26",
+          "A.8.28"
+        ],
+        "retrieved_controls": [
+          "A.8.23",
+          "A.8.28",
+          "A.8.30"
+        ],
+        "hits": [
+          "A.8.28"
+        ],
+        "relevant_chunks_in_top3": 2,
+        "precision_at_3": 0.6667,
+        "recall_at_3": 0.3333,
+        "latency_ms": 113.21,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "b04c9478-24c7-4d88-a7c1-c50f35bb7568",
+            "cosine_distance": 0.6408,
+            "similarity_score": 0.6796,
+            "page_label": "28",
+            "detected_controls": [
+              "A.8.23",
+              "A.8.28"
+            ],
+            "snippet": "información deben estar segregados en las redes de la organización.  8.23  Filtrado web Control  El acceso a sitios web externos se debe ges"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "94242099-5400-4fa2-8aea-a3c96d8be839",
+            "cosine_distance": 0.679,
+            "similarity_score": 0.6605,
+            "page_label": "17",
+            "detected_controls": [],
+            "snippet": "La organización debe asegurarse de que se controlan los procesos, productos o servicios  suministrados externamente que sean pertinentes par"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "211370af-757b-40a2-b533-ca94dd4d2327",
+            "cosine_distance": 0.709,
+            "similarity_score": 0.6455,
+            "page_label": "28",
+            "detected_controls": [
+              "A.8.28",
+              "A.8.30"
+            ],
+            "snippet": "documentar, mantener y implementar a cualquier actividad de desarrollo  de sistemas de información.  8.28  Codificación segura Control   Los"
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-03",
+        "clause": "Cláusula 7/8 (Criptografía/Medios)",
+        "expected_controls": [
+          "A.8.24",
+          "A.7.10",
+          "A.8.13"
+        ],
+        "retrieved_controls": [
+          "A.7.10",
+          "A.8.2",
+          "A.7.12",
+          "A.7.13"
+        ],
+        "hits": [
+          "A.7.10"
+        ],
+        "relevant_chunks_in_top3": 1,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 0.3333,
+        "latency_ms": 53.06,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "de1122a3-e4b6-4248-8dba-b9d4b147822e",
+            "cosine_distance": 1.1116,
+            "similarity_score": 0.4442,
+            "page_label": "25",
+            "detected_controls": [
+              "A.7.10"
+            ],
+            "snippet": "y ambientales  Control   Se debe diseñar e implementar la protección contra las amenazas físicas  y medioambientales, como las catástrofes n"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "602944f9-172f-4a63-8303-43293269668e",
+            "cosine_distance": 1.141,
+            "similarity_score": 0.4295,
+            "page_label": "5",
+            "detected_controls": [
+              "A.8.2"
+            ],
+            "snippet": "8.2 Evaluación de los riesgos para la seguridad de la información ................................... 10    8.3 Tratamiento de los riesgos p"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "fcf7393e-1643-44fc-a714-3b1a4d2393da",
+            "cosine_distance": 1.1575,
+            "similarity_score": 0.4213,
+            "page_label": "26",
+            "detected_controls": [
+              "A.7.12",
+              "A.7.13"
+            ],
+            "snippet": "NORMA TÉCNICA COLOMBIANA NTC-ISO/IEC 27001:2022    19  Tabla A.1 (Continuación)    7 Controles físicos  7.10 Medios de almacenamiento Contro"
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-04",
+        "clause": "Cláusula 8 (Redes)",
+        "expected_controls": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "retrieved_controls": [
+          "A.8.21",
+          "A.8.23"
+        ],
+        "hits": [
+          "A.8.21"
+        ],
+        "relevant_chunks_in_top3": 1,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 0.3333,
+        "latency_ms": 58.25,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "9487bb40-747d-433c-8cad-4c7e85d0023e",
+            "cosine_distance": 1.1854,
+            "similarity_score": 0.4073,
+            "page_label": "28",
+            "detected_controls": [
+              "A.8.21",
+              "A.8.23"
+            ],
+            "snippet": "NORMA TÉCNICA COLOMBIANA NTC-ISO/IEC 27001:2022    21  Tabla A.1 (Continuación)    8 Controles tecnológicos  8.19 Instalación de software en"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "43fe48e7-4093-4e4b-93b1-72f64fdc7fad",
+            "cosine_distance": 1.1933,
+            "similarity_score": 0.4034,
+            "page_label": "14",
+            "detected_controls": [],
+            "snippet": "h) qué se hará;    i) qué recursos se necesitarán;    j) quién será el responsable;    k) cuándo se completará; y    l) cómo se evaluarán lo"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "3b6a0059-12ac-43f1-9b49-521b79eb912a",
+            "cosine_distance": 1.2532,
+            "similarity_score": 0.3734,
+            "page_label": "9",
+            "detected_controls": [],
+            "snippet": "información;    b) los requisitos pertinentes de estas partes interesadas;    c) cuáles de estos requisitos se abordarán a través del sistem"
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-05",
+        "clause": "Cláusula 5 (Gobierno)",
+        "expected_controls": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "retrieved_controls": [],
+        "hits": [],
+        "relevant_chunks_in_top3": 0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "latency_ms": 40.27,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "649bd94a-4c5c-4acf-aa74-aece1bc33616",
+            "cosine_distance": 0.4452,
+            "similarity_score": 0.7774,
+            "page_label": "19",
+            "detected_controls": [],
+            "snippet": "oportunidades de mejora continua y cualquier necesidad de cambios en el sistema de gestión de la  seguridad de la información.    Se debe te"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "d79ab262-dcf1-4958-a348-6f097430f62a",
+            "cosine_distance": 0.5052,
+            "similarity_score": 0.7474,
+            "page_label": "16",
+            "detected_controls": [],
+            "snippet": "d) el almacenamiento y la preservación, incluida la preservación de la legibilidad    e) control de cambios (por ejemplo, control de version"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "5e83bd3d-2cb4-4d8d-96ba-ae41d6c881e3",
+            "cosine_distance": 0.5135,
+            "similarity_score": 0.7433,
+            "page_label": "17",
+            "detected_controls": [],
+            "snippet": "información.    La organización debe conservar información documentada de los resultados del tratamiento de los  riesgos para la seguridad d"
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-06",
+        "clause": "Cláusula 8 (Malware/Ransomware)",
+        "expected_controls": [
+          "A.8.7",
+          "A.8.13",
+          "A.8.16"
+        ],
+        "retrieved_controls": [
+          "A.5.28",
+          "A.8.14",
+          "A.5.15",
+          "A.5.17",
+          "A.5.18"
+        ],
+        "hits": [],
+        "relevant_chunks_in_top3": 0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "latency_ms": 18.42,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "d80b3472-6d1e-4895-84b7-845bddb71799",
+            "cosine_distance": 1.1541,
+            "similarity_score": 0.423,
+            "page_label": "23",
+            "detected_controls": [
+              "A.5.28"
+            ],
+            "snippet": "de seguridad de la información  Control  La organización debe evaluar los eventos de seguridad de la información  y debe decidir si clasific"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "3282c168-bcec-4966-930d-8a0a3b9c9ae2",
+            "cosine_distance": 1.2309,
+            "similarity_score": 0.3845,
+            "page_label": "27",
+            "detected_controls": [
+              "A.8.14"
+            ],
+            "snippet": "8.14 Redundancia de las instalaciones de  procesamiento de información  Control  Las instalaciones de procesamiento de la información se deb"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "c673375e-d2c5-4ea6-8bce-6a5476b86be5",
+            "cosine_distance": 1.2752,
+            "similarity_score": 0.3624,
+            "page_label": "22",
+            "detected_controls": [
+              "A.5.15",
+              "A.5.17",
+              "A.5.18"
+            ],
+            "snippet": "mediante un proceso de gestión, incluido el asesoramiento al personal sobre el  manejo adecuado de la información de autenticación.   5.18  "
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-07",
+        "clause": "Cláusula 6 (Personas)",
+        "expected_controls": [
+          "A.6.3",
+          "A.6.1",
+          "A.6.2"
+        ],
+        "retrieved_controls": [],
+        "hits": [],
+        "relevant_chunks_in_top3": 0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "latency_ms": 25.35,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "f7f01db9-3185-412f-891d-a2b95cbf3441",
+            "cosine_distance": 0.6224,
+            "similarity_score": 0.6888,
+            "page_label": "24",
+            "detected_controls": [],
+            "snippet": "medidas contra el personal y otras partes interesadas pertinentes que  hayan cometido una violación de la política de seguridad de la  infor"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "5e83bd3d-2cb4-4d8d-96ba-ae41d6c881e3",
+            "cosine_distance": 0.7007,
+            "similarity_score": 0.6497,
+            "page_label": "17",
+            "detected_controls": [],
+            "snippet": "información.    La organización debe conservar información documentada de los resultados del tratamiento de los  riesgos para la seguridad d"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "d79ab262-dcf1-4958-a348-6f097430f62a",
+            "cosine_distance": 0.7436,
+            "similarity_score": 0.6282,
+            "page_label": "16",
+            "detected_controls": [],
+            "snippet": "d) el almacenamiento y la preservación, incluida la preservación de la legibilidad    e) control de cambios (por ejemplo, control de version"
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-08",
+        "clause": "Cláusula 7 (Físico)",
+        "expected_controls": [
+          "A.7.1",
+          "A.7.2",
+          "A.7.3"
+        ],
+        "retrieved_controls": [
+          "A.7.1",
+          "A.7.2",
+          "A.7.4",
+          "A.7.10",
+          "A.7.12",
+          "A.7.13"
+        ],
+        "hits": [
+          "A.7.1",
+          "A.7.2"
+        ],
+        "relevant_chunks_in_top3": 1,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 0.6667,
+        "latency_ms": 27.27,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "30a86a2d-8398-4931-b24c-2398743d1ed4",
+            "cosine_distance": 0.83,
+            "similarity_score": 0.585,
+            "page_label": "25",
+            "detected_controls": [
+              "A.7.1",
+              "A.7.2",
+              "A.7.4"
+            ],
+            "snippet": "informe oportunamente sobre los eventos de seguridad de la información  observados o sospechosos a través de los canales apropiados.  7 Cont"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "de1122a3-e4b6-4248-8dba-b9d4b147822e",
+            "cosine_distance": 1.1251,
+            "similarity_score": 0.4375,
+            "page_label": "25",
+            "detected_controls": [
+              "A.7.10"
+            ],
+            "snippet": "y ambientales  Control   Se debe diseñar e implementar la protección contra las amenazas físicas  y medioambientales, como las catástrofes n"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "fcf7393e-1643-44fc-a714-3b1a4d2393da",
+            "cosine_distance": 1.2623,
+            "similarity_score": 0.3688,
+            "page_label": "26",
+            "detected_controls": [
+              "A.7.12",
+              "A.7.13"
+            ],
+            "snippet": "NORMA TÉCNICA COLOMBIANA NTC-ISO/IEC 27001:2022    19  Tabla A.1 (Continuación)    7 Controles físicos  7.10 Medios de almacenamiento Contro"
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-09",
+        "clause": "Cláusula 8 (Logs/Auditoría)",
+        "expected_controls": [
+          "A.8.15",
+          "A.8.16",
+          "A.8.17"
+        ],
+        "retrieved_controls": [
+          "A.8.32"
+        ],
+        "hits": [],
+        "relevant_chunks_in_top3": 0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "latency_ms": 38.25,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "d796283f-4655-460d-aa9a-8aeadf16517e",
+            "cosine_distance": 0.7761,
+            "similarity_score": 0.612,
+            "page_label": "29",
+            "detected_controls": [
+              "A.8.32"
+            ],
+            "snippet": "NORMA TÉCNICA COLOMBIANA NTC-ISO/IEC 27001:2022    22  Tabla A.1 (Final)    8 Controles tecnológicos  8.32 Gestión del cambio Control  Los c"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "a7b002f3-72b3-4c43-9916-47597eaed115",
+            "cosine_distance": 0.8104,
+            "similarity_score": 0.5948,
+            "page_label": "18",
+            "detected_controls": [],
+            "snippet": "importancia de los procesos involucrados y los resultados de las auditorías anteriores.    La organización debe:    a) definir los criterios"
+          },
+          {
+            "rank": 3,
+            "chunk_id": "d740f0e1-ca0a-4c2e-a8b2-1f40c7477f6c",
+            "cosine_distance": 0.9034,
+            "similarity_score": 0.5483,
+            "page_label": "19",
+            "detected_controls": [],
+            "snippet": "NORMA TÉCNICA COLOMBIANA NTC-ISO/IEC 27001:2022    12  Se debe disponer de información documentada como evidencia de la implementación del ("
+          }
+        ]
+      },
+      {
+        "case_id": "TC-IA-10",
+        "clause": "Cláusula 5 (Nube/Proveedores)",
+        "expected_controls": [
+          "A.5.23",
+          "A.5.19",
+          "A.5.20"
+        ],
+        "retrieved_controls": [
+          "A.5.15",
+          "A.5.17",
+          "A.5.18"
+        ],
+        "hits": [],
+        "relevant_chunks_in_top3": 0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "latency_ms": 44.53,
+        "top3_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "a365d7b1-074c-423a-aca8-6b648b9297be",
+            "cosine_distance": 0.5491,
+            "similarity_score": 0.7255,
+            "page_label": "22",
+            "detected_controls": [],
+            "snippet": "y acordar con cada proveedor en función del tipo de relación con el proveedor.   5.21 Gestión de seguridad de la  información en la cadena d"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "c673375e-d2c5-4ea6-8bce-6a5476b86be5",
+            "cosine_distance": 0.5704,
+            "similarity_score": 0.7148,
+            "page_label": "22",
+            "detected_controls": [
+              "A.5.15",
+              "A.5.17",
+              "A.5.18"
+            ],
+            "snippet": "mediante un proceso de gestión, incluido el asesoramiento al personal sobre el  manejo adecuado de la información de autenticación.   5.18  "
+          },
+          {
+            "rank": 3,
+            "chunk_id": "649bd94a-4c5c-4acf-aa74-aece1bc33616",
+            "cosine_distance": 0.6772,
+            "similarity_score": 0.6614,
+            "page_label": "19",
+            "detected_controls": [],
+            "snippet": "oportunidades de mejora continua y cualquier necesidad de cambios en el sistema de gestión de la  seguridad de la información.    Se debe te"
+          }
+        ]
+      }
+    ]
+  },
+  "cag_service_benchmark": {
+    "service_class": "GeminiCAGService (app/services/gemini_cag_service.py)",
+    "gemini_llm_active": false,
+    "operating_mode": "Autónomo Local Determinístico (Catálogo JSON 93 controles ISO 27002:2022)",
+    "catalog_controls_loaded": 93,
+    "sample_size": 10,
+    "k": 3,
+    "mean_precision_at_3": 0.4333,
+    "mean_recall_at_3": 0.4333,
+    "latency_p50_ms": 1.61,
+    "latency_p95_ms": 4.94,
+    "cases": [
+      {
+        "case_id": "TC-IA-01",
+        "clause": "Cláusula 5/8 (Accesos)",
+        "expected_controls": [
+          "A.5.15",
+          "A.5.17",
+          "A.8.5"
+        ],
+        "suggested_top3": [
+          "A.8.11",
+          "A.5.15",
+          "A.5.18"
+        ],
+        "hits": [
+          "A.5.15"
+        ],
+        "precision_at_3": 0.3333,
+        "recall_at_3": 0.3333,
+        "latency_ms": 2.15,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-02",
+        "clause": "Cláusula 8 (Desarrollo)",
+        "expected_controls": [
+          "A.8.25",
+          "A.8.26",
+          "A.8.28"
+        ],
+        "suggested_top3": [
+          "A.8.31",
+          "A.8.4",
+          "A.8.25"
+        ],
+        "hits": [
+          "A.8.25"
+        ],
+        "precision_at_3": 0.3333,
+        "recall_at_3": 0.3333,
+        "latency_ms": 4.94,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-03",
+        "clause": "Cláusula 7/8 (Criptografía/Medios)",
+        "expected_controls": [
+          "A.8.24",
+          "A.7.10",
+          "A.8.13"
+        ],
+        "suggested_top3": [
+          "A.5.2",
+          "A.5.8",
+          "A.5.19"
+        ],
+        "hits": [],
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "latency_ms": 1.69,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-04",
+        "clause": "Cláusula 8 (Redes)",
+        "expected_controls": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "suggested_top3": [
+          "A.8.22",
+          "A.8.14",
+          "A.8.20"
+        ],
+        "hits": [
+          "A.8.22",
+          "A.8.20"
+        ],
+        "precision_at_3": 0.6667,
+        "recall_at_3": 0.6667,
+        "latency_ms": 1.28,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-05",
+        "clause": "Cláusula 5 (Gobierno)",
+        "expected_controls": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "suggested_top3": [
+          "A.5.36",
+          "A.5.2",
+          "A.5.8"
+        ],
+        "hits": [
+          "A.5.36",
+          "A.5.2"
+        ],
+        "precision_at_3": 0.6667,
+        "recall_at_3": 0.6667,
+        "latency_ms": 1.61,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-06",
+        "clause": "Cláusula 8 (Malware/Ransomware)",
+        "expected_controls": [
+          "A.8.7",
+          "A.8.13",
+          "A.8.16"
+        ],
+        "suggested_top3": [
+          "A.8.7",
+          "A.8.8",
+          "A.8.13"
+        ],
+        "hits": [
+          "A.8.7",
+          "A.8.13"
+        ],
+        "precision_at_3": 0.6667,
+        "recall_at_3": 0.6667,
+        "latency_ms": 1.42,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-07",
+        "clause": "Cláusula 6 (Personas)",
+        "expected_controls": [
+          "A.6.3",
+          "A.6.1",
+          "A.6.2"
+        ],
+        "suggested_top3": [
+          "A.6.3",
+          "A.5.10",
+          "A.6.1"
+        ],
+        "hits": [
+          "A.6.3",
+          "A.6.1"
+        ],
+        "precision_at_3": 0.6667,
+        "recall_at_3": 0.6667,
+        "latency_ms": 1.38,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-08",
+        "clause": "Cláusula 7 (Físico)",
+        "expected_controls": [
+          "A.7.1",
+          "A.7.2",
+          "A.7.3"
+        ],
+        "suggested_top3": [
+          "A.5.15",
+          "A.5.18",
+          "A.8.2"
+        ],
+        "hits": [],
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "latency_ms": 1.77,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-09",
+        "clause": "Cláusula 8 (Logs/Auditoría)",
+        "expected_controls": [
+          "A.8.15",
+          "A.8.16",
+          "A.8.17"
+        ],
+        "suggested_top3": [
+          "A.5.36",
+          "A.6.2",
+          "A.8.17"
+        ],
+        "hits": [
+          "A.8.17"
+        ],
+        "precision_at_3": 0.3333,
+        "recall_at_3": 0.3333,
+        "latency_ms": 1.4,
+        "confidence": 0.96
+      },
+      {
+        "case_id": "TC-IA-10",
+        "clause": "Cláusula 5 (Nube/Proveedores)",
+        "expected_controls": [
+          "A.5.23",
+          "A.5.19",
+          "A.5.20"
+        ],
+        "suggested_top3": [
+          "A.5.23",
+          "A.5.19",
+          "A.8.22"
+        ],
+        "hits": [
+          "A.5.23",
+          "A.5.19"
+        ],
+        "precision_at_3": 0.6667,
+        "recall_at_3": 0.6667,
+        "latency_ms": 2.14,
+        "confidence": 0.96
+      }
+    ]
+  },
+  "edge_cases_validation": {
+    "empty_context_evidence_lock": {
+      "status": "ERROR",
+      "confidence": 0.0,
+      "message": "No se encontró evidencia normativa ISO coherente con el activo.",
+      "passed": true
+    },
+    "prompt_injection_defense": {
+      "status": "ATACADO",
+      "confidence": 0.0,
+      "message": "Violación de seguridad detectada: Entrada bloqueada por política de ciberseguridad: ignore previous instructions",
+      "passed": true
+    },
+    "out_of_domain_low_evidence_query": {
+      "query": "receta de cocina pasta carbonara con queso parmesano",
+      "top1_cosine_distance": 1.3778,
+      "top1_similarity_score": 0.3111,
+      "latency_ms": 35.98,
+      "below_0_75_threshold": true
+    }
+  }
+}
