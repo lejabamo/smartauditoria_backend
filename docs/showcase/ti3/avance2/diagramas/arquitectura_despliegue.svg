@@ -4,38 +4,38 @@
     <style>
       .bg { fill: #FFFFFF; }
       .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #1A1A1A; }
-      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #4B5563; }
-      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #626262; }
+      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1A1A1A; }
       .h-w { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
-      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1F2937; }
-      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #4B5563; }
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1A1A1A; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #626262; }
       .badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; }
-      .box { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.3; rx: 8; }
-      .box-red { fill: #FEF2F2; stroke: #CC0000; stroke-width: 1.5; rx: 8; }
-      .box-blue { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.5; rx: 8; }
-      .box-green { fill: #F0FDF4; stroke: #15803D; stroke-width: 1.5; rx: 8; }
-      .box-amber { fill: #FFFBEB; stroke: #B45309; stroke-width: 1.5; rx: 8; }
-      .box-dark { fill: #1F2937; stroke: #111827; stroke-width: 1.5; rx: 8; }
-      .arr { stroke: #374151; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
-      .arr-red { stroke: #CC0000; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
-      .arr-dash { stroke: #6B7280; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
+      .box { fill: #F7F7F7; stroke: #E5E5E5; stroke-width: 1.3; rx: 8; }
+      .box-red { fill: #FAF5F5; stroke: #9B1D1C; stroke-width: 1.5; rx: 8; }
+      .box-blue { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .box-green { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .box-amber { fill: #F7F7F7; stroke: #454545; stroke-width: 1.5; rx: 8; }
+      .box-dark { fill: #1A1A1A; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .arr { stroke: #454545; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .arr-red { stroke: #9B1D1C; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
+      .arr-dash { stroke: #626262; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#454545"/>
     </marker>
     <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC0000"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1D1C"/>
     </marker>
   </defs>
 
   <rect class="bg" width="960" height="440"/>
 
-  <rect x="0" y="0" width="960" height="44" fill="#1F2937"/>
+  <rect x="0" y="0" width="960" height="44" fill="#1A1A1A"/>
   <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 4. Arquitectura de Despliegue por Ambientes (Desarrollo Local, Staging Docker y Producción VPS)</text>
 
   <!-- Ambiente 1: Local Dev -->
   <rect x="20" y="64" width="290" height="354" class="box-blue"/>
-  <rect x="20" y="64" width="290" height="30" fill="#1D4ED8" rx="6"/>
+  <rect x="20" y="64" width="290" height="30" fill="#1A1A1A" rx="6"/>
   <text x="34" y="84" class="h-w">1. Ambiente Local / Pruebas (Activo TI3)</text>
   <text x="34" y="112" class="h">Rama: feature/ti3-avance2-integracion</text>
   <rect x="34" y="124" width="262" height="58" class="box"/>
@@ -60,7 +60,7 @@
 
   <!-- Ambiente 2: Docker Compose Staging -->
   <rect x="335" y="64" width="290" height="354" class="box-amber"/>
-  <rect x="335" y="64" width="290" height="30" fill="#B45309" rx="6"/>
+  <rect x="335" y="64" width="290" height="30" fill="#454545" rx="6"/>
   <text x="349" y="84" class="h-w">2. Orquestación Docker (Staging Previsto)</text>
   <text x="349" y="112" class="h">docker-compose.yml (5 contenedores)</text>
 
@@ -90,7 +90,7 @@
 
   <!-- Ambiente 3: Producción VPS -->
   <rect x="650" y="64" width="290" height="354" class="box-red"/>
-  <rect x="650" y="64" width="290" height="30" fill="#CC0000" rx="6"/>
+  <rect x="650" y="64" width="290" height="30" fill="#9B1D1C" rx="6"/>
   <text x="664" y="84" class="h-w">3. Producción VPS (Congelado TI2)</text>
   <text x="664" y="112" class="h">Línea base V3.x (Sin cambios TI3 aún)</text>
 

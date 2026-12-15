@@ -4,33 +4,33 @@
     <style>
       .bg { fill: #FFFFFF; }
       .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #1A1A1A; }
-      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #4B5563; }
-      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #626262; }
+      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1A1A1A; }
       .h-w { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
-      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1F2937; }
-      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #4B5563; }
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1A1A1A; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #626262; }
       .badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; }
-      .box { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.3; rx: 8; }
-      .box-red { fill: #FEF2F2; stroke: #CC0000; stroke-width: 1.5; rx: 8; }
-      .box-blue { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.5; rx: 8; }
-      .box-green { fill: #F0FDF4; stroke: #15803D; stroke-width: 1.5; rx: 8; }
-      .box-amber { fill: #FFFBEB; stroke: #B45309; stroke-width: 1.5; rx: 8; }
-      .box-dark { fill: #1F2937; stroke: #111827; stroke-width: 1.5; rx: 8; }
-      .arr { stroke: #374151; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
-      .arr-red { stroke: #CC0000; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
-      .arr-dash { stroke: #6B7280; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
+      .box { fill: #F7F7F7; stroke: #E5E5E5; stroke-width: 1.3; rx: 8; }
+      .box-red { fill: #FAF5F5; stroke: #9B1D1C; stroke-width: 1.5; rx: 8; }
+      .box-blue { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .box-green { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .box-amber { fill: #F7F7F7; stroke: #454545; stroke-width: 1.5; rx: 8; }
+      .box-dark { fill: #1A1A1A; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .arr { stroke: #454545; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .arr-red { stroke: #9B1D1C; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
+      .arr-dash { stroke: #626262; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#454545"/>
     </marker>
     <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC0000"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1D1C"/>
     </marker>
   </defs>
 
   <rect class="bg" width="960" height="380"/>
 
-  <rect x="0" y="0" width="960" height="44" fill="#CC0000"/>
+  <rect x="0" y="0" width="960" height="44" fill="#9B1D1C"/>
   <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 11. Resultados Empíricos Comparativos: RAG Vectorial vs. CAG Autónomo Local (n = 10 consultas, 15/12/2026)</text>
 
   <!-- Panel Izquierdo: Cobertura y Precision@3 -->
@@ -38,8 +38,8 @@
   <text x="36" y="86" class="h">Calidad de Recuperación y Cobertura del Catálogo (%)</text>
 
   <!-- Ejes -->
-  <line x1="70" y1="276" x2="444" y2="276" stroke="#6B7280" stroke-width="1.2"/>
-  <line x1="70" y1="112" x2="70" y2="276" stroke="#6B7280" stroke-width="1.2"/>
+  <line x1="70" y1="276" x2="444" y2="276" stroke="#626262" stroke-width="1.2"/>
+  <line x1="70" y1="112" x2="70" y2="276" stroke="#626262" stroke-width="1.2"/>
   <text x="62" y="116" class="ts" text-anchor="end">100%</text>
   <text x="62" y="196" class="ts" text-anchor="end">50%</text>
   <text x="62" y="278" class="ts" text-anchor="end">0%</text>
@@ -47,19 +47,19 @@
 
   <!-- Grupo 1: Cobertura ISO 27002 (height max 164px) -->
   <!-- RAG 38.71% -> 63.5px -->
-  <rect x="108" y="212.5" width="52" height="63.5" fill="#9CA3AF" rx="4"/>
+  <rect x="108" y="212.5" width="52" height="63.5" fill="#8C8C8C" rx="4"/>
   <text x="134" y="206" class="h" text-anchor="middle" style="font-size:10px;">38.71%</text>
   <!-- CAG 100% -> 164px -->
-  <rect x="168" y="112" width="52" height="164" fill="#CC0000" rx="4"/>
-  <text x="194" y="106" class="h" text-anchor="middle" style="font-size:10px;fill:#CC0000;">100%</text>
+  <rect x="168" y="112" width="52" height="164" fill="#9B1D1C" rx="4"/>
+  <text x="194" y="106" class="h" text-anchor="middle" style="font-size:10px;fill:#9B1D1C;">100%</text>
   <text x="164" y="296" class="h" text-anchor="middle" style="font-size:10.5px;">Cobertura 93 Controles</text>
   <text x="164" y="310" class="ts" text-anchor="middle">(36/93 vs. 93/93)</text>
 
   <!-- Grupo 2: Precision@3 (16.67% -> 27.3px, 43.33% -> 71.1px) -->
-  <rect x="284" y="248.7" width="52" height="27.3" fill="#9CA3AF" rx="4"/>
+  <rect x="284" y="248.7" width="52" height="27.3" fill="#8C8C8C" rx="4"/>
   <text x="310" y="242" class="h" text-anchor="middle" style="font-size:10px;">16.67%</text>
-  <rect x="344" y="204.9" width="52" height="71.1" fill="#15803D" rx="4"/>
-  <text x="370" y="198" class="h" text-anchor="middle" style="font-size:10px;fill:#15803D;">43.33%</text>
+  <rect x="344" y="204.9" width="52" height="71.1" fill="#9B1D1C" rx="4"/>
+  <text x="370" y="198" class="h" text-anchor="middle" style="font-size:10px;fill:#9B1D1C;">43.33%</text>
   <text x="340" y="296" class="h" text-anchor="middle" style="font-size:10.5px;">Precision@3 (n=10)</text>
   <text x="340" y="310" class="ts" text-anchor="middle">(0.1667 vs. 0.4333 — 2.6×)</text>
 
@@ -67,29 +67,29 @@
   <rect x="492" y="62" width="448" height="262" class="box"/>
   <text x="508" y="86" class="h">Latencia de Inferencia Medida (milisegundos — menor es mejor)</text>
 
-  <line x1="550" y1="276" x2="916" y2="276" stroke="#6B7280" stroke-width="1.2"/>
-  <line x1="550" y1="112" x2="550" y2="276" stroke="#6B7280" stroke-width="1.2"/>
+  <line x1="550" y1="276" x2="916" y2="276" stroke="#626262" stroke-width="1.2"/>
+  <line x1="550" y1="112" x2="550" y2="276" stroke="#626262" stroke-width="1.2"/>
   <text x="542" y="116" class="ts" text-anchor="end">350ms</text>
   <text x="542" y="196" class="ts" text-anchor="end">175ms</text>
   <text x="542" y="278" class="ts" text-anchor="end">0ms</text>
   <line x1="550" y1="194" x2="916" y2="194" stroke="#E5E7EB" stroke-dasharray="3,3"/>
 
   <!-- Grupo 1: p50 (40.27ms -> 18.9px, 1.61ms -> 4px min visible) -->
-  <rect x="590" y="257" width="52" height="19" fill="#9CA3AF" rx="4"/>
+  <rect x="590" y="257" width="52" height="19" fill="#8C8C8C" rx="4"/>
   <text x="616" y="250" class="h" text-anchor="middle" style="font-size:10px;">40.27 ms</text>
-  <rect x="650" y="271" width="52" height="5" fill="#1D4ED8" rx="2"/>
-  <text x="676" y="264" class="h" text-anchor="middle" style="font-size:10px;fill:#1D4ED8;">1.61 ms</text>
+  <rect x="650" y="271" width="52" height="5" fill="#9B1D1C" rx="2"/>
+  <text x="676" y="264" class="h" text-anchor="middle" style="font-size:10px;fill:#9B1D1C;">1.61 ms</text>
   <text x="646" y="296" class="h" text-anchor="middle" style="font-size:10.5px;">Latencia p50</text>
 
   <!-- Grupo 2: p95 (340.02ms -> 159.3px, 4.94ms -> 6px) -->
-  <rect x="760" y="116.7" width="52" height="159.3" fill="#9CA3AF" rx="4"/>
+  <rect x="760" y="116.7" width="52" height="159.3" fill="#8C8C8C" rx="4"/>
   <text x="786" y="110" class="h" text-anchor="middle" style="font-size:10px;">340.02 ms</text>
-  <rect x="820" y="270" width="52" height="6" fill="#1D4ED8" rx="2"/>
-  <text x="846" y="263" class="h" text-anchor="middle" style="font-size:10px;fill:#1D4ED8;">4.94 ms</text>
+  <rect x="820" y="270" width="52" height="6" fill="#9B1D1C" rx="2"/>
+  <text x="846" y="263" class="h" text-anchor="middle" style="font-size:10px;fill:#9B1D1C;">4.94 ms</text>
   <text x="816" y="296" class="h" text-anchor="middle" style="font-size:10.5px;">Latencia p95</text>
 
   <!-- Nota metodológica obligatoria -->
   <rect x="20" y="334" width="920" height="36" class="box-amber"/>
-  <text x="34" y="356" class="ts" style="fill:#78350F;font-weight:700;">Límites experimentales: Muestra exploratoria n = 10 consultas (no extrapolable como garantía general). CAG operó en modo autónomo local (has_gemini=False). RAGAS (SCRUM-47) pendiente.</text>
+  <text x="34" y="356" class="ts" style="fill:#454545;font-weight:700;">Límites experimentales: Muestra exploratoria n = 10 consultas (no extrapolable como garantía general). CAG operó en modo autónomo local (has_gemini=False). RAGAS (SCRUM-47) pendiente.</text>
 
 </svg>

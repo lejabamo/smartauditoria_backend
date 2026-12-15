@@ -4,41 +4,41 @@
     <style>
       .bg { fill: #FFFFFF; }
       .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #1A1A1A; }
-      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #4B5563; }
-      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #626262; }
+      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1A1A1A; }
       .h-w { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
-      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1F2937; }
-      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #4B5563; }
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1A1A1A; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #626262; }
       .badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; }
-      .box { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.3; rx: 8; }
-      .box-red { fill: #FEF2F2; stroke: #CC0000; stroke-width: 1.5; rx: 8; }
-      .box-blue { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.5; rx: 8; }
-      .box-green { fill: #F0FDF4; stroke: #15803D; stroke-width: 1.5; rx: 8; }
-      .box-amber { fill: #FFFBEB; stroke: #B45309; stroke-width: 1.5; rx: 8; }
-      .box-dark { fill: #1F2937; stroke: #111827; stroke-width: 1.5; rx: 8; }
-      .arr { stroke: #374151; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
-      .arr-red { stroke: #CC0000; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
-      .arr-dash { stroke: #6B7280; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
+      .box { fill: #F7F7F7; stroke: #E5E5E5; stroke-width: 1.3; rx: 8; }
+      .box-red { fill: #FAF5F5; stroke: #9B1D1C; stroke-width: 1.5; rx: 8; }
+      .box-blue { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .box-green { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .box-amber { fill: #F7F7F7; stroke: #454545; stroke-width: 1.5; rx: 8; }
+      .box-dark { fill: #1A1A1A; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .arr { stroke: #454545; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .arr-red { stroke: #9B1D1C; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
+      .arr-dash { stroke: #626262; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#454545"/>
     </marker>
     <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC0000"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1D1C"/>
     </marker>
   </defs>
 
   <rect class="bg" width="1040" height="520"/>
 
-  <rect x="0" y="0" width="1040" height="44" fill="#CC0000"/>
+  <rect x="0" y="0" width="1040" height="44" fill="#9B1D1C"/>
   <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 5. Proceso Operativo SGSI en Notación BPMN 2.0 (Fuente XML: proceso_sgsi_operativo_v4.bpmn)</text>
 
   <!-- Carril 1: Operador -->
-  <rect x="16" y="56" width="1008" height="128" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
-  <rect x="16" y="56" width="38" height="128" fill="#FEF2F2" stroke="#CC0000"/>
-  <text x="39" y="120" class="h" style="fill:#CC0000;font-size:10px;" transform="rotate(-90 39 120)" text-anchor="middle">Operador SGSI</text>
+  <rect x="16" y="56" width="1008" height="128" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2"/>
+  <rect x="16" y="56" width="38" height="128" fill="#FAF5F5" stroke="#9B1D1C"/>
+  <text x="39" y="120" class="h" style="fill:#9B1D1C;font-size:10px;" transform="rotate(-90 39 120)" text-anchor="middle">Operador SGSI</text>
 
-  <circle cx="80" cy="118" r="14" fill="#DCFCE7" stroke="#15803D" stroke-width="2.2"/>
+  <circle cx="80" cy="118" r="14" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2.2"/>
   <text x="80" y="148" class="ts" text-anchor="middle">Inicio</text>
 
   <rect x="114" y="84" width="114" height="68" class="box-blue"/>
@@ -62,8 +62,8 @@
   <text x="585" y="134" class="ts" text-anchor="middle">CAG + Action Chips</text>
 
   <!-- Compuerta XOR -->
-  <polygon points="694,94 720,118 694,142 668,118" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
-  <text x="694" y="123" class="h" text-anchor="middle" style="fill:#B45309;font-size:14px;">×</text>
+  <polygon points="694,94 720,118 694,142 668,118" fill="#F7F7F7" stroke="#454545" stroke-width="2"/>
+  <text x="694" y="123" class="h" text-anchor="middle" style="fill:#454545;font-size:14px;">×</text>
   <text x="694" y="158" class="ts" text-anchor="middle">¿&gt; Apetito?</text>
 
   <rect x="748" y="66" width="118" height="46" class="box-amber"/>
@@ -90,9 +90,9 @@
   <path d="M 866 146 L 892 128" class="arr"/>
 
   <!-- Carril 2: Custodio (TO-BE explícito) -->
-  <rect x="16" y="184" width="1008" height="92" fill="#FFFBEB" stroke="#9CA3AF" stroke-width="1.2"/>
-  <rect x="16" y="184" width="38" height="92" fill="#FEF3C7" stroke="#B45309"/>
-  <text x="39" y="230" class="h" style="fill:#B45309;font-size:10px;" transform="rotate(-90 39 230)" text-anchor="middle">Custodio</text>
+  <rect x="16" y="184" width="1008" height="92" fill="#F7F7F7" stroke="#8C8C8C" stroke-width="1.2"/>
+  <rect x="16" y="184" width="38" height="92" fill="#F7F7F7" stroke="#454545"/>
+  <text x="39" y="230" class="h" style="fill:#454545;font-size:10px;" transform="rotate(-90 39 230)" text-anchor="middle">Custodio</text>
 
   <rect x="114" y="200" width="230" height="58" class="box-amber" stroke-dasharray="5,3"/>
   <text x="229" y="220" class="h" text-anchor="middle" style="font-size:10px;">Validar Ficha 27 Cols y CIA (1-5)</text>
@@ -106,9 +106,9 @@
   <path d="M 807 170 L 807 200" class="arr-dash"/>
 
   <!-- Carril 3: Servicios Automatizados SmartAuditorIA -->
-  <rect x="16" y="276" width="1008" height="114" fill="#F8FAFC" stroke="#9CA3AF" stroke-width="1.2"/>
-  <rect x="16" y="276" width="38" height="114" fill="#EFF6FF" stroke="#1D4ED8"/>
-  <text x="39" y="333" class="h" style="fill:#1D4ED8;font-size:10px;" transform="rotate(-90 39 333)" text-anchor="middle">Servicios TI</text>
+  <rect x="16" y="276" width="1008" height="114" fill="#F7F7F7" stroke="#8C8C8C" stroke-width="1.2"/>
+  <rect x="16" y="276" width="38" height="114" fill="#F7F7F7" stroke="#1A1A1A"/>
+  <text x="39" y="333" class="h" style="fill:#1A1A1A;font-size:10px;" transform="rotate(-90 39 333)" text-anchor="middle">Servicios TI</text>
 
   <rect x="74" y="294" width="150" height="74" class="box"/>
   <text x="149" y="314" class="h" text-anchor="middle" style="font-size:10px;">⚙ Validar Sesión JWT</text>
@@ -139,9 +139,9 @@
   <path d="M 950 152 L 950 294" class="arr"/>
 
   <!-- Carril 4: Auditor / Control Interno -->
-  <rect x="16" y="390" width="1008" height="114" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
-  <rect x="16" y="390" width="38" height="114" fill="#F0FDF4" stroke="#15803D"/>
-  <text x="39" y="447" class="h" style="fill:#15803D;font-size:10px;" transform="rotate(-90 39 447)" text-anchor="middle">Auditor SGSI</text>
+  <rect x="16" y="390" width="1008" height="114" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2"/>
+  <rect x="16" y="390" width="38" height="114" fill="#F7F7F7" stroke="#1A1A1A"/>
+  <text x="39" y="447" class="h" style="fill:#1A1A1A;font-size:10px;" transform="rotate(-90 39 447)" text-anchor="middle">Auditor SGSI</text>
 
   <rect x="242" y="410" width="230" height="68" class="box-green"/>
   <text x="357" y="430" class="h" text-anchor="middle" style="font-size:10px;">Monitorear Dashboard y KPIs</text>
@@ -153,7 +153,7 @@
   <text x="670" y="446" class="ts" text-anchor="middle">GET/PUT /api/auditorias/&lt;id&gt; (403 Consultor)</text>
   <text x="670" y="462" class="ts" text-anchor="middle">HU-038 [API OK / Modales UI pendientes]</text>
 
-  <circle cx="950" cy="444" r="15" fill="#FEE2E2" stroke="#CC0000" stroke-width="4"/>
+  <circle cx="950" cy="444" r="15" fill="#FAF5F5" stroke="#9B1D1C" stroke-width="4"/>
   <text x="950" y="476" class="ts" text-anchor="middle">Fin: Trazabilidad SGSI</text>
 
   <path d="M 909 368 L 909 398 L 357 398 L 357 410" class="arr"/>

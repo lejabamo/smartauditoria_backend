@@ -4,33 +4,33 @@
     <style>
       .bg { fill: #FFFFFF; }
       .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #1A1A1A; }
-      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #4B5563; }
-      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #626262; }
+      .h { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1A1A1A; }
       .h-w { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
-      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1F2937; }
-      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #4B5563; }
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #1A1A1A; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #626262; }
       .badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; }
-      .box { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.3; rx: 8; }
-      .box-red { fill: #FEF2F2; stroke: #CC0000; stroke-width: 1.5; rx: 8; }
-      .box-blue { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.5; rx: 8; }
-      .box-green { fill: #F0FDF4; stroke: #15803D; stroke-width: 1.5; rx: 8; }
-      .box-amber { fill: #FFFBEB; stroke: #B45309; stroke-width: 1.5; rx: 8; }
-      .box-dark { fill: #1F2937; stroke: #111827; stroke-width: 1.5; rx: 8; }
-      .arr { stroke: #374151; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
-      .arr-red { stroke: #CC0000; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
-      .arr-dash { stroke: #6B7280; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
+      .box { fill: #F7F7F7; stroke: #E5E5E5; stroke-width: 1.3; rx: 8; }
+      .box-red { fill: #FAF5F5; stroke: #9B1D1C; stroke-width: 1.5; rx: 8; }
+      .box-blue { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .box-green { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .box-amber { fill: #F7F7F7; stroke: #454545; stroke-width: 1.5; rx: 8; }
+      .box-dark { fill: #1A1A1A; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
+      .arr { stroke: #454545; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .arr-red { stroke: #9B1D1C; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
+      .arr-dash { stroke: #626262; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#454545"/>
     </marker>
     <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC0000"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1D1C"/>
     </marker>
   </defs>
 
   <rect class="bg" width="980" height="320"/>
 
-  <rect x="0" y="0" width="980" height="44" fill="#CC0000"/>
+  <rect x="0" y="0" width="980" height="44" fill="#9B1D1C"/>
   <text x="20" y="27" class="h-w" style="font-size:14px;">Figura 7. Pipeline ETL de Carga Masiva Institucional .xlsm (27 Cabeceras Reales Cauca — SCRUM-55 / HU-034)</text>
 
   <rect x="18" y="68" width="142" height="142" class="box-blue"/>
@@ -39,7 +39,7 @@
   <text x="28" y="128" class="ts">• Guarda 50 MB (413)</text>
   <text x="28" y="144" class="ts">• openpyxl read_only</text>
   <text x="28" y="160" class="ts">• data_only=True</text>
-  <text x="28" y="176" class="ts" style="fill:#15803D;font-weight:700;">• 0 ejecución macros</text>
+  <text x="28" y="176" class="ts" style="fill:#1A1A1A;font-weight:700;">• 0 ejecución macros</text>
 
   <rect x="182" y="68" width="150" height="142" class="box-amber"/>
   <text x="257" y="90" class="h" text-anchor="middle">2. Detección Hoja</text>
@@ -83,7 +83,7 @@
   <text x="862" y="130" class="ts" style="fill:#E5E7EB;">• omitidos_dup</text>
   <text x="862" y="146" class="ts" style="fill:#E5E7EB;">• errores[]</text>
   <text x="862" y="162" class="ts" style="fill:#E5E7EB;">• macros_exec</text>
-  <text x="862" y="178" class="ts" style="fill:#86EFAC;font-weight:700;">  = False</text>
+  <text x="862" y="178" class="ts" style="fill:#FFFFFF;font-weight:700;">  = False</text>
 
   <path d="M 160 139 L 182 139" class="arr"/>
   <path d="M 332 139 L 354 139" class="arr"/>

@@ -14,11 +14,11 @@
     el.innerHTML =
       '<div class="lightbox-dialog">' +
       '  <div class="lightbox-header">' +
-      '    <div><div class="lightbox-title" id="saLightboxTitle"></div><div id="saLightboxMeta" style="font-size:0.74rem;color:#64748B;"></div></div>' +
+      '    <div><div class="lightbox-title" id="saLightboxTitle"></div><div id="saLightboxMeta" style="font-size:0.74rem;color:#626262;"></div></div>' +
       '    <button type="button" class="lightbox-close" id="saLightboxClose" aria-label="Cerrar vista ampliada">Cerrar (ESC)</button>' +
       '  </div>' +
       '  <div class="lightbox-media"><img id="saLightboxImg" src="" alt="" /></div>' +
-      '  <div class="lightbox-caption"><span id="saLightboxDesc"></span><a id="saLightboxLink" href="#" target="_blank" rel="noopener" style="display:none;color:#CC0000;font-weight:700;text-decoration:none;">Abrir fuente externa ↗</a></div>' +
+      '  <div class="lightbox-caption"><span id="saLightboxDesc"></span><a id="saLightboxLink" href="#" target="_blank" rel="noopener" style="display:none;color:#9B1D1C;font-weight:700;text-decoration:none;">Abrir fuente externa ↗</a></div>' +
       '</div>';
     document.body.appendChild(el);
 

@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Inter, Segoe UI, Arial, sans-serif">
-  <rect width="960" height="360" fill="#F8FAFC" rx="12"/>
-  <text x="480" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">C4 Nivel 1 — Diagrama de Contexto: SmartAuditorIA SGSI (V4.0)</text>
+  <rect width="960" height="360" fill="#F7F7F7" rx="12"/>
+  <text x="480" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#1A1A1A">C4 Nivel 1 — Diagrama de Contexto: SmartAuditorIA SGSI (V4.0)</text>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#626262"/>
     </marker>
   </defs>
   <!-- Actors -->
-  <rect x="40" y="60" width="230" height="72" rx="10" fill="#1D4ED8"/>
+  <rect x="40" y="60" width="230" height="72" rx="10" fill="#1A1A1A"/>
   <text x="155" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Operador / Evaluador SGSI</text>
-  <text x="155" y="108" text-anchor="middle" font-size="10" fill="#DBEAFE">Secretaría de Educación Cauca</text>
+  <text x="155" y="108" text-anchor="middle" font-size="10" fill="#F7F7F7">Secretaría de Educación Cauca</text>
 
-  <rect x="365" y="60" width="230" height="72" rx="10" fill="#1D4ED8"/>
+  <rect x="365" y="60" width="230" height="72" rx="10" fill="#1A1A1A"/>
   <text x="480" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Auditor SGSI / Control Interno</text>
-  <text x="480" y="108" text-anchor="middle" font-size="10" fill="#DBEAFE">Consulta SoA, Riesgos y Hallazgos</text>
+  <text x="480" y="108" text-anchor="middle" font-size="10" fill="#F7F7F7">Consulta SoA, Riesgos y Hallazgos</text>
 
-  <rect x="690" y="60" width="230" height="72" rx="10" fill="#1D4ED8"/>
+  <rect x="690" y="60" width="230" height="72" rx="10" fill="#1A1A1A"/>
   <text x="805" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Administrador del Sistema</text>
-  <text x="805" y="108" text-anchor="middle" font-size="10" fill="#DBEAFE">Gestión de Usuarios y Roles RBAC</text>
+  <text x="805" y="108" text-anchor="middle" font-size="10" fill="#F7F7F7">Gestión de Usuarios y Roles RBAC</text>
 
   <!-- Arrows to System -->
-  <line x1="155" y1="132" x2="380" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="480" y1="132" x2="480" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="805" y1="132" x2="580" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="155" y1="132" x2="380" y2="185" stroke="#626262" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="480" y1="132" x2="480" y2="180" stroke="#626262" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="805" y1="132" x2="580" y2="185" stroke="#626262" stroke-width="2" marker-end="url(#arr)"/>
 
   <!-- Core System -->
-  <rect x="280" y="182" width="400" height="78" rx="12" fill="#CC0000"/>
+  <rect x="280" y="182" width="400" height="78" rx="12" fill="#9B1D1C"/>
   <text x="480" y="212" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">SmartAuditorIA SGSI (V4.0)</text>
-  <text x="480" y="233" text-anchor="middle" font-size="11" fill="#FEE2E2">Plataforma Web de Activos, Riesgos, Auditoría e IA</text>
-  <text x="480" y="249" text-anchor="middle" font-size="9.5" fill="#FECACA">React SPA • Flask Core API • FastAPI Engine • MariaDB • ChromaDB</text>
+  <text x="480" y="233" text-anchor="middle" font-size="11" fill="#FAF5F5">Plataforma Web de Activos, Riesgos, Auditoría e IA</text>
+  <text x="480" y="249" text-anchor="middle" font-size="9.5" fill="#DFBDBD">React SPA • Flask Core API • FastAPI Engine • MariaDB • ChromaDB</text>
 
   <!-- External Dependencies -->
-  <line x1="360" y1="260" x2="230" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="600" y1="260" x2="730" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="360" y1="260" x2="230" y2="292" stroke="#626262" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="600" y1="260" x2="730" y2="292" stroke="#626262" stroke-width="2" marker-end="url(#arr)"/>
 
-  <rect x="80" y="294" width="310" height="50" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
-  <text x="235" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Plantilla Institucional .xlsm (Cauca)</text>
-  <text x="235" y="333" text-anchor="middle" font-size="9.5" fill="#475569">27 columnas reales • Lectura segura sin macros</text>
+  <rect x="80" y="294" width="310" height="50" rx="8" fill="#E5E5E5" stroke="#626262" stroke-width="1.5"/>
+  <text x="235" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">Plantilla Institucional .xlsm (Cauca)</text>
+  <text x="235" y="333" text-anchor="middle" font-size="9.5" fill="#626262">27 columnas reales • Lectura segura sin macros</text>
 
-  <rect x="570" y="294" width="310" height="50" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
-  <text x="725" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Marco Normativo SGSI / MIPG</text>
-  <text x="725" y="333" text-anchor="middle" font-size="9.5" fill="#475569">ISO/IEC 27001/27002:2022 • ISO 27005 • DAFP V7</text>
+  <rect x="570" y="294" width="310" height="50" rx="8" fill="#E5E5E5" stroke="#626262" stroke-width="1.5"/>
+  <text x="725" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">Marco Normativo SGSI / MIPG</text>
+  <text x="725" y="333" text-anchor="middle" font-size="9.5" fill="#626262">ISO/IEC 27001/27002:2022 • ISO 27005 • DAFP V7</text>
 </svg>

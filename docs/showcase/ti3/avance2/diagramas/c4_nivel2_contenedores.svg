@@ -1,68 +1,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 370" font-family="Inter, Segoe UI, Arial, sans-serif">
-  <rect width="980" height="370" fill="#F8FAFC" rx="12"/>
-  <text x="490" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A">C4 Nivel 2 — Contenedores de Software Integrados (AS-IS Verificado)</text>
+  <rect width="980" height="370" fill="#F7F7F7" rx="12"/>
+  <text x="490" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#1A1A1A">C4 Nivel 2 — Contenedores de Software Integrados (AS-IS Verificado)</text>
   <defs>
     <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#454545"/>
     </marker>
   </defs>
 
   <!-- Client -->
-  <rect x="24" y="95" width="185" height="145" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="116" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E40AF">Frontend SPA</text>
-  <text x="116" y="140" text-anchor="middle" font-size="10" fill="#334155">React 19.1 • TypeScript • Vite 7</text>
-  <line x1="38" y1="152" x2="195" y2="152" stroke="#BFDBFE"/>
-  <text x="116" y="170" text-anchor="middle" font-size="9.5" fill="#475569">• AuthContext + IdleModal</text>
-  <text x="116" y="186" text-anchor="middle" font-size="9.5" fill="#475569">• Dashboard (allSettled)</text>
-  <text x="116" y="202" text-anchor="middle" font-size="9.5" fill="#475569">• Wizard + ErrorBoundary</text>
-  <text x="116" y="218" text-anchor="middle" font-size="9.5" fill="#475569">• Matriz DAFP V7 5×5</text>
+  <rect x="24" y="95" width="185" height="145" rx="10" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2"/>
+  <text x="116" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1A1A1A">Frontend SPA</text>
+  <text x="116" y="140" text-anchor="middle" font-size="10" fill="#454545">React 19.1 • TypeScript • Vite 7</text>
+  <line x1="38" y1="152" x2="195" y2="152" stroke="#CCCCCC"/>
+  <text x="116" y="170" text-anchor="middle" font-size="9.5" fill="#626262">• AuthContext + IdleModal</text>
+  <text x="116" y="186" text-anchor="middle" font-size="9.5" fill="#626262">• Dashboard (allSettled)</text>
+  <text x="116" y="202" text-anchor="middle" font-size="9.5" fill="#626262">• Wizard + ErrorBoundary</text>
+  <text x="116" y="218" text-anchor="middle" font-size="9.5" fill="#626262">• Matriz DAFP V7 5×5</text>
 
-  <line x1="209" y1="167" x2="264" y2="167" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
-  <text x="236" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">JWT</text>
+  <line x1="209" y1="167" x2="264" y2="167" stroke="#454545" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="236" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1A1A">JWT</text>
 
   <!-- Core API -->
-  <rect x="266" y="75" width="230" height="185" rx="10" fill="#FEF2F2" stroke="#CC0000" stroke-width="2"/>
-  <text x="381" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991B1B">Backend Core API (:5000)</text>
-  <text x="381" y="120" text-anchor="middle" font-size="10" fill="#334155">Python 3.12 • Flask • SQLAlchemy</text>
-  <line x1="280" y1="132" x2="482" y2="132" stroke="#FECACA"/>
-  <text x="381" y="152" text-anchor="middle" font-size="9.5" fill="#475569">• @require_auth / RBAC 401 &amp; 403</text>
-  <text x="381" y="170" text-anchor="middle" font-size="9.5" fill="#475569">• ETL openpyxl (.xlsm sin macros)</text>
-  <text x="381" y="188" text-anchor="middle" font-size="9.5" fill="#475569">• Evaluaciones, SoA y Auditorías</text>
-  <text x="381" y="206" text-anchor="middle" font-size="9.5" fill="#475569">• RAGClientV2 (HTTP + Fallback)</text>
-  <text x="381" y="226" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">51 Tests Pytest Verdes</text>
+  <rect x="266" y="75" width="230" height="185" rx="10" fill="#FAF5F5" stroke="#9B1D1C" stroke-width="2"/>
+  <text x="381" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9B1D1C">Backend Core API (:5000)</text>
+  <text x="381" y="120" text-anchor="middle" font-size="10" fill="#454545">Python 3.12 • Flask • SQLAlchemy</text>
+  <line x1="280" y1="132" x2="482" y2="132" stroke="#DFBDBD"/>
+  <text x="381" y="152" text-anchor="middle" font-size="9.5" fill="#626262">• @require_auth / RBAC 401 &amp; 403</text>
+  <text x="381" y="170" text-anchor="middle" font-size="9.5" fill="#626262">• ETL openpyxl (.xlsm sin macros)</text>
+  <text x="381" y="188" text-anchor="middle" font-size="9.5" fill="#626262">• Evaluaciones, SoA y Auditorías</text>
+  <text x="381" y="206" text-anchor="middle" font-size="9.5" fill="#626262">• RAGClientV2 (HTTP + Fallback)</text>
+  <text x="381" y="226" text-anchor="middle" font-size="9" font-weight="700" fill="#9B1D1C">51 Tests Pytest Verdes</text>
 
   <!-- Arrow to Engine -->
-  <line x1="496" y1="125" x2="572" y2="108" stroke="#047857" stroke-width="2" marker-end="url(#arr2)"/>
-  <text x="534" y="104" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">X-API-KEY</text>
+  <line x1="496" y1="125" x2="572" y2="108" stroke="#1A1A1A" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="534" y="104" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1A1A1A">X-API-KEY</text>
 
   <!-- Engine IA -->
-  <rect x="574" y="54" width="215" height="122" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <rect x="574" y="54" width="215" height="122" rx="10" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2"/>
   <text x="681" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">Motor IA FastAPI (:8001)</text>
-  <text x="681" y="97" text-anchor="middle" font-size="9.5" fill="#334155">Middleware security_barrier (403)</text>
-  <text x="681" y="116" text-anchor="middle" font-size="9.5" fill="#475569">• GeminiCAGService (93 controles)</text>
-  <text x="681" y="133" text-anchor="middle" font-size="9.5" fill="#475569">• RAGPipeline + Evidence Lock</text>
-  <text x="681" y="150" text-anchor="middle" font-size="9.5" fill="#475569">• PromptSanitizer (Blue Team)</text>
+  <text x="681" y="97" text-anchor="middle" font-size="9.5" fill="#454545">Middleware security_barrier (403)</text>
+  <text x="681" y="116" text-anchor="middle" font-size="9.5" fill="#626262">• GeminiCAGService (93 controles)</text>
+  <text x="681" y="133" text-anchor="middle" font-size="9.5" fill="#626262">• RAGPipeline + Evidence Lock</text>
+  <text x="681" y="150" text-anchor="middle" font-size="9.5" fill="#626262">• PromptSanitizer (Blue Team)</text>
   <text x="681" y="167" text-anchor="middle" font-size="9" font-weight="700" fill="#065F46">35 Tests Pytest Verdes</text>
 
   <!-- ChromaDB -->
-  <line x1="789" y1="115" x2="825" y2="115" stroke="#7C3AED" stroke-width="2" marker-end="url(#arr2)"/>
-  <rect x="827" y="65" width="132" height="100" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <line x1="789" y1="115" x2="825" y2="115" stroke="#454545" stroke-width="2" marker-end="url(#arr2)"/>
+  <rect x="827" y="65" width="132" height="100" rx="10" fill="#F7F7F7" stroke="#454545" stroke-width="2"/>
   <text x="893" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5B21B6">ChromaDB</text>
-  <text x="893" y="110" text-anchor="middle" font-size="9" fill="#475569">langchain</text>
-  <text x="893" y="126" text-anchor="middle" font-size="9" fill="#475569">85 chunks PDF</text>
-  <text x="893" y="143" text-anchor="middle" font-size="9" font-weight="700" fill="#6D28D9">36/93 (38.71%)</text>
+  <text x="893" y="110" text-anchor="middle" font-size="9" fill="#626262">langchain</text>
+  <text x="893" y="126" text-anchor="middle" font-size="9" fill="#626262">85 chunks PDF</text>
+  <text x="893" y="143" text-anchor="middle" font-size="9" font-weight="700" fill="#454545">36/93 (38.71%)</text>
 
   <!-- Arrow to MariaDB -->
-  <line x1="496" y1="225" x2="572" y2="245" stroke="#D97706" stroke-width="2" marker-end="url(#arr2)"/>
-  <text x="534" y="250" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B45309">SQL / ORM</text>
+  <line x1="496" y1="225" x2="572" y2="245" stroke="#454545" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="534" y="250" text-anchor="middle" font-size="8.5" font-weight="700" fill="#454545">SQL / ORM</text>
 
   <!-- Relational DB -->
-  <rect x="574" y="205" width="385" height="92" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
-  <text x="766" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">Persistencia Relacional — MariaDB 10.11 (:3306)</text>
-  <text x="766" y="251" text-anchor="middle" font-size="9.5" fill="#78350F">(SQLite sintético en memoria durante pruebas automatizadas locales)</text>
-  <text x="766" y="272" text-anchor="middle" font-size="9.5" fill="#475569">activos • riesgos • evaluacion_riesgo_activo • sesiones_usuario • auditorias • hallazgos</text>
+  <rect x="574" y="205" width="385" height="92" rx="10" fill="#F7F7F7" stroke="#454545" stroke-width="2"/>
+  <text x="766" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="#454545">Persistencia Relacional — MariaDB 10.11 (:3306)</text>
+  <text x="766" y="251" text-anchor="middle" font-size="9.5" fill="#454545">(SQLite sintético en memoria durante pruebas automatizadas locales)</text>
+  <text x="766" y="272" text-anchor="middle" font-size="9.5" fill="#626262">activos • riesgos • evaluacion_riesgo_activo • sesiones_usuario • auditorias • hallazgos</text>
 
   <!-- Footer Note -->
-  <rect x="24" y="316" width="935" height="38" rx="8" fill="#E2E8F0"/>
-  <text x="490" y="339" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E293B">Integración verificada hoy (15/12/2026): Flask → HTTP → Engine :18001 (18.37 ms) + Fallback controlado si Engine cae (:19999)</text>
+  <rect x="24" y="316" width="935" height="38" rx="8" fill="#E5E5E5"/>
+  <text x="490" y="339" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2E2E2E">Integración verificada hoy (15/12/2026): Flask → HTTP → Engine :18001 (18.37 ms) + Fallback controlado si Engine cae (:19999)</text>
 </svg>

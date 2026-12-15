@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460">
   <defs>
     <style>
-      .bg { fill: #0F172A; }
+      .bg { fill: #1A1A1A; }
       .hdr { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
-      .sub { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #94A3B8; }
-      .term { font-family: 'Consolas', monospace; font-size: 11px; fill: #E2E8F0; }
-      .ok { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #4ADE80; }
-      .warn { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #FBBF24; }
-      .lbl { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #F8FAFC; }
-      .box { fill: #1E293B; stroke: #334155; stroke-width: 1.2; rx: 8; }
+      .sub { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #B5B5B5; }
+      .term { font-family: 'Consolas', monospace; font-size: 11px; fill: #E5E5E5; }
+      .ok { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .warn { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; fill: #E5E5E5; }
+      .lbl { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #F7F7F7; }
+      .box { fill: #2E2E2E; stroke: #454545; stroke-width: 1.2; rx: 8; }
     </style>
   </defs>
   <rect class="bg" width="1000" height="460" rx="12"/>
-  <rect x="0" y="0" width="1000" height="52" fill="#1E293B" rx="12"/>
-  <circle cx="24" cy="26" r="6" fill="#EF4444"/>
-  <circle cx="44" cy="26" r="6" fill="#F59E0B"/>
-  <circle cx="64" cy="26" r="6" fill="#22C55E"/>
+  <rect x="0" y="0" width="1000" height="52" fill="#2E2E2E" rx="12"/>
+  <circle cx="24" cy="26" r="5" fill="#9B1D1C"/>
+  <circle cx="42" cy="26" r="5" fill="#626262"/>
+  <circle cx="60" cy="26" r="5" fill="#CCCCCC"/>
   <text x="86" y="30" class="hdr">Evidencia Verificada de Ejecución Local — 135 / 135 Pruebas Automatizadas (15/12/2026)</text>
 
   <!-- 3 Suites -->
@@ -48,7 +48,7 @@
   <text x="38" y="352" class="ok">[PASS 6/6]</text><text x="122" y="352" class="term">Contingencia Engine caído (:19999) → Fallback local controlado HTTP 200 (A.5.15, A.8.24, A.5.12)</text>
 
   <!-- Nota de límites reales -->
-  <rect x="24" y="392" width="952" height="48" rx="8" fill="#451A03" stroke="#D97706"/>
+  <rect x="24" y="392" width="952" height="48" rx="8" fill="#2E2E2E" stroke="#454545"/>
   <text x="38" y="414" class="warn">ALCANCE VERIFICADO:</text>
   <text x="182" y="414" class="term">Ejecuciones locales en entorno sintético (Python 3.12 / Node 24). CI remota en GitHub Actions (SCRUM-48)</text>
   <text x="38" y="431" class="term">y evaluación automatizada RAGAS (SCRUM-47) permanecen explícitamente pendientes para el cierre V4.0.</text>
