@@ -30,7 +30,14 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  TextField,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  Pagination,
 } from '@mui/material';
+import { formatPieLegendLabel, formatPiePercentage, paginateItems } from '../../utils/reportesFilters';
 import {
   ArrowBack as ArrowBackIcon,
   PictureAsPdf as PdfIcon,
@@ -86,6 +93,13 @@ const InformeRiesgos: React.FC = () => {
   const [dataModalRiesgos, setDataModalRiesgos] = useState<any>(null);
   const [dataModalRiesgosAltos, setDataModalRiesgosAltos] = useState<any>(null);
   const [loadingModal, setLoadingModal] = useState(false);
+
+  // Filtros y paginación estandarizada (SCRUM-61 / HU-040)
+  const [searchFilter, setSearchFilter] = useState('');
+  const [tipoFilter, setTipoFilter] = useState('');
+  const [criticidadFilter, setCriticidadFilter] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 8;
 
   useEffect(() => {
     cargarReporte();
@@ -178,6 +192,41 @@ const InformeRiesgos: React.FC = () => {
       { nivel: 'Bajo', cantidad: reporteData.estadisticas.riesgos_bajos || 0, color: '#10B981' },
     ];
   }, [reporteData]);
+
+  const totalNivelRiesgo = React.useMemo(
+    () => datosNivelRiesgo.reduce((acc, item) => acc + (item.cantidad || 0), 0),
+    [datosNivelRiesgo]
+  );
+
+  const tiposDisponibles = React.useMemo(() => {
+    const set = new Set<string>();
+    (reporteData?.activos || []).forEach((a: any) => {
+      if (a.tipo) set.add(a.tipo);
+    });
+    return Array.from(set).sort();
+  }, [reporteData]);
+
+  const activosFiltrados = React.useMemo(() => {
+    const all = reporteData?.activos || [];
+    const term = searchFilter.trim().toLowerCase();
+    return all.filter((a: any) => {
+      const matchSearch =
+        !term ||
+        String(a.nombre || '').toLowerCase().includes(term) ||
+        String(a.descripcion || '').toLowerCase().includes(term) ||
+        (a.riesgos || []).some((r: any) => String(r.nombre || '').toLowerCase().includes(term));
+      const matchTipo = !tipoFilter || a.tipo === tipoFilter;
+      const matchCrit =
+        !criticidadFilter ||
+        String(a.criticidad || '').toLowerCase() === criticidadFilter.toLowerCase();
+      return matchSearch && matchTipo && matchCrit;
+    });
+  }, [reporteData, searchFilter, tipoFilter, criticidadFilter]);
+
+  const { pageItems: activosPaginados, totalPages, safePage } = React.useMemo(
+    () => paginateItems(activosFiltrados, currentPage, ITEMS_PER_PAGE),
+    [activosFiltrados, currentPage]
+  );
 
   const exportarPDF = async () => {
     if (!reporteData) return;
@@ -747,7 +796,7 @@ const InformeRiesgos: React.FC = () => {
         <Grid  size={{ xs: 12, md: 4 }}>
           <Card>
             <CardHeader
-              title="Distribucion por Nivel de Riesgo"
+              title="Distribución por Nivel de Riesgo"
               titleTypographyProps={{ className: 'font-poppins', fontWeight: 600, color: '#1E3A8A' }}
             />
             <CardContent>
@@ -756,13 +805,14 @@ const InformeRiesgos: React.FC = () => {
                   <PieChart>
                     <Pie
                       data={datosNivelRiesgo}
+                      nameKey="nivel"
                       cx="50%"
-                      cy="50%"
+                      cy="48%"
                       labelLine={false}
-                      label={({ name, value, percent }) => 
-                        `:  (${(percent * 100).toFixed(1)}%)`
+                      label={({ name, value, percent }: any) =>
+                        value > 0 ? `${name}: ${value} (${((percent || 0) * 100).toFixed(1)}%)` : ''
                       }
-                      outerRadius={120}
+                      outerRadius={110}
                       fill="#8884d8"
                       dataKey="cantidad"
                     >
@@ -772,16 +822,16 @@ const InformeRiesgos: React.FC = () => {
                     </Pie>
                     <Tooltip 
                       formatter={(value: number, name: string, props: any) => [
-                        `${value} riesgos`,
+                        `${value} riesgos (${formatPiePercentage(Number(value), totalNivelRiesgo)})`,
                         props.payload?.nivel || name
                       ]}
-                      labelFormatter={(label) => ''}
+                      labelFormatter={() => ''}
                     />
                     <Legend 
                       formatter={(value, entry: any) => {
                         const nivel = entry.payload?.nivel || value;
-                        const cantidad = entry.payload?.cantidad || entry.value || 0;
-                        return `: `;
+                        const cantidad = entry.payload?.cantidad ?? entry.value ?? 0;
+                        return formatPieLegendLabel(String(nivel), Number(cantidad), totalNivelRiesgo);
                       }}
                     />
                   </PieChart>
@@ -801,13 +851,105 @@ const InformeRiesgos: React.FC = () => {
       {/* Lista de Activos y Riesgos */}
       <Card>
         <CardHeader
-          title="Detalle de Activos y Riesgos"
+          title={`Detalle de Activos y Riesgos (${activosFiltrados.length})`}
           titleTypographyProps={{ className: 'font-poppins', fontWeight: 600, color: '#1E3A8A' }}
         />
         <CardContent>
-          {reporteData?.activos && reporteData.activos.length > 0 ? (
+          {/* Barra de filtros con chips removibles (SCRUM-61 / HU-040) */}
+          <Grid container spacing={2} sx={{ mb: 2 }}>
+            <Grid size={{ xs: 12, md: 5 }}>
+              <TextField
+                fullWidth
+                size="small"
+                label="Buscar activo o riesgo"
+                placeholder="Nombre de activo, descripción o riesgo..."
+                value={searchFilter}
+                onChange={(e) => {
+                  setSearchFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+              <FormControl fullWidth size="small">
+                <InputLabel>Tipo de Activo</InputLabel>
+                <Select
+                  value={tipoFilter}
+                  label="Tipo de Activo"
+                  onChange={(e) => {
+                    setTipoFilter(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                >
+                  <MenuItem value="">Todos los tipos</MenuItem>
+                  {tiposDisponibles.map((t) => (
+                    <MenuItem key={t} value={t}>{t}</MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+              <FormControl fullWidth size="small">
+                <InputLabel>Criticidad</InputLabel>
+                <Select
+                  value={criticidadFilter}
+                  label="Criticidad"
+                  onChange={(e) => {
+                    setCriticidadFilter(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                >
+                  <MenuItem value="">Todas</MenuItem>
+                  <MenuItem value="Crítico">Crítico</MenuItem>
+                  <MenuItem value="Alto">Alto</MenuItem>
+                  <MenuItem value="Medio">Medio</MenuItem>
+                  <MenuItem value="Bajo">Bajo</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+          </Grid>
+
+          {(searchFilter || tipoFilter || criticidadFilter) && (
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
+              {searchFilter && (
+                <Chip
+                  label={`Búsqueda: "${searchFilter}"`}
+                  size="small"
+                  color="primary"
+                  variant="outlined"
+                  onDelete={() => { setSearchFilter(''); setCurrentPage(1); }}
+                />
+              )}
+              {tipoFilter && (
+                <Chip
+                  label={`Tipo: ${tipoFilter}`}
+                  size="small"
+                  color="primary"
+                  variant="outlined"
+                  onDelete={() => { setTipoFilter(''); setCurrentPage(1); }}
+                />
+              )}
+              {criticidadFilter && (
+                <Chip
+                  label={`Criticidad: ${criticidadFilter}`}
+                  size="small"
+                  color="primary"
+                  variant="outlined"
+                  onDelete={() => { setCriticidadFilter(''); setCurrentPage(1); }}
+                />
+              )}
+              <Button
+                size="small"
+                onClick={() => { setSearchFilter(''); setTipoFilter(''); setCriticidadFilter(''); setCurrentPage(1); }}
+              >
+                Limpiar filtros
+              </Button>
+            </Stack>
+          )}
+
+          {activosPaginados.length > 0 ? (
             <Stack spacing={4}>
-              {reporteData.activos.map((activo: any, index: number) => (
+              {activosPaginados.map((activo: any, index: number) => (
                 <Box key={activo.id || index}>
                   <Paper sx={{ p: 3, backgroundColor: '#F9FAFB' }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', mb: 2 }}>
@@ -926,9 +1068,20 @@ const InformeRiesgos: React.FC = () => {
                       </Alert>
                     )}
                   </Paper>
-                  {index < reporteData.activos.length - 1 && <Divider sx={{ my: 2 }} />}
+                  {index < activosPaginados.length - 1 && <Divider sx={{ my: 2 }} />}
                 </Box>
               ))}
+              {totalPages > 1 && (
+                <Box sx={{ display: 'flex', justifyContent: 'center', pt: 2 }}>
+                  <Pagination
+                    count={totalPages}
+                    page={safePage}
+                    onChange={(_e, page) => setCurrentPage(page)}
+                    color="primary"
+                    shape="rounded"
+                  />
+                </Box>
+              )}
             </Stack>
           ) : (
             <Alert severity="info">

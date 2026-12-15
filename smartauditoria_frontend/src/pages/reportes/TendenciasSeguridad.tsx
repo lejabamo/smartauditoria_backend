@@ -17,10 +17,17 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  TablePagination,
   Paper,
   Accordion,
   AccordionSummary,
   AccordionDetails,
+  TextField,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  Button,
 } from '@mui/material';
 import {
   ArrowBack as ArrowBackIcon,
@@ -53,6 +60,11 @@ const TendenciasSeguridad: React.FC = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [tendenciasData, setTendenciasData] = useState<any>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [categoriaFilter, setCategoriaFilter] = useState('');
+  const [nivelFilter, setNivelFilter] = useState('');
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
 
   useEffect(() => {
     cargarTendencias();
@@ -130,6 +142,29 @@ const TendenciasSeguridad: React.FC = () => {
 
   const { estadisticas, riesgos } = tendenciasData;
 
+  const categoriasDisponibles = Array.from(
+    new Set((riesgos || []).map((r: any) => r.categoria).filter(Boolean))
+  ) as string[];
+
+  const riesgosFiltrados = (riesgos || []).filter((r: any) => {
+    const term = searchQuery.trim().toLowerCase();
+    const matchText =
+      !term ||
+      String(r.nombre_riesgo || '').toLowerCase().includes(term) ||
+      String(r.activo?.nombre || '').toLowerCase().includes(term);
+    const matchCat = !categoriaFilter || r.categoria === categoriaFilter;
+    const matchNivel =
+      !nivelFilter ||
+      String(r.evaluacion_inherente?.nivel || '').toLowerCase() === nivelFilter.toLowerCase() ||
+      String(r.evaluacion_residual?.nivel || '').toLowerCase() === nivelFilter.toLowerCase();
+    return matchText && matchCat && matchNivel;
+  });
+
+  const riesgosPaginados = riesgosFiltrados.slice(
+    page * rowsPerPage,
+    page * rowsPerPage + rowsPerPage
+  );
+
   return (
     <Box sx={{ p: 3 }}>
       <Stack direction="row" alignItems="center" spacing={2} mb={4}>
@@ -142,7 +177,7 @@ const TendenciasSeguridad: React.FC = () => {
       </Stack>
 
       <Typography variant="body1" className="font-roboto" sx={{ color: '#6B7280', mb: 4 }}>
-        Analisis de riesgos identificados, controles aplicados y efectividad de las medidas de mitigacion.
+        Análisis de riesgos identificados, controles aplicados y efectividad de las medidas de mitigación.
       </Typography>
 
       {/* Cards de Resumen */}
@@ -230,7 +265,7 @@ const TendenciasSeguridad: React.FC = () => {
         <Grid  size={{ xs: 12, md: 6 }}>
           <Card sx={{ borderRadius: '12px', boxShadow: 3 }}>
             <CardHeader
-              title="Riesgos por Categoria"
+              title="Riesgos por Categoría"
               titleTypographyProps={{ className: 'font-poppins', fontWeight: 600, color: '#1E3A8A' }}
             />
             <CardContent>
@@ -251,7 +286,7 @@ const TendenciasSeguridad: React.FC = () => {
         <Grid  size={{ xs: 12, md: 6 }}>
           <Card sx={{ borderRadius: '12px', boxShadow: 3 }}>
             <CardHeader
-              title="Comparacion Inherente vs Residual"
+              title="Comparación Inherente vs Residual"
               titleTypographyProps={{ className: 'font-poppins', fontWeight: 600, color: '#1E3A8A' }}
             />
             <CardContent>
@@ -271,13 +306,94 @@ const TendenciasSeguridad: React.FC = () => {
         </Grid>
       </Grid>
 
-      {/* Tabla de Riesgos */}
+      {/* Tabla de Riesgos con filtros, chips y paginación (SCRUM-61 / HU-040) */}
       <Card sx={{ borderRadius: '12px', boxShadow: 3 }}>
         <CardHeader
-          title="Detalle de Riesgos y Controles"
+          title={`Detalle de Riesgos y Controles (${riesgosFiltrados.length})`}
           titleTypographyProps={{ className: 'font-poppins', fontWeight: 600, color: '#1E3A8A' }}
         />
         <CardContent>
+          <Grid container spacing={2} sx={{ mb: 2 }}>
+            <Grid size={{ xs: 12, md: 5 }}>
+              <TextField
+                fullWidth
+                size="small"
+                label="Buscar riesgo o activo"
+                placeholder="Filtrar por nombre de riesgo o activo..."
+                value={searchQuery}
+                onChange={(e) => { setSearchQuery(e.target.value); setPage(0); }}
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+              <FormControl fullWidth size="small">
+                <InputLabel>Categoría</InputLabel>
+                <Select
+                  value={categoriaFilter}
+                  label="Categoría"
+                  onChange={(e) => { setCategoriaFilter(e.target.value); setPage(0); }}
+                >
+                  <MenuItem value="">Todas las categorías</MenuItem>
+                  {categoriasDisponibles.map((c) => (
+                    <MenuItem key={c} value={c}>{c}</MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+              <FormControl fullWidth size="small">
+                <InputLabel>Nivel</InputLabel>
+                <Select
+                  value={nivelFilter}
+                  label="Nivel"
+                  onChange={(e) => { setNivelFilter(e.target.value); setPage(0); }}
+                >
+                  <MenuItem value="">Todos</MenuItem>
+                  <MenuItem value="Alto">Alto</MenuItem>
+                  <MenuItem value="Medio">Medio</MenuItem>
+                  <MenuItem value="Bajo">Bajo</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+          </Grid>
+
+          {(searchQuery || categoriaFilter || nivelFilter) && (
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
+              {searchQuery && (
+                <Chip
+                  label={`Búsqueda: "${searchQuery}"`}
+                  size="small"
+                  color="primary"
+                  variant="outlined"
+                  onDelete={() => { setSearchQuery(''); setPage(0); }}
+                />
+              )}
+              {categoriaFilter && (
+                <Chip
+                  label={`Categoría: ${categoriaFilter}`}
+                  size="small"
+                  color="primary"
+                  variant="outlined"
+                  onDelete={() => { setCategoriaFilter(''); setPage(0); }}
+                />
+              )}
+              {nivelFilter && (
+                <Chip
+                  label={`Nivel: ${nivelFilter}`}
+                  size="small"
+                  color="primary"
+                  variant="outlined"
+                  onDelete={() => { setNivelFilter(''); setPage(0); }}
+                />
+              )}
+              <Button
+                size="small"
+                onClick={() => { setSearchQuery(''); setCategoriaFilter(''); setNivelFilter(''); setPage(0); }}
+              >
+                Limpiar filtros
+              </Button>
+            </Stack>
+          )}
+
           <TableContainer component={Paper} variant="outlined">
             <Table>
               <TableHead>
@@ -300,8 +416,8 @@ const TendenciasSeguridad: React.FC = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {riesgos && riesgos.length > 0 ? (
-                  riesgos.slice(0, 20).map((riesgo: any, index: number) => (
+                {riesgosPaginados.length > 0 ? (
+                  riesgosPaginados.map((riesgo: any, index: number) => (
                     <TableRow key={`riesgo-${riesgo.id_riesgo}-${index}`}>
                       <TableCell>
                         <Typography variant="body2" className="font-poppins" sx={{ fontWeight: 500 }}>
@@ -412,6 +528,19 @@ const TendenciasSeguridad: React.FC = () => {
               </TableBody>
             </Table>
           </TableContainer>
+          <TablePagination
+            component="div"
+            count={riesgosFiltrados.length}
+            page={page}
+            onPageChange={(_e, newPage) => setPage(newPage)}
+            rowsPerPage={rowsPerPage}
+            onRowsPerPageChange={(e) => {
+              setRowsPerPage(parseInt(e.target.value, 10));
+              setPage(0);
+            }}
+            rowsPerPageOptions={[5, 10, 20, 50]}
+            labelRowsPerPage="Filas por página:"
+          />
         </CardContent>
       </Card>
     </Box>
