@@ -21,15 +21,15 @@
   <text x="236" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1A1A">JWT</text>
 
   <!-- Core API -->
-  <rect x="266" y="75" width="230" height="185" rx="10" fill="#FAF5F5" stroke="#9B1D1C" stroke-width="2"/>
-  <text x="381" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9B1D1C">Backend Core API (:5000)</text>
+  <rect x="266" y="75" width="230" height="185" rx="10" fill="#F4F4F4" stroke="#1A1A1A" stroke-width="2"/>
+  <text x="381" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1A1A1A">Backend Core API (:5000)</text>
   <text x="381" y="120" text-anchor="middle" font-size="10" fill="#454545">Python 3.12 • Flask • SQLAlchemy</text>
-  <line x1="280" y1="132" x2="482" y2="132" stroke="#DFBDBD"/>
+  <line x1="280" y1="132" x2="482" y2="132" stroke="#CCCCCC"/>
   <text x="381" y="152" text-anchor="middle" font-size="9.5" fill="#626262">• @require_auth / RBAC 401 &amp; 403</text>
   <text x="381" y="170" text-anchor="middle" font-size="9.5" fill="#626262">• ETL openpyxl (.xlsm sin macros)</text>
   <text x="381" y="188" text-anchor="middle" font-size="9.5" fill="#626262">• Evaluaciones, SoA y Auditorías</text>
   <text x="381" y="206" text-anchor="middle" font-size="9.5" fill="#626262">• RAGClientV2 (HTTP + Fallback)</text>
-  <text x="381" y="226" text-anchor="middle" font-size="9" font-weight="700" fill="#9B1D1C">51 Tests Pytest Verdes</text>
+  <text x="381" y="226" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1A1A">51 Tests Pytest Verdes</text>
 
   <!-- Arrow to Engine -->
   <line x1="496" y1="125" x2="572" y2="108" stroke="#1A1A1A" stroke-width="2" marker-end="url(#arr2)"/>

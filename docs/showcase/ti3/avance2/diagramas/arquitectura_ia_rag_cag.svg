@@ -11,20 +11,20 @@
       .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #626262; }
       .badge { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #FFFFFF; }
       .box { fill: #F7F7F7; stroke: #E5E5E5; stroke-width: 1.3; rx: 8; }
-      .box-red { fill: #FAF5F5; stroke: #9B1D1C; stroke-width: 1.5; rx: 8; }
+      .box-red { fill: #F4F4F4; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
       .box-blue { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
       .box-green { fill: #F7F7F7; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
       .box-amber { fill: #F7F7F7; stroke: #454545; stroke-width: 1.5; rx: 8; }
       .box-dark { fill: #1A1A1A; stroke: #1A1A1A; stroke-width: 1.5; rx: 8; }
       .arr { stroke: #454545; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
-      .arr-red { stroke: #9B1D1C; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
+      .arr-red { stroke: #1A1A1A; stroke-width: 1.8; fill: none; marker-end: url(#arrowRed); }
       .arr-dash { stroke: #626262; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrow); }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#454545"/>
     </marker>
     <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1D1C"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
     </marker>
   </defs>
 
@@ -44,7 +44,7 @@
 
   <!-- Barrera Seguridad FastAPI -->
   <rect x="192" y="64" width="808" height="354" class="box"/>
-  <rect x="192" y="64" width="808" height="28" fill="#9B1D1C" rx="6"/>
+  <rect x="192" y="64" width="808" height="28" fill="#1A1A1A" rx="6"/>
   <text x="206" y="83" class="h-w">smartauditoria_engine (FastAPI :8001) — Middleware security_barrier (403 sin X-API-KEY)</text>
 
   <!-- Ruta A: CAG + Determinístico (Primaria Copilot) -->
@@ -81,7 +81,7 @@
   <text x="280" y="326" class="ts" text-anchor="middle">Blue Team</text>
   <text x="280" y="341" class="ts" text-anchor="middle">9 patrones</text>
   <text x="280" y="356" class="ts" text-anchor="middle">Prompt Inj. a </text>
-  <text x="280" y="370" class="ts" text-anchor="middle" style="fill:#9B1D1C;font-weight:700;">ATACADO</text>
+  <text x="280" y="370" class="ts" text-anchor="middle" style="fill:#1A1A1A;font-weight:700;">ATACADO</text>
 
   <rect x="352" y="290" width="124" height="94" class="box"/>
   <text x="414" y="310" class="h" text-anchor="middle" style="font-size:10px;">2. HybridRetriever</text>

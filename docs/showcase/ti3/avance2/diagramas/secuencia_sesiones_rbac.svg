@@ -9,14 +9,14 @@
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
     </marker>
     <marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9B1D1C"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
     </marker>
   </defs>
 
   <rect x="25" y="46" width="145" height="34" rx="6" fill="#454545"/><text x="97" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Operador (UI)</text>
   <rect x="210" y="46" width="175" height="34" rx="6" fill="#1A1A1A"/><text x="297" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">AuthContext + Modal</text>
   <rect x="425" y="46" width="155" height="34" rx="6" fill="#454545"/><text x="502" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Otras Pestañas</text>
-  <rect x="615" y="46" width="160" height="34" rx="6" fill="#9B1D1C"/><text x="695" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Flask @require_auth</text>
+  <rect x="615" y="46" width="160" height="34" rx="6" fill="#1A1A1A"/><text x="695" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Flask @require_auth</text>
   <rect x="810" y="46" width="145" height="34" rx="6" fill="#454545"/><text x="882" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">sesiones_usuario</text>
 
   <line x1="97" y1="80" x2="97" y2="390" stroke="#CCCCCC" stroke-width="2" stroke-dasharray="5 4"/>
@@ -40,12 +40,12 @@
   <text x="495" y="201" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1A1A">200 OK + nuevo token JWT</text>
 
   <!-- Alt 2: Logout / Revocation -->
-  <rect x="45" y="232" width="890" height="145" rx="6" fill="#FAF5F5" stroke="#DFBDBD"/>
-  <text x="60" y="249" font-size="9.5" font-weight="800" fill="#9B1D1C">Caso B: Expiración (15 min) o cierre de sesión + Verificación Server-Side</text>
-  <line x1="297" y1="268" x2="690" y2="268" stroke="#9B1D1C" stroke-width="1.7" marker-end="url(#ae)"/>
-  <text x="495" y="262" text-anchor="middle" font-size="9" fill="#9B1D1C">POST /api/auth/logout</text>
-  <line x1="695" y1="286" x2="877" y2="286" stroke="#9B1D1C" stroke-width="1.7" marker-end="url(#ae)"/>
-  <text x="786" y="280" text-anchor="middle" font-size="8.8" fill="#9B1D1C">SET activa = False</text>
+  <rect x="45" y="232" width="890" height="145" rx="6" fill="#F4F4F4" stroke="#CCCCCC"/>
+  <text x="60" y="249" font-size="9.5" font-weight="800" fill="#1A1A1A">Caso B: Expiración (15 min) o cierre de sesión + Verificación Server-Side</text>
+  <line x1="297" y1="268" x2="690" y2="268" stroke="#1A1A1A" stroke-width="1.7" marker-end="url(#ae)"/>
+  <text x="495" y="262" text-anchor="middle" font-size="9" fill="#1A1A1A">POST /api/auth/logout</text>
+  <line x1="695" y1="286" x2="877" y2="286" stroke="#1A1A1A" stroke-width="1.7" marker-end="url(#ae)"/>
+  <text x="786" y="280" text-anchor="middle" font-size="8.8" fill="#1A1A1A">SET activa = False</text>
   <line x1="297" y1="305" x2="497" y2="305" stroke="#454545" stroke-width="1.7" marker-end="url(#aa)"/>
   <text x="397" y="299" text-anchor="middle" font-size="8.8" font-weight="600" fill="#5B21B6">BroadcastChannel("LOGOUT")</text>
 
@@ -53,6 +53,6 @@
   <text x="390" y="329" text-anchor="middle" font-size="9" font-weight="600" fill="#1A1A1A">Request posterior con token JWT revocado</text>
   <line x1="695" y1="352" x2="877" y2="352" stroke="#2E2E2E" stroke-width="1.5" marker-end="url(#aa)"/>
   <text x="786" y="347" text-anchor="middle" font-size="8.5" fill="#454545">Valida activa == True</text>
-  <line x1="695" y1="368" x2="102" y2="368" stroke="#9B1D1C" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ae)"/>
-  <text x="390" y="363" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9B1D1C">401 Unauthorized (SESSION_REVOKED)</text>
+  <line x1="695" y1="368" x2="102" y2="368" stroke="#1A1A1A" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ae)"/>
+  <text x="390" y="363" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1A1A1A">401 Unauthorized (SESSION_REVOKED)</text>
 </svg>

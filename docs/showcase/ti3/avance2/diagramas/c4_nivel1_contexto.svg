@@ -25,10 +25,10 @@
   <line x1="805" y1="132" x2="580" y2="185" stroke="#626262" stroke-width="2" marker-end="url(#arr)"/>
 
   <!-- Core System -->
-  <rect x="280" y="182" width="400" height="78" rx="12" fill="#9B1D1C"/>
+  <rect x="280" y="182" width="400" height="78" rx="12" fill="#1A1A1A"/>
   <text x="480" y="212" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">SmartAuditorIA SGSI (V4.0)</text>
-  <text x="480" y="233" text-anchor="middle" font-size="11" fill="#FAF5F5">Plataforma Web de Activos, Riesgos, Auditoría e IA</text>
-  <text x="480" y="249" text-anchor="middle" font-size="9.5" fill="#DFBDBD">React SPA • Flask Core API • FastAPI Engine • MariaDB • ChromaDB</text>
+  <text x="480" y="233" text-anchor="middle" font-size="11" fill="#F4F4F4">Plataforma Web de Activos, Riesgos, Auditoría e IA</text>
+  <text x="480" y="249" text-anchor="middle" font-size="9.5" fill="#CCCCCC">React SPA • Flask Core API • FastAPI Engine • MariaDB • ChromaDB</text>
 
   <!-- External Dependencies -->
   <line x1="360" y1="260" x2="230" y2="292" stroke="#626262" stroke-width="2" marker-end="url(#arr)"/>
