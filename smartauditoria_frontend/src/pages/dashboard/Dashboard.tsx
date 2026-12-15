@@ -12,17 +12,15 @@ import {
   Button,
   Alert
 } from "@mui/material";
-import {
-  Security,
-  People,
-  Assessment,
-  TrendingUp,
-  ArrowUpward,
-  ArrowDownward,
-  Remove,
-  InfoOutlined,
-  CheckCircle as CheckCircleIcon,
-} from "@mui/icons-material";
+import Security from '@mui/icons-material/Security';
+import People from '@mui/icons-material/People';
+import Assessment from '@mui/icons-material/Assessment';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import ArrowUpward from '@mui/icons-material/ArrowUpward';
+import ArrowDownward from '@mui/icons-material/ArrowDownward';
+import Remove from '@mui/icons-material/Remove';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { dashboardService } from "../../services/backend";
 import { evaluacionRiesgosService } from "../../services/evaluacionRiesgos";
 import type { DashboardHistory } from "../../services/backend";

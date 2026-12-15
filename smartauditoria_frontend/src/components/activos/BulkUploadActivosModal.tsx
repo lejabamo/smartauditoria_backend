@@ -25,17 +25,15 @@ import {
   Card,
   CardContent,
 } from '@mui/material';
-import {
-  Close as CloseIcon,
-  CloudUpload as CloudUploadIcon,
-  Download as DownloadIcon,
-  AutoAwesome as SparklesIcon,
-  CheckCircle as CheckCircleIcon,
-  ErrorOutline as ErrorIcon,
-  TableChart as ExcelIcon,
-  ArrowForward as ArrowForwardIcon,
-  Replay as ReplayIcon,
-} from '@mui/icons-material';
+import CloseIcon from '@mui/icons-material/Close';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import DownloadIcon from '@mui/icons-material/Download';
+import SparklesIcon from '@mui/icons-material/AutoAwesome';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ErrorIcon from '@mui/icons-material/ErrorOutline';
+import ExcelIcon from '@mui/icons-material/TableChart';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ReplayIcon from '@mui/icons-material/Replay';
 import { toast } from 'react-hot-toast';
 import { activosService } from '../../services/activos';
 

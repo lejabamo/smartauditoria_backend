@@ -13,13 +13,11 @@
 
 import React from 'react';
 import { Box, Typography, Paper, Fade, Avatar as MuiAvatar, Chip } from '@mui/material';
-import {
-  SmartToy,
-  Warning,
-  CheckCircle,
-  Security,
-  AutoAwesome,
-} from '@mui/icons-material';
+import SmartToy from '@mui/icons-material/SmartToy';
+import Warning from '@mui/icons-material/Warning';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Security from '@mui/icons-material/Security';
+import AutoAwesome from '@mui/icons-material/AutoAwesome';
 import type { AISentiment } from '../../features/wizard-ai/domain/types';
 
 // ─── Configuración de estilos por sentimiento ────────────────────────────────

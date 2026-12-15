@@ -38,26 +38,24 @@ import {
   Pagination,
 } from '@mui/material';
 import { formatPieLegendLabel, formatPiePercentage, paginateItems } from '../../utils/reportesFilters';
-import {
-  ArrowBack as ArrowBackIcon,
-  PictureAsPdf as PdfIcon,
-  TableChart as ExcelIcon,
-  Assessment as AssessmentIcon,
-  Security as SecurityIcon,
-  TrendingUp as TrendingUpIcon,
-  Visibility as VisibilityIcon,
-  Close as CloseIcon,
-  ExpandMore as ExpandMoreIcon,
-  Shield as ShieldIcon,
-  Description as DescriptionIcon,
-  CheckCircle as CheckCircleIcon,
-  Cancel as CancelIcon,
-  Warning as WarningIcon,
-  PictureAsPdf as PdfFileIcon,
-  InsertDriveFile as FileIcon,
-  Image as ImageIcon,
-  TableChart as ExcelFileIcon,
-} from '@mui/icons-material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import PdfIcon from '@mui/icons-material/PictureAsPdf';
+import ExcelIcon from '@mui/icons-material/TableChart';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import SecurityIcon from '@mui/icons-material/Security';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import CloseIcon from '@mui/icons-material/Close';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ShieldIcon from '@mui/icons-material/Shield';
+import DescriptionIcon from '@mui/icons-material/Description';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CancelIcon from '@mui/icons-material/Cancel';
+import WarningIcon from '@mui/icons-material/Warning';
+import PdfFileIcon from '@mui/icons-material/PictureAsPdf';
+import FileIcon from '@mui/icons-material/InsertDriveFile';
+import ImageIcon from '@mui/icons-material/Image';
+import ExcelFileIcon from '@mui/icons-material/TableChart';
 import {
   BarChart,
   Bar,

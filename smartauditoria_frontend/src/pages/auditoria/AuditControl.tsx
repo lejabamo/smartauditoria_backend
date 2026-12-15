@@ -33,15 +33,13 @@ import {
   Alert,
   CircularProgress
 } from '@mui/material';
-import {
-  Add as AddIcon,
-  Visibility as VisibilityIcon,
-  Edit as EditIcon,
-  Warning as WarningIcon,
-  FactCheck as FactCheckIcon,
-  Assessment as AssessmentIcon,
-  Shield as ShieldIcon,
-} from '@mui/icons-material';
+import AddIcon from '@mui/icons-material/Add';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import EditIcon from '@mui/icons-material/Edit';
+import WarningIcon from '@mui/icons-material/Warning';
+import FactCheckIcon from '@mui/icons-material/FactCheck';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import ShieldIcon from '@mui/icons-material/Shield';
 import AuditorCopilot from '../../components/copilot/AuditorCopilot';
 import type { ActionChip } from '../../services/copilotService';
 import { auditoriasService } from '../../services/backend';

@@ -9,11 +9,9 @@ import {
   Chip,
   Alert
 } from '@mui/material';
-import {
-  Security as SecurityIcon,
-  CloudDone as AvailabilityIcon,
-  VerifiedUser as IntegrityIcon
-} from '@mui/icons-material';
+import SecurityIcon from '@mui/icons-material/Security';
+import AvailabilityIcon from '@mui/icons-material/CloudDone';
+import IntegrityIcon from '@mui/icons-material/VerifiedUser';
 
 interface CriticityCalculatorProps {
   onCriticityChange?: (criticity: {

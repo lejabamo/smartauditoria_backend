@@ -16,14 +16,12 @@ import {
   CircularProgress,
   Stack
 } from '@mui/material';
-import {
-  AssignmentTurnedIn as VerifiedIcon,
-  Warning as WarningIcon,
-  Timeline as TimelineIcon,
-  Security as SecurityIcon,
-  CheckCircle as SuccessIcon,
-  Assessment as AssessmentIcon
-} from '@mui/icons-material';
+import VerifiedIcon from '@mui/icons-material/AssignmentTurnedIn';
+import WarningIcon from '@mui/icons-material/Warning';
+import TimelineIcon from '@mui/icons-material/Timeline';
+import SecurityIcon from '@mui/icons-material/Security';
+import SuccessIcon from '@mui/icons-material/CheckCircle';
+import AssessmentIcon from '@mui/icons-material/Assessment';
 
 interface FinalAnalysisPanelProps {
   data: any; // wizardData

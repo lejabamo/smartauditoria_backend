@@ -12,17 +12,15 @@ import {
   Card,
   CardContent,
 } from '@mui/material';
-import {
-  Security as SecurityIcon,
-  Edit as EditIcon,
-  ArrowBack as ArrowBackIcon,
-  Computer as ComputerIcon,
-  Storage as StorageIcon,
-  Shield as ShieldIcon,
-  Schedule as ScheduleIcon,
-  Update as UpdateIcon,
-  Assessment as AssessmentIcon,
-} from '@mui/icons-material';
+import SecurityIcon from '@mui/icons-material/Security';
+import EditIcon from '@mui/icons-material/Edit';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ComputerIcon from '@mui/icons-material/Computer';
+import StorageIcon from '@mui/icons-material/Storage';
+import ShieldIcon from '@mui/icons-material/Shield';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import UpdateIcon from '@mui/icons-material/Update';
+import AssessmentIcon from '@mui/icons-material/Assessment';
 import '../../styles/design-system.css';
 
 interface ActivoDetailCardProps {

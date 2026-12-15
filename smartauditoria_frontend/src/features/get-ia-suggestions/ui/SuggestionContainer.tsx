@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import { useSuggestions } from '../model/useSuggestions';
 import { SuggestionCard } from './SuggestionCard';
-import { AutoAwesome } from '@mui/icons-material';
+import AutoAwesome from '@mui/icons-material/AutoAwesome';
 
 interface SuggestionContainerProps {
   activo_nombre: string;

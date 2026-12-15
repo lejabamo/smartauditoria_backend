@@ -30,16 +30,14 @@ import {
   Stack
 } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
-import {
-  TrendingUp,
-  TrendingDown,
-  Warning,
-  CheckCircle,
-  Info,
-  Download,
-  FilterList,
-  Close
-} from '@mui/icons-material';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import TrendingDown from '@mui/icons-material/TrendingDown';
+import Warning from '@mui/icons-material/Warning';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Info from '@mui/icons-material/Info';
+import Download from '@mui/icons-material/Download';
+import FilterList from '@mui/icons-material/FilterList';
+import Close from '@mui/icons-material/Close';
 import { dashboardService } from '../../services/backend';
 import {
   DAFP_PROBABILITIES,

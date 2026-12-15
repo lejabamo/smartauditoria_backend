@@ -19,14 +19,12 @@ import {
   ListItemIcon,
   Divider
 } from '@mui/material';
-import {
-  ExpandMore as ExpandMoreIcon,
-  Security as SecurityIcon,
-  BugReport as BugReportIcon,
-  Shield as ShieldIcon,
-  TrendingUp as TrendingUpIcon,
-  Refresh as RefreshIcon
-} from '@mui/icons-material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import SecurityIcon from '@mui/icons-material/Security';
+import BugReportIcon from '@mui/icons-material/BugReport';
+import ShieldIcon from '@mui/icons-material/Shield';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import RefreshIcon from '@mui/icons-material/Refresh';
 import { apiRequest } from '../../services/api';
 
 interface ThreatSuggestion {

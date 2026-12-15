@@ -21,21 +21,19 @@ import {
   Switch,
   Divider
 } from '@mui/material';
-import {
-  Edit as EditIcon,
-  Add as AddIcon,
-  Delete as DeleteIcon,
-  Save as SaveIcon,
-  Cancel as CancelIcon,
-  Assignment as AssignmentIcon,
-  Person as PersonIcon,
-  Schedule as ScheduleIcon,
-  Flag as FlagIcon,
-  AttachFile as AttachFileIcon,
-  CloudUpload as CloudUploadIcon,
-  Visibility as VisibilityIcon,
-  Download as DownloadIcon
-} from '@mui/icons-material';
+import EditIcon from '@mui/icons-material/Edit';
+import AddIcon from '@mui/icons-material/Add';
+import DeleteIcon from '@mui/icons-material/Delete';
+import SaveIcon from '@mui/icons-material/Save';
+import CancelIcon from '@mui/icons-material/Cancel';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import PersonIcon from '@mui/icons-material/Person';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import FlagIcon from '@mui/icons-material/Flag';
+import AttachFileIcon from '@mui/icons-material/AttachFile';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import DownloadIcon from '@mui/icons-material/Download';
 import type { AccionPlan, DocumentoAdjunto } from '../../services/documentos';
 
 interface EditableActionPlanProps {

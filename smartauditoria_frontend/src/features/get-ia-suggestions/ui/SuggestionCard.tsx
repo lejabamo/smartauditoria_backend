@@ -10,7 +10,9 @@ import {
   IconButton,
   Tooltip,
 } from '@mui/material';
-import { AutoAwesome, AddCircleOutline, InfoOutlined } from '@mui/icons-material';
+import AutoAwesome from '@mui/icons-material/AutoAwesome';
+import AddCircleOutline from '@mui/icons-material/AddCircleOutline';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 
 interface SuggestionCardProps {
   id?: string;

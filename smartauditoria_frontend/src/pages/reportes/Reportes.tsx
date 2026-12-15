@@ -10,16 +10,14 @@ import {
   Button,
   Stack,
 } from "@mui/material";
-import {
-  Assessment,
-  TrendingUp,
-  Security,
-  People,
-  TableChart,
-  VerifiedUser,
-  ArrowForward,
-  CheckCircle,
-} from "@mui/icons-material";
+import Assessment from '@mui/icons-material/Assessment';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import Security from '@mui/icons-material/Security';
+import People from '@mui/icons-material/People';
+import TableChart from '@mui/icons-material/TableChart';
+import VerifiedUser from '@mui/icons-material/VerifiedUser';
+import ArrowForward from '@mui/icons-material/ArrowForward';
+import CheckCircle from '@mui/icons-material/CheckCircle';
 
 const Reportes: React.FC = () => {
   const navigate = useNavigate();

@@ -19,18 +19,16 @@ import {
   Collapse,
   Badge,
 } from '@mui/material';
-import {
-  SmartToy as BotIcon,
-  Send as SendIcon,
-  ExpandMore as ExpandMoreIcon,
-  ExpandLess as ExpandLessIcon,
-  AutoAwesome as SparklesIcon,
-  CheckCircleOutline as CheckIcon,
-  Security as SecurityIcon,
-  Refresh as RefreshIcon,
-  HelpOutline as HelpIcon,
-  PlayArrow as ActionIcon,
-} from '@mui/icons-material';
+import BotIcon from '@mui/icons-material/SmartToy';
+import SendIcon from '@mui/icons-material/Send';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import SparklesIcon from '@mui/icons-material/AutoAwesome';
+import CheckIcon from '@mui/icons-material/CheckCircleOutline';
+import SecurityIcon from '@mui/icons-material/Security';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import HelpIcon from '@mui/icons-material/HelpOutline';
+import ActionIcon from '@mui/icons-material/PlayArrow';
 import copilotService from '../../services/copilotService';
 import type { ActionChip } from '../../services/copilotService';
 

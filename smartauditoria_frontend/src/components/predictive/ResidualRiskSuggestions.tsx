@@ -14,12 +14,10 @@ import {
   Zoom,
   Grid
 } from '@mui/material';
-import {
-  TrendingDown as TrendingDownIcon,
-  CheckCircle as CheckCircleIcon,
-  Refresh as RefreshIcon,
-  Warning as WarningIcon
-} from '@mui/icons-material';
+import TrendingDownIcon from '@mui/icons-material/TrendingDown';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import WarningIcon from '@mui/icons-material/Warning';
 import { apiRequest } from '../../services/api';
 
 interface ResidualRiskSuggestion {

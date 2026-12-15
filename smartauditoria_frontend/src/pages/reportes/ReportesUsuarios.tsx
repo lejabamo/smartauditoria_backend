@@ -26,18 +26,16 @@ import {
   ListItemText,
   ListItemIcon,
 } from '@mui/material';
-import {
-  ArrowBack as ArrowBackIcon,
-  People as PeopleIcon,
-  Description as DescriptionIcon,
-  ExpandMore as ExpandMoreIcon,
-  Folder as FolderIcon,
-  Security as SecurityIcon,
-  Gavel as GavelIcon,
-  Policy as PolicyIcon,
-  Shield as ShieldIcon,
-  Assignment as AssignmentIcon,
-} from '@mui/icons-material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import PeopleIcon from '@mui/icons-material/People';
+import DescriptionIcon from '@mui/icons-material/Description';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import FolderIcon from '@mui/icons-material/Folder';
+import SecurityIcon from '@mui/icons-material/Security';
+import GavelIcon from '@mui/icons-material/Gavel';
+import PolicyIcon from '@mui/icons-material/Policy';
+import ShieldIcon from '@mui/icons-material/Shield';
+import AssignmentIcon from '@mui/icons-material/Assignment';
 import {
   BarChart,
   Bar,

@@ -51,38 +51,36 @@ import {
   Pagination,
 } from '@mui/material';
 import { validateWizardStep, getDisplayName } from '../../utils/wizardValidation';
-import {
-  ArrowBack as ArrowBackIcon,
-  ArrowForward as ArrowForwardIcon,
-  Search as SearchIcon,
-  Add as AddIcon,
-  Security as SecurityIcon,
-  Assessment as AssessmentIcon,
-  Delete as DeleteIcon,
-  Edit as EditIcon,
-  Assignment as AssignmentIcon,
-  Download as DownloadIcon,
-  Save as SaveIcon,
-  CheckCircle as CheckCircleIcon,
-  Warning as WarningIcon,
-  Info as InfoIcon,
-  Email as EmailIcon,
-  Phone as PhoneIcon,
-  Send as SendIcon,
-  Task as TaskIcon,
-  PictureAsPdf as PdfIcon,
-  Description as WordIcon,
-  TableChart as ExcelIcon,
-  Image as ImageIcon,
-  InsertDriveFile as FileIcon,
-  TrendingUp as TrendingUpIcon,
-  Visibility as VisibilityIcon,
-  AttachFile as AttachFileIcon,
-  AutoAwesome as AutoAwesomeIcon,
-  Psychology as PsychologyIcon,
-  Shield as ShieldIcon,
-  Lightbulb as LightbulbIcon,
-} from '@mui/icons-material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import SearchIcon from '@mui/icons-material/Search';
+import AddIcon from '@mui/icons-material/Add';
+import SecurityIcon from '@mui/icons-material/Security';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import DownloadIcon from '@mui/icons-material/Download';
+import SaveIcon from '@mui/icons-material/Save';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import WarningIcon from '@mui/icons-material/Warning';
+import InfoIcon from '@mui/icons-material/Info';
+import EmailIcon from '@mui/icons-material/Email';
+import PhoneIcon from '@mui/icons-material/Phone';
+import SendIcon from '@mui/icons-material/Send';
+import TaskIcon from '@mui/icons-material/Task';
+import PdfIcon from '@mui/icons-material/PictureAsPdf';
+import WordIcon from '@mui/icons-material/Description';
+import ExcelIcon from '@mui/icons-material/TableChart';
+import ImageIcon from '@mui/icons-material/Image';
+import FileIcon from '@mui/icons-material/InsertDriveFile';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import AttachFileIcon from '@mui/icons-material/AttachFile';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import PsychologyIcon from '@mui/icons-material/Psychology';
+import ShieldIcon from '@mui/icons-material/Shield';
+import LightbulbIcon from '@mui/icons-material/Lightbulb';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import * as XLSX from 'xlsx';

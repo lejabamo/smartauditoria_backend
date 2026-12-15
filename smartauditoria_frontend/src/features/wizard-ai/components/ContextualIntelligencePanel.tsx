@@ -25,15 +25,13 @@ import {
   Stack,
   Button
 } from '@mui/material';
-import {
-  Psychology as PsychologyIcon,
-  AutoAwesome as AutoAwesomeIcon,
-  ContentCopy as ContentCopyIcon,
-  Assessment as AssessmentIcon,
-  Security as SecurityIcon,
-  Compare as CompareIcon,
-  InfoOutlined as InfoIcon
-} from '@mui/icons-material';
+import PsychologyIcon from '@mui/icons-material/Psychology';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import SecurityIcon from '@mui/icons-material/Security';
+import CompareIcon from '@mui/icons-material/Compare';
+import InfoIcon from '@mui/icons-material/InfoOutlined';
 import type { SimilarAsset } from '../domain/types';
 
 interface ContextualIntelligencePanelProps {

@@ -24,21 +24,19 @@ import {
   Tooltip,
   Collapse
 } from '@mui/material';
-import {
-  TableChart as ExcelIcon,
-  PictureAsPdf as PdfIcon,
-  AutoAwesome as CopilotIcon,
-  KeyboardArrowDown,
-  KeyboardArrowUp,
-  Refresh as RefreshIcon,
-  FilterList as FilterIcon,
-  Security as SecurityIcon,
-  TrendingDown as TrendingDownIcon,
-  CheckCircle as CheckIcon,
-  WarningAmber as WarningIcon,
-  Description as DocumentIcon,
-  ArrowBack as ArrowBackIcon
-} from '@mui/icons-material';
+import ExcelIcon from '@mui/icons-material/TableChart';
+import PdfIcon from '@mui/icons-material/PictureAsPdf';
+import CopilotIcon from '@mui/icons-material/AutoAwesome';
+import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
+import KeyboardArrowUp from '@mui/icons-material/KeyboardArrowUp';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import FilterIcon from '@mui/icons-material/FilterList';
+import SecurityIcon from '@mui/icons-material/Security';
+import TrendingDownIcon from '@mui/icons-material/TrendingDown';
+import CheckIcon from '@mui/icons-material/CheckCircle';
+import WarningIcon from '@mui/icons-material/WarningAmber';
+import DocumentIcon from '@mui/icons-material/Description';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import {

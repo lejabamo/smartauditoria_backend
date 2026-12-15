@@ -18,21 +18,19 @@ import {
   Avatar,
   Chip,
 } from "@mui/material";
-import {
-  Menu as MenuIcon,
-  Dashboard,
-  Security,
-  People,
-  Assessment,
-  Report,
-  Logout,
-  AccountCircle,
-  Star,
-  Shield,
-  Settings,
-  FactCheck,
-  ArrowForwardIos
-} from "@mui/icons-material";
+import MenuIcon from '@mui/icons-material/Menu';
+import Dashboard from '@mui/icons-material/Dashboard';
+import Security from '@mui/icons-material/Security';
+import People from '@mui/icons-material/People';
+import Assessment from '@mui/icons-material/Assessment';
+import Report from '@mui/icons-material/Report';
+import Logout from '@mui/icons-material/Logout';
+import AccountCircle from '@mui/icons-material/AccountCircle';
+import Star from '@mui/icons-material/Star';
+import Shield from '@mui/icons-material/Shield';
+import Settings from '@mui/icons-material/Settings';
+import FactCheck from '@mui/icons-material/FactCheck';
+import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos';
 import { useAuth } from "../../contexts/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
 import "../../styles/design-system.css";

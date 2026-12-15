@@ -19,17 +19,15 @@ import {
   Paper,
   Divider
 } from '@mui/material';
-import {
-  AttachFile as AttachFileIcon,
-  Download as DownloadIcon,
-  Delete as DeleteIcon,
-  Description as DescriptionIcon,
-  Image as ImageIcon,
-  PictureAsPdf as PdfIcon,
-  TableChart as ExcelIcon,
-  Description as WordIcon,
-  InsertDriveFile as FileIcon
-} from '@mui/icons-material';
+import AttachFileIcon from '@mui/icons-material/AttachFile';
+import DownloadIcon from '@mui/icons-material/Download';
+import DeleteIcon from '@mui/icons-material/Delete';
+import DescriptionIcon from '@mui/icons-material/Description';
+import ImageIcon from '@mui/icons-material/Image';
+import PdfIcon from '@mui/icons-material/PictureAsPdf';
+import ExcelIcon from '@mui/icons-material/TableChart';
+import WordIcon from '@mui/icons-material/Description';
+import FileIcon from '@mui/icons-material/InsertDriveFile';
 import type { DocumentoAdjunto } from '../../services/documentos';
 import { documentosService } from '../../services/documentos';
 

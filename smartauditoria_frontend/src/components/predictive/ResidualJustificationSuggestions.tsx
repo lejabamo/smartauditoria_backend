@@ -14,14 +14,12 @@ import {
   Zoom,
   IconButton
 } from '@mui/material';
-import {
-  Lightbulb as LightbulbIcon,
-  CheckCircle as CheckCircleIcon,
-  Refresh as RefreshIcon,
-  Check as CheckIcon,
-  Close as CloseIcon,
-  Info as InfoIcon
-} from '@mui/icons-material';
+import LightbulbIcon from '@mui/icons-material/Lightbulb';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import CheckIcon from '@mui/icons-material/Check';
+import CloseIcon from '@mui/icons-material/Close';
+import InfoIcon from '@mui/icons-material/Info';
 import { apiRequest } from '../../services/api';
 
 interface ResidualJustificationSuggestion {

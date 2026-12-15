@@ -23,19 +23,17 @@ import {
   LinearProgress,
   Chip,
 } from "@mui/material";
-import {
-  Person as PersonIcon,
-  Lock as LockIcon,
-  Shield as ShieldIcon,
-  Login as LoginIcon,
-  VpnKey as KeyIcon,
-  Visibility as VisibilityIcon,
-  VisibilityOff as VisibilityOffIcon,
-  CheckCircle as CheckCircleIcon,
-  Email as EmailIcon,
-  ArrowBack as ArrowBackIcon,
-  ContentCopy as CopyIcon,
-} from "@mui/icons-material";
+import PersonIcon from '@mui/icons-material/Person';
+import LockIcon from '@mui/icons-material/Lock';
+import ShieldIcon from '@mui/icons-material/Shield';
+import LoginIcon from '@mui/icons-material/Login';
+import KeyIcon from '@mui/icons-material/VpnKey';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import EmailIcon from '@mui/icons-material/Email';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import CopyIcon from '@mui/icons-material/ContentCopy';
 import { toast } from "react-hot-toast";
 import { useAuth } from "../../contexts/AuthContext";
 import { usuariosService } from "../../services/backend";

@@ -1,6 +1,9 @@
 ﻿import React from 'react';
 import { Box, Avatar, Typography, LinearProgress, Chip } from '@mui/material';
-import { SmartToy, CheckCircle, Warning, Error } from '@mui/icons-material';
+import SmartToy from '@mui/icons-material/SmartToy';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Warning from '@mui/icons-material/Warning';
+import Error from '@mui/icons-material/Error';
 
 interface EvaluationAvatarProps {
   activo: any;

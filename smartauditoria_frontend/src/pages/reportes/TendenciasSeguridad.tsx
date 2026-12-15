@@ -29,15 +29,13 @@ import {
   MenuItem,
   Button,
 } from '@mui/material';
-import {
-  ArrowBack as ArrowBackIcon,
-  Security as SecurityIcon,
-  TrendingUp as TrendingUpIcon,
-  Shield as ShieldIcon,
-  ExpandMore as ExpandMoreIcon,
-  CheckCircle as CheckCircleIcon,
-  Cancel as CancelIcon,
-} from '@mui/icons-material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import SecurityIcon from '@mui/icons-material/Security';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import ShieldIcon from '@mui/icons-material/Shield';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CancelIcon from '@mui/icons-material/Cancel';
 import {
   BarChart,
   Bar,

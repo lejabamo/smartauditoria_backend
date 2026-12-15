@@ -14,13 +14,11 @@ import {
   Fade,
   Zoom
 } from '@mui/material';
-import {
-  Security as SecurityIcon,
-  BugReport as BugReportIcon,
-  Shield as ShieldIcon,
-  TouchApp as TouchAppIcon,
-  CheckCircle as CheckCircleIcon
-} from '@mui/icons-material';
+import SecurityIcon from '@mui/icons-material/Security';
+import BugReportIcon from '@mui/icons-material/BugReport';
+import ShieldIcon from '@mui/icons-material/Shield';
+import TouchAppIcon from '@mui/icons-material/TouchApp';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { apiRequest } from '../../services/api';
 
 interface Suggestion {

@@ -20,14 +20,12 @@ import {
   Stack,
   Button,
 } from '@mui/material';
-import {
-  Info as InfoIcon,
-  TrendingUp as TrendingUpIcon,
-  Warning as WarningIcon,
-  CheckCircle as CheckCircleIcon,
-  Help as HelpIcon,
-  AutoAwesome as AutoAwesomeIcon,
-} from '@mui/icons-material';
+import InfoIcon from '@mui/icons-material/Info';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import WarningIcon from '@mui/icons-material/Warning';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import HelpIcon from '@mui/icons-material/Help';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import '../../styles/design-system.css';
 
 interface InherentEvaluationStepProps {

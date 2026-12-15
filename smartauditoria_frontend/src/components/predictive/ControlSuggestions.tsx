@@ -19,13 +19,11 @@ import {
   MenuItem,
   Stack
 } from '@mui/material';
-import {
-  Security as SecurityIcon,
-  CheckCircle as CheckCircleIcon,
-  Add as AddIcon,
-  Refresh as RefreshIcon,
-  TrendingUp as TrendingUpIcon
-} from '@mui/icons-material';
+import SecurityIcon from '@mui/icons-material/Security';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import AddIcon from '@mui/icons-material/Add';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { apiRequest } from '../../services/api';
 
 interface ControlSuggestion {

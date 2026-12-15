@@ -19,15 +19,13 @@ import {
   Divider,
   CircularProgress
 } from '@mui/material';
-import {
-  ContentCopy as CloneIcon,
-  Info as InfoIcon,
-  CheckCircle as CheckCircleIcon,
-  Warning as WarningIcon,
-  Computer as ComputerIcon,
-  Storage as StorageIcon,
-  Cloud as CloudIcon
-} from '@mui/icons-material';
+import CloneIcon from '@mui/icons-material/ContentCopy';
+import InfoIcon from '@mui/icons-material/Info';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import WarningIcon from '@mui/icons-material/Warning';
+import ComputerIcon from '@mui/icons-material/Computer';
+import StorageIcon from '@mui/icons-material/Storage';
+import CloudIcon from '@mui/icons-material/Cloud';
 
 interface TwinAsset {
   id: string;

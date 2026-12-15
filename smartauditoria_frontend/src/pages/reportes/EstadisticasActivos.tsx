@@ -12,14 +12,12 @@ import {
   Stack,
   IconButton,
 } from '@mui/material';
-import {
-  ArrowBack as ArrowBackIcon,
-  Security as SecurityIcon,
-  Assessment as AssessmentIcon,
-  Storage as StorageIcon,
-  Backup as BackupIcon,
-  Warning as WarningIcon,
-} from '@mui/icons-material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import SecurityIcon from '@mui/icons-material/Security';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import StorageIcon from '@mui/icons-material/Storage';
+import BackupIcon from '@mui/icons-material/Backup';
+import WarningIcon from '@mui/icons-material/Warning';
 import {
   BarChart,
   Bar,

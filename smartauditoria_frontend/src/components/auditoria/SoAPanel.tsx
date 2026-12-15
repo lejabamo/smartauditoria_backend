@@ -33,19 +33,17 @@ import {
   Tabs,
   Tab,
 } from '@mui/material';
-import {
-  Search as SearchIcon,
-  Download as DownloadIcon,
-  AutoAwesome as SparklesIcon,
-  Edit as EditIcon,
-  CheckCircle as CheckCircleIcon,
-  Shield as ShieldIcon,
-  Business as OrgIcon,
-  Person as PersonIcon,
-  Lock as PhysicalIcon,
-  Computer as TechIcon,
-  Close as CloseIcon,
-} from '@mui/icons-material';
+import SearchIcon from '@mui/icons-material/Search';
+import DownloadIcon from '@mui/icons-material/Download';
+import SparklesIcon from '@mui/icons-material/AutoAwesome';
+import EditIcon from '@mui/icons-material/Edit';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ShieldIcon from '@mui/icons-material/Shield';
+import OrgIcon from '@mui/icons-material/Business';
+import PersonIcon from '@mui/icons-material/Person';
+import PhysicalIcon from '@mui/icons-material/Lock';
+import TechIcon from '@mui/icons-material/Computer';
+import CloseIcon from '@mui/icons-material/Close';
 import { toast } from 'react-hot-toast';
 import { soaService, type ControlSoA, type SoAMetricas } from '../../services/backend';
 

@@ -18,20 +18,18 @@ import {
   Tabs,
   Tab,
 } from '@mui/material';
-import {
-  Security as SecurityIcon,
-  TrendingUp as TrendingUpIcon,
-  Warning as WarningIcon,
-  CheckCircle as CheckCircleIcon,
-  Assessment as AssessmentIcon,
-  Timeline as TimelineIcon,
-  Lightbulb as LightbulbIcon,
-  Speed as SpeedIcon,
-  Shield as ShieldIcon,
-  BugReport as BugReportIcon,
-  Lock as LockIcon,
-  Public as PublicIcon,
-} from '@mui/icons-material';
+import SecurityIcon from '@mui/icons-material/Security';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import WarningIcon from '@mui/icons-material/Warning';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import TimelineIcon from '@mui/icons-material/Timeline';
+import LightbulbIcon from '@mui/icons-material/Lightbulb';
+import SpeedIcon from '@mui/icons-material/Speed';
+import ShieldIcon from '@mui/icons-material/Shield';
+import BugReportIcon from '@mui/icons-material/BugReport';
+import LockIcon from '@mui/icons-material/Lock';
+import PublicIcon from '@mui/icons-material/Public';
 import {
   PieChart,
   Pie,
