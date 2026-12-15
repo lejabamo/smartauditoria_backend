@@ -1,13 +1,87 @@
 from flask import Blueprint, request, jsonify
 from ..models import db, Auditoria, HallazgoAuditoria, PlanAccionCorreccion
+from ..auth.decorators import consultant_required, write_required
 from datetime import datetime
 
 auditorias_bp = Blueprint('auditorias', __name__)
 
 @auditorias_bp.route('/', methods=['GET'])
 def get_auditorias():
-    auditorias = Auditoria.query.all()
+    query = Auditoria.query
+    estado = request.args.get('estado')
+    search = request.args.get('q') or request.args.get('search')
+    if estado:
+        query = query.filter(Auditoria.estado == estado)
+    if search:
+        like_term = f"%{search.strip()}%"
+        query = query.filter(
+            (Auditoria.titulo.ilike(like_term)) |
+            (Auditoria.codigo_auditoria.ilike(like_term)) |
+            (Auditoria.descripcion.ilike(like_term))
+        )
+    auditorias = query.order_by(Auditoria.id_auditoria.desc()).all()
     return jsonify([a.to_dict() for a in auditorias])
+
+
+@auditorias_bp.route('/<int:id_auditoria>', methods=['GET'])
+@consultant_required
+def get_auditoria_detalle(id_auditoria):
+    """Consulta detallada de una auditoría junto con sus hallazgos asociados (RBAC: ADMIN/OPERADOR/CONSULTOR)."""
+    auditoria = db.session.get(Auditoria, id_auditoria)
+    if not auditoria:
+        return jsonify({'error': f'Auditoría {id_auditoria} no encontrada'}), 404
+    hallazgos = HallazgoAuditoria.query.filter_by(id_auditoria=id_auditoria).all()
+    data = auditoria.to_dict()
+    data['hallazgos'] = [h.to_dict() for h in hallazgos]
+    data['total_hallazgos'] = len(hallazgos)
+    return jsonify(data), 200
+
+
+@auditorias_bp.route('/<int:id_auditoria>', methods=['PUT'])
+@write_required
+def actualizar_auditoria(id_auditoria):
+    """Actualiza una auditoría existente con control RBAC (solo ADMIN/OPERADOR; CONSULTOR -> 403)."""
+    auditoria = db.session.get(Auditoria, id_auditoria)
+    if not auditoria:
+        return jsonify({'error': f'Auditoría {id_auditoria} no encontrada'}), 404
+    try:
+        data = request.get_json() or {}
+        cambios = []
+        if 'titulo' in data or 'nombre_auditoria' in data:
+            nuevo_titulo = data.get('titulo') or data.get('nombre_auditoria')
+            if nuevo_titulo and nuevo_titulo != auditoria.titulo:
+                auditoria.titulo = nuevo_titulo
+                cambios.append('titulo')
+        if 'descripcion' in data or 'alcance_auditoria' in data:
+            nueva_desc = data.get('descripcion') or data.get('alcance_auditoria')
+            if nueva_desc is not None and nueva_desc != auditoria.descripcion:
+                auditoria.descripcion = nueva_desc
+                cambios.append('descripcion')
+        if 'estado' in data or 'estado_auditoria' in data:
+            nuevo_estado = data.get('estado') or data.get('estado_auditoria')
+            if nuevo_estado == 'En Proceso':
+                nuevo_estado = 'En curso'
+            estados_validos = ['Planificada', 'En curso', 'Completada', 'Cerrada', 'Cancelada']
+            if nuevo_estado not in estados_validos:
+                return jsonify({'error': f'Estado inválido. Permitidos: {estados_validos}'}), 400
+            if nuevo_estado != auditoria.estado:
+                auditoria.estado = nuevo_estado
+                cambios.append('estado')
+        if 'objetivos_auditoria' in data:
+            auditoria.objetivos_auditoria = data['objetivos_auditoria']
+            cambios.append('objetivos_auditoria')
+        if 'criterios_auditoria' in data:
+            auditoria.criterios_auditoria = data['criterios_auditoria']
+            cambios.append('criterios_auditoria')
+
+        db.session.commit()
+        resp = auditoria.to_dict()
+        resp['campos_actualizados'] = cambios
+        resp['actualizado_por'] = getattr(getattr(request, 'current_user', None), 'username', 'sistema')
+        return jsonify(resp), 200
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'error': str(e)}), 500
 
 @auditorias_bp.route('/', methods=['POST'])
 def crear_auditoria():
