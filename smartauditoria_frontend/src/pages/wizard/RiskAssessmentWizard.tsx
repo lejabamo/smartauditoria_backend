@@ -48,7 +48,9 @@ import {
   Snackbar,
   Divider,
   CircularProgress,
+  Pagination,
 } from '@mui/material';
+import { validateWizardStep, getDisplayName } from '../../utils/wizardValidation';
 import {
   ArrowBack as ArrowBackIcon,
   ArrowForward as ArrowForwardIcon,
@@ -149,6 +151,8 @@ const RiskAssessmentWizard: React.FC = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [activeStep, setActiveStep] = useState(0);
+  const [assetPage, setAssetPage] = useState(1);
+  const ASSETS_PER_PAGE = 12;
 
 
   // Implementacion de Exportacion PDF
@@ -159,8 +163,8 @@ const RiskAssessmentWizard: React.FC = () => {
       doc.setFontSize(20);
       doc.text("Resumen de Evaluacion de Riesgos", 20, 20);
       doc.setFontSize(12);
-      doc.text(`Activo: ${activo.nombre || activo.nombre}`, 20, 30);
-      doc.save(`Evaluacion_${activo.nombre || activo.nombre}.pdf`);
+      doc.text(`Activo: ${getDisplayName(activo, 'N/A')}`, 20, 30);
+      doc.save(`Evaluacion_${getDisplayName(activo, 'activo')}.pdf`);
     } catch (error) {
       console.error("Error al exportar PDF:", error);
     } finally {
@@ -771,40 +775,25 @@ const RiskAssessmentWizard: React.FC = () => {
 
   const filteredActivos = activos.filter(activo => {
     if (!activo || !searchTerm) return true;
-    const nombre = (activo as any).nombre || (activo as any).nombre || (activo as any).nombre_Activo || '';
+    const nombre = getDisplayName(activo);
     return nombre.toLowerCase().includes(searchTerm.toLowerCase());
   });
 
+  const totalAssetPages = Math.max(1, Math.ceil(filteredActivos.length / ASSETS_PER_PAGE));
+  const paginatedActivos = filteredActivos.slice(
+    (assetPage - 1) * ASSETS_PER_PAGE,
+    assetPage * ASSETS_PER_PAGE
+  );
+
+  const stepValidation = validateWizardStep(activeStep, wizardData);
+
   const handleNext = () => {
-    if (activeStep === 0) {
-      if (!wizardData.selectedActivo) {
-        toast.error('Por favor, selecciona un activo de información antes de continuar');
-        return;
-      }
+    const check = validateWizardStep(activeStep, wizardData);
+    if (!check.valid) {
+      toast.error(check.reason || 'Completa los campos obligatorios antes de continuar.');
+      return;
     }
 
-    if (activeStep === 1) {
-      if (!wizardData.newRiesgo.amenaza || !wizardData.newRiesgo.vulnerabilidad) {
-        toast.error('Por favor, completa la amenaza y vulnerabilidad antes de continuar');
-        return;
-      }
-      if (!wizardData.newRiesgo.tipoRiesgo) {
-        toast.error('El tipo de riesgo es obligatorio. Por favor, selecciona un tipo de riesgo.');
-        return;
-      }
-    }
-    
-    if (activeStep === 3) {
-      if (!wizardData.controles.seleccionados || wizardData.controles.seleccionados.length === 0) {
-        toast.error('Es obligatorio seleccionar al menos un control.');
-        return;
-      }
-      if (!wizardData.controles.eficacia) {
-        toast.error('Por favor, selecciona el nivel de eficacia de los controles.');
-        return;
-      }
-    }
-    
     if (activeStep < steps.length - 1) {
       const activoId = wizardData.selectedActivo?.id || wizardData.selectedActivo?.ID_Activo;
       if (activoId) {
@@ -1112,7 +1101,7 @@ const RiskAssessmentWizard: React.FC = () => {
       const resumenData = [
         ['Evaluación de Riesgo de Activos de Información'],
         [''],
-        ['Activo Seleccionado:', (wizardData.selectedActivo as any)?.nombre || (wizardData.selectedActivo as any)?.nombre || 'No seleccionado'],
+        ['Activo Seleccionado:', getDisplayName(wizardData.selectedActivo, 'No seleccionado')],
         ['Tipo de Activo:', (wizardData.selectedActivo as any)?.Tipo_Activo || (wizardData.selectedActivo as any)?.tipo || 'No especificado'],
         [''],
         ['Riesgo Identificado:', wizardData.newRiesgo.descripcion || 'No especificado'],
@@ -1229,7 +1218,7 @@ const RiskAssessmentWizard: React.FC = () => {
                   const response = await api.get('/riesgos/');
                   const riesgos = response.data || [];
                   const riesgoExistente = riesgos.find((r: any) => 
-                    (r.nombre || r.nombre || '').trim() === nombreRiesgo.trim()
+                    getDisplayName(r).trim() === nombreRiesgo.trim()
                   );
                   if (riesgoExistente) {
                     riesgoId = riesgoExistente.ID_Riesgo || riesgoExistente.id;
@@ -1637,6 +1626,7 @@ const RiskAssessmentWizard: React.FC = () => {
                 value={wizardData.selectedActivo}
                 onInputChange={(event, newValue) => {
                   setSearchTerm(newValue || '');
+                  setAssetPage(1);
                 }}
                 renderInput={(params) => (
                   <TextField
@@ -1664,7 +1654,7 @@ const RiskAssessmentWizard: React.FC = () => {
                         </Avatar>
                         <Box>
                           <Typography variant="body1" className="font-poppins" sx={{ color: '#1E3A8A', fontWeight: 500 }}>
-                            {option.nombre || option.nombre || option.nombre_Activo || 'Sin nombre'}
+                            {getDisplayName(option, 'Sin nombre')}
                           </Typography>
                         </Box>
                       </Box>
@@ -1678,12 +1668,12 @@ const RiskAssessmentWizard: React.FC = () => {
                 }}
               />
               <Button
-                variant="contained"
-                startIcon={<AddIcon />}
-                onClick={() => setOpenDialog(true)}
-                sx={{ borderRadius: '12px', px: 3, backgroundColor: '#1E3A8A' }}
+                variant="outlined"
+                startIcon={<SecurityIcon />}
+                onClick={() => navigate('/activos')}
+                sx={{ borderRadius: '12px', px: 3, whiteSpace: 'nowrap' }}
               >
-                Crear Activo
+                Gestionar Activos
               </Button>
             </Box>
 
@@ -1714,7 +1704,7 @@ const RiskAssessmentWizard: React.FC = () => {
             )}
 
             <Grid container spacing={2}>
-              {filteredActivos.map((activo, activoIndex) => {
+              {paginatedActivos.map((activo, activoIndex) => {
                 const evaluacionEstado = getEvaluacionEstado(activo);
                 const activoKey = (activo as any).ID_Activo || (activo as any).id || (activo as any).ID || `activo-${activoIndex}`;
                 return (
@@ -1781,6 +1771,17 @@ const RiskAssessmentWizard: React.FC = () => {
                 );
               })}
             </Grid>
+            {totalAssetPages > 1 && (
+              <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
+                <Pagination
+                  count={totalAssetPages}
+                  page={assetPage}
+                  onChange={(_e, page) => setAssetPage(page)}
+                  color="primary"
+                  shape="rounded"
+                />
+              </Box>
+            )}
           </Box>
         );
 
@@ -1887,7 +1888,7 @@ const RiskAssessmentWizard: React.FC = () => {
                     <Autocomplete
                       fullWidth
                       options={riesgosExistentes}
-                      getOptionLabel={(option) => (option as any).nombre || (option as any).nombre || ''}
+                      getOptionLabel={(option) => getDisplayName(option)}
                       onChange={(event, newValue) => {
                         if (newValue) {
                           const riesgo = newValue as any;
@@ -1895,10 +1896,10 @@ const RiskAssessmentWizard: React.FC = () => {
                             ...wizardData,
                             isCreatingNew: true,
                             newRiesgo: {
-                              amenaza: riesgo.amenaza || '',
-                              vulnerabilidad: riesgo.vulnerabilidad || '',
+                              amenaza: riesgo.amenaza || riesgo.Nombre || riesgo.nombre || '',
+                              vulnerabilidad: riesgo.vulnerabilidad || riesgo.Efectos_Materializacion || '',
                               descripcion: riesgo.Descripcion || riesgo.descripcion || '',
-                              tipoRiesgo: riesgo.tipo_riesgo || riesgo.tipoRiesgo || ''
+                              tipoRiesgo: riesgo.tipo_riesgo || riesgo.tipoRiesgo || 'Tecnológico'
                             }
                           });
                         }
@@ -2547,7 +2548,11 @@ const RiskAssessmentWizard: React.FC = () => {
       {!isEvaluacionCompletada && (
         <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 4 }}>
           <Button variant="outlined" onClick={handleBack} disabled={activeStep === 0}>Anterior</Button>
-          <Button variant="contained" onClick={activeStep === steps.length - 1 ? finalizarEvaluacion : handleNext}>
+          <Button
+            variant="contained"
+            disabled={activeStep < steps.length - 1 && !stepValidation.valid}
+            onClick={activeStep === steps.length - 1 ? finalizarEvaluacion : handleNext}
+          >
             {activeStep === steps.length - 1 ? 'Finalizar' : 'Siguiente'}
           </Button>
         </Box>
@@ -3158,7 +3163,7 @@ const RiskAssessmentWizard: React.FC = () => {
                 Resumen de Evaluación Completada
               </Typography>
               <Typography variant="body2" className="font-roboto" sx={{ color: '#6B7280' }}>
-                {selectedActivoDetail?.nombre || selectedActivoDetail?.nombre || 'Activo'}
+                {getDisplayName(selectedActivoDetail, 'Activo')}
               </Typography>
             </Box>
           </Box>
@@ -3182,7 +3187,7 @@ const RiskAssessmentWizard: React.FC = () => {
                     <Grid container spacing={2}>
                       <Grid  size={{ xs: 12, sm: 6 }}>
                         <Typography variant="body2" className="font-roboto" sx={{ color: '#6B7280' }}>
-                          <strong>Nombre:</strong> {selectedActivoDetail?.nombre || selectedActivoDetail?.nombre || 'N/A'}
+                          <strong>Nombre:</strong> {getDisplayName(selectedActivoDetail, 'N/A')}
                         </Typography>
                       </Grid>
                       <Grid  size={{ xs: 12, sm: 6 }}>

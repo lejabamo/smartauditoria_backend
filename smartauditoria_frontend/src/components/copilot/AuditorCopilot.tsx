@@ -73,6 +73,7 @@ export const AuditorCopilot: React.FC<AuditorCopilotProps> = ({
   const [inputQuery, setInputQuery] = useState<string>('');
   const [isStreaming, setIsStreaming] = useState<boolean>(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const chatScrollRef = useRef<HTMLDivElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   // Inicializar mensaje de bienvenida según el contexto
@@ -100,7 +101,11 @@ export const AuditorCopilot: React.FC<AuditorCopilotProps> = ({
   }, [context.assetName, context.step, initialMessage]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Desplaza únicamente el contenedor interno del chat cuando el usuario interactúa,
+    // evitando auto-scroll de la ventana del navegador al escribir en el Wizard (SCRUM-60).
+    if ((messages.length > 1 || isStreaming) && chatScrollRef.current) {
+      chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
+    }
   }, [messages, isStreaming]);
 
   const handleSendMessage = async (customText?: string) => {
@@ -239,6 +244,7 @@ export const AuditorCopilot: React.FC<AuditorCopilotProps> = ({
       <Collapse in={isExpanded} timeout="auto">
         {/* Historial de Mensajes */}
         <Box
+          ref={chatScrollRef}
           sx={{
             p: 2.5,
             maxHeight: '340px',
