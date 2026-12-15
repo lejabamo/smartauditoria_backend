@@ -9,7 +9,8 @@ import {
   LinearProgress,
   Stack,
   Tooltip,
-  Button
+  Button,
+  Alert
 } from "@mui/material";
 import {
   Security,
@@ -29,6 +30,17 @@ import RiskMatrix4x5 from "../../components/riesgos/RiskMatrix4x5";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 
+const HOMOLOGATED_ASSET_CATEGORIES = [
+  "Información y datos",
+  "Infraestructura Tecnológica",
+  "Software",
+  "Hardware",
+  "Redes y Comunicaciones",
+  "Servicios",
+  "Personal",
+  "Instalaciones",
+];
+
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -43,6 +55,11 @@ const Dashboard: React.FC = () => {
   const [assetsByType, setAssetsByType] = useState<{[key: string]: number}>({});
   const [risksByLevel, setRisksByLevel] = useState<{[key: string]: number}>({});
   const [loading, setLoading] = useState(true);
+  const [panelErrors, setPanelErrors] = useState<{
+    stats?: string | null;
+    salud?: string | null;
+    evaluaciones?: string | null;
+  }>({});
   const [history, setHistory] = useState<DashboardHistory | null>(null);
   const [sisInfoBy, setSisInfoBy] = useState<'criticidad' | 'secretaria'>('criticidad');
   const [sisInfoBreakdown, setSisInfoBreakdown] = useState<{ [key: string]: number }>({});
@@ -61,39 +78,73 @@ const Dashboard: React.FC = () => {
     return () => clearInterval(interval);
   }, [sisInfoBy]);
 
-  const fetchDashboardData = async () => {
-    try {
-      setLoading(true);
-      const [dashboardStats, evalStats, sisInfo, salud] = await Promise.all([
-        dashboardService.getStats(),
-        evaluacionRiesgosService.getEstadisticas(),
-        dashboardService.getSistemasInfoBreakdown(sisInfoBy),
-        dashboardService.getSaludInstitucional()
-      ]);
-
-      const tendencia = dashboardStats.tendencia || 0;
-      const tendenciaColor = tendencia > 0 ? "#2e7d32" : tendencia < 0 ? "#c62828" : "#6b7280";
-      const tendenciaIcon = tendencia > 0 ? <ArrowUpward /> : tendencia < 0 ? <ArrowDownward /> : <Remove />;
-
-      const saludValue = salud?.porcentaje || 0;
-      
-      setStats([
-        { title: "Salud Institucional", value: `${Math.round(saludValue)}%`, icon: <Security />, color: saludValue >= 80 ? "#2e7d32" : saludValue >= 60 ? "#f57c00" : "#c62828" },
-        { title: "Riesgos Activos", value: String(dashboardStats.riesgos_identificados || 0), icon: <Assessment />, color: "#f57c00" },
-        { title: "Mitigados", value: String(dashboardStats.riesgos_mitigados || 0), icon: <CheckCircleIcon />, color: "#388e3c" },
-        { title: "Tendencia", value: `${tendencia > 0 ? '+' : ''}${tendencia}%`, icon: tendenciaIcon, color: tendenciaColor },
-      ]);
-
-      setAssetsByType(dashboardStats.activos_por_tipo || {});
-      setRisksByLevel(evalStats.riesgos_evaluados > 0 ? evalStats.distribucion_niveles : dashboardStats.riesgos_por_estado || {});
-      setSisInfoBreakdown(sisInfo.data || {});
-      setEvaluacionStats(evalStats);
-      setSaludInstitucional(salud);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
-      setLoading(false);
+  const mergeHomologatedCategories = (raw: { [key: string]: number } | undefined) => {
+    const merged: { [key: string]: number } = {};
+    HOMOLOGATED_ASSET_CATEGORIES.forEach((cat) => {
+      merged[cat] = 0;
+    });
+    if (raw) {
+      Object.entries(raw).forEach(([k, v]) => {
+        merged[k] = Number(v) || 0;
+      });
     }
+    return merged;
+  };
+
+  const fetchDashboardData = async () => {
+    setLoading(true);
+    const nextErrors: { stats?: string | null; salud?: string | null; evaluaciones?: string | null } = {};
+
+    const [statsRes, evalRes, sisRes, saludRes] = await Promise.allSettled([
+      dashboardService.getStats(),
+      evaluacionRiesgosService.getEstadisticas(),
+      dashboardService.getSistemasInfoBreakdown(sisInfoBy),
+      dashboardService.getSaludInstitucional(),
+    ]);
+
+    const dashboardStats = statsRes.status === "fulfilled" ? statsRes.value : null;
+    const evalStats = evalRes.status === "fulfilled" ? evalRes.value : null;
+    const sisInfo = sisRes.status === "fulfilled" ? sisRes.value : null;
+    const salud = saludRes.status === "fulfilled" ? saludRes.value : null;
+
+    if (statsRes.status === "rejected") {
+      nextErrors.stats = "No fue posible consultar las estadísticas generales del Dashboard.";
+    }
+    if (evalRes.status === "rejected") {
+      nextErrors.evaluaciones = "No fue posible consultar la distribución de evaluaciones.";
+    }
+    if (saludRes.status === "rejected") {
+      nextErrors.salud = "El servicio de salud institucional no respondió.";
+    }
+
+    const tendencia = dashboardStats?.tendencia || 0;
+    const tendenciaColor = tendencia > 0 ? "#2e7d32" : tendencia < 0 ? "#c62828" : "#6b7280";
+    const tendenciaIcon = tendencia > 0 ? <ArrowUpward /> : tendencia < 0 ? <ArrowDownward /> : <Remove />;
+    const saludValue = salud?.porcentaje ?? 0;
+
+    setStats([
+      {
+        title: "Salud Institucional",
+        value: salud ? `${Math.round(saludValue)}%` : "N/D",
+        icon: <Security />,
+        color: saludValue >= 80 ? "#2e7d32" : saludValue >= 60 ? "#f57c00" : "#c62828",
+      },
+      { title: "Riesgos Activos", value: String(dashboardStats?.riesgos_identificados ?? 0), icon: <Assessment />, color: "#f57c00" },
+      { title: "Mitigados", value: String(dashboardStats?.riesgos_mitigados ?? 0), icon: <CheckCircleIcon />, color: "#388e3c" },
+      { title: "Tendencia", value: `${tendencia > 0 ? '+' : ''}${tendencia}%`, icon: tendenciaIcon, color: tendenciaColor },
+    ]);
+
+    setAssetsByType(mergeHomologatedCategories(dashboardStats?.activos_por_tipo));
+    setRisksByLevel(
+      evalStats && evalStats.riesgos_evaluados > 0
+        ? evalStats.distribucion_niveles
+        : dashboardStats?.riesgos_por_estado || {}
+    );
+    if (sisInfo) setSisInfoBreakdown(sisInfo.data || {});
+    if (evalStats) setEvaluacionStats(evalStats);
+    setSaludInstitucional(salud);
+    setPanelErrors(nextErrors);
+    setLoading(false);
   };
 
   return (
@@ -307,7 +358,16 @@ const Dashboard: React.FC = () => {
                   ))}
                 </Stack>
               </Box>
-            ) : null}
+            ) : (
+              <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 2, textAlign: 'center' }}>
+                <Alert severity={panelErrors.salud ? "warning" : "info"} sx={{ width: '100%' }}>
+                  {panelErrors.salud || "Sin datos de salud institucional disponibles para el periodo actual."}
+                </Alert>
+                <Button variant="outlined" size="small" onClick={fetchDashboardData}>
+                  Reintentar carga
+                </Button>
+              </Box>
+            )}
           </Paper>
         </Grid>
       </Grid>
@@ -337,22 +397,33 @@ const Dashboard: React.FC = () => {
 
         <Grid size={{ xs: 12, md: 6 }}>
           <Paper sx={{ p: 4, borderRadius: '20px', boxShadow: '0 10px 30px rgba(0,0,0,0.04)', border: '1px solid #E2E8F0' }}>
-            <Typography variant="h6" sx={{ fontWeight: 600, color: '#1E293B', mb: 3 }}>Distribución de Criticidad</Typography>
-            <Stack spacing={3}>
-              {Object.entries(risksByLevel).map(([level, count]) => {
-                const total = Object.values(risksByLevel).reduce((a, b: any) => a + b, 0);
-                const perc = total > 0 ? (count as number / total * 100).toFixed(1) : '0';
-                return (
-                  <Box key={level}>
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 500 }}>{level}</Typography>
-                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{count} ({perc}%)</Typography>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+              <Typography variant="h6" sx={{ fontWeight: 600, color: '#1E293B' }}>Distribución de Criticidad</Typography>
+              {panelErrors.evaluaciones && (
+                <Button size="small" onClick={fetchDashboardData}>Reintentar</Button>
+              )}
+            </Box>
+            {panelErrors.evaluaciones ? (
+              <Alert severity="warning">{panelErrors.evaluaciones}</Alert>
+            ) : Object.keys(risksByLevel).length === 0 ? (
+              <Alert severity="info">No hay riesgos evaluados registrados todavía.</Alert>
+            ) : (
+              <Stack spacing={3}>
+                {Object.entries(risksByLevel).map(([level, count]) => {
+                  const total = Object.values(risksByLevel).reduce((a, b: any) => a + b, 0);
+                  const perc = total > 0 ? (count as number / total * 100).toFixed(1) : '0';
+                  return (
+                    <Box key={level}>
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+                        <Typography variant="body2" sx={{ fontWeight: 500 }}>{level}</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600 }}>{count} ({perc}%)</Typography>
+                      </Box>
+                      <LinearProgress variant="determinate" value={parseFloat(perc)} sx={{ height: 8, borderRadius: 4, bgcolor: '#F1F5F9' }} />
                     </Box>
-                    <LinearProgress variant="determinate" value={parseFloat(perc)} sx={{ height: 8, borderRadius: 4, bgcolor: '#F1F5F9' }} />
-                  </Box>
-                );
-              })}
-            </Stack>
+                  );
+                })}
+              </Stack>
+            )}
           </Paper>
         </Grid>
       </Grid>
