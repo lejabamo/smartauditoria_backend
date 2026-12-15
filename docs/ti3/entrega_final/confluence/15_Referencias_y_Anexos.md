@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | Repositorios `frontend`, `backend`, `engine` y portal `gh-pages` |
 | **Evidencias Asociadas** | `REFERENCIAS_BIBLIOGRAFICAS.md`, `CATALOGO_DIAGRAMAS_Y_FUENTES.md`, `MATRIZ_CUMPLIMIENTO_GUIA_FLORIAN.md` |
@@ -42,7 +43,7 @@
   * `smartauditoria_engine/app/data/iso_27002_2022_catalog.json` (catálogo taxonómico estructurado de 93 controles ISO/IEC 27002:2022 para uso académico).
   * Lotes sintéticos generados en memoria durante `test_bulk_upload_xlsm_cauca.py` (500 activos sintéticos replicando las 27 cabeceras reales de la Gobernación del Cauca, sin datos personales reales).
 * **Anexos complementarios del paquete `docs/ti3/entrega_final/`:**
-  * `MATRIZ_CUMPLIMIENTO_GUIA_FLORIAN.md` (verificación punto por punto de cada requisito obligatorio `[$]` de la guía académica).
+  * `MATRIZ_CUMPLIMIENTO_GUIA_FLORIAN.md` (verificación prioritaria frente a los criterios de evaluación de TI3 del docente Luis Yovany Romo Portilla y chequeo estructural de la guía de documentación utilizada como referencia).
   * `CATALOGO_DIAGRAMAS_Y_FUENTES.md` (inventario completo de los 12 diagramas vectoriales, archivo BPMN 2.0 XML y 6 capturas reales).
   * `REFERENCIAS_BIBLIOGRAFICAS.md` (bibliografía formal completa en formato APA 7.ª edición).
   * `INDICE_DOCUMENTAL_CONFLUENCE.md` y carpeta `confluence/` (página de inicio + 15 páginas técnicas jerarquizadas listas para importación).

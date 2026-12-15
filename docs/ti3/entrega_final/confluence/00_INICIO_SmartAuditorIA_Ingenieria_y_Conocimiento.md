@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | Jira Cloud `SCRUM-46..61` · Release `V4.0-TI3` (`ID 10037`) · GitHub `feature/ti3-avance2-integracion` |
 | **Evidencias Asociadas** | `SMARTAUDITORIA_MEMORIA_TECNICA_FINAL.md`, `benchmark_rag_cag_2026_12_15.json`, `vertical_integration_2026_12_15.json`, `jira_doc_links_2026_12_15.json` |

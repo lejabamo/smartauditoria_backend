@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | `SCRUM-55` (`HU-034`, commit `833c7fd`), `SCRUM-58` (`HU-037`) |
 | **Evidencias Asociadas** | `diagramas/flujo_etl_activos_cauca.svg`, `test_bulk_upload_xlsm_cauca.py` |

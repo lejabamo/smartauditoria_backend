@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | `SCRUM-60` (`HU-039`, commit `1d4546c`) |
 | **Evidencias Asociadas** | `smartauditoria_engine/app/services/gemini_cag_service.py`, `iso_27002_2022_catalog.json` |

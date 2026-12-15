@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | `SCRUM-52` a `SCRUM-61` |
 | **Evidencias Asociadas** | `diagramas/proceso_sgsi_operativo_v4.bpmn`, `diagramas/bpmn_proceso_sgsi_v4.svg` |

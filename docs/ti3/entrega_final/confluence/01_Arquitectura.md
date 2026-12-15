@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | `SCRUM-49`, `SCRUM-50`, `SCRUM-51`, `SCRUM-48` · Rama `feature/ti3-avance2-integracion` |
 | **Evidencias Asociadas** | `diagramas/c4_nivel1_contexto.svg`, `c4_nivel2_contenedores.svg`, `arquitectura_despliegue.svg` |

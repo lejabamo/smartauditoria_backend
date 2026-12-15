@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | `SCRUM-52`, `SCRUM-55`, `SCRUM-58`, `SCRUM-59`, `SCRUM-60` |
 | **Evidencias Asociadas** | `diagramas/modelo_entidad_relacion.svg`, `smartauditoria_backend/app/models.py`, migraciones `003` y `004` |

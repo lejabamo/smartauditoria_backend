@@ -11,7 +11,8 @@
 | **Fecha de Corte Documental** | 15 de diciembre de 2026 |
 | **Versión del Documento** | `1.0.0-RC` (Corte Avance 2 / Preparación Entrega Final `V4.0-TI3`) |
 | **Autor / Investigador** | Ing. Leonardo Javier Bastidas Moreno *(código estudiantil: pendiente de registro administrativo)* |
-| **Docentes y Asesores** | Dra. Beatriz Eugenia Florián Gaviria, Ph.D. *(Guía de Documentación Final)* · Mg. Luis Yovany Romo Portilla *(Seguimiento Académico TI3)* |
+| **Docente Trabajo Integrador III** | **Luis Yovany Romo Portilla** — Universidad del Valle *(Evaluación TI3 Semanas 4–6: 50 % Integración de servicios, 45 % Prácticas ágiles, 5 % Presentación)* |
+| **Referencia Metodológica de Estructura** | Guía de documentación final elaborada por Beatriz Eugenia Florián Gaviria *(utilizada exclusivamente como referencia bibliográfica de estructura; no actúa como docente, asesora ni evaluadora de este proyecto)* |
 | **Entidad Caso de Estudio** | Secretaría de Educación del Departamento del Cauca — Gobernación del Cauca *(validación en entorno controlado)* |
 | **Repositorios Oficiales** | `smartauditoria_frontend` · `smartauditoria_backend` · `smartauditoria_engine` (`feature/ti3-avance2-integracion`) |
 | **Gestión Ágil** | Jira Cloud (`smartauditoria.atlassian.net`, Proyecto `SCRUM`, Release `V4.0-TI3` ID `10037`) |
@@ -40,20 +41,19 @@
 
 **SmartAuditorIA** es una plataforma de ingeniería de software y asistencia inteligente diseñada para modernizar la gestión de activos de información, la evaluación de riesgos de seguridad digital y el seguimiento de auditorías del Sistema de Gestión de Seguridad de la Información (SGSI) en entidades públicas territoriales de Colombia. El desarrollo corresponde al proyecto integrador ejecutado en el marco de la **Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes (CODING)** de la **Universidad del Valle** (Facultad de Ingeniería), cubriendo las asignaturas **750128 Trabajo Integrador II** y **750129 Trabajo Integrador III** (Grupo 01, periodo agosto–diciembre de 2026).
 
-La estructura de esta memoria sigue estrictamente la *Guía para realizar la documentación final del proyecto* establecida por la profesora **Beatriz Eugenia Florián Gaviria, Ph.D.**, incorporando las secciones especializadas de arquitectura C4, modelado de procesos BPMN 2.0, modelo de datos real en SQLAlchemy, ingeniería ETL, evaluación experimental del componente de inteligencia artificial, trazabilidad ágil Scrum y cumplimiento normativo colombiano e internacional.
+La asignatura **Trabajo Integrador III** está a cargo del docente oficial **Luis Yovany Romo Portilla** (Universidad del Valle), cuyos criterios oficiales de evaluación para el avance de las semanas 4 a 6 rigen prioritariamente este informe: **avance en la integración de servicios (50 %)**, **aplicación eficiente y eficaz de las prácticas ágiles (45 %)** y **calidad de la presentación (5 %)**. Para organizar integralmente los diez capítulos de la memoria final, se adoptó como **referencia metodológica y bibliográfica de estructura** la *Guía para realizar la documentación final del proyecto* de autoría de Beatriz Eugenia Florián Gaviria *(sin que dicha autora figure ni actúe como docente, asesora o evaluadora de este proyecto)*, incorporando además las secciones especializadas de arquitectura C4, modelado de procesos BPMN 2.0, modelo de datos real en SQLAlchemy, ingeniería ETL, evaluación experimental del componente de inteligencia artificial, trazabilidad ágil Scrum y cumplimiento normativo colombiano e internacional.
 
-### 1.2 Investigador, Asesores y Roles Scrum Reales
+### 1.2 Investigador, Docente Oficial TI3 y Roles Scrum Reales
 
-En concordancia con el principio de rigor documental y transparencia académica, se registran exclusivamente los participantes y roles verificables en los repositorios, actas técnicas y tableros oficiales del proyecto, sin fabricar códigos estudiantiles ni integrantes adicionales:
+En concordancia con el principio de rigor documental y transparencia académica, se registran exclusivamente los participantes y roles verificables en los repositorios, actas técnicas y tableros oficiales del proyecto, sin fabricar códigos estudiantiles ni atribuir roles docentes no sustentados:
 
 | Rol en el Proyecto | Participante Verificado | Responsabilidades Reales Ejercidas |
 |---|---|---|
-| **Investigador Principal / Arquitecto / Full-Stack Developer / QA** | Ing. Leonardo Javier Bastidas Moreno *(código estudiantil: por diligenciar en formato institucional)* | Diseño arquitectónico, desarrollo Backend (Flask/SQLAlchemy), Frontend (React/TypeScript), Motor IA (FastAPI/ChromaDB/CAG), automatización de pruebas (Pytest/Vitest), gestión de ramas Git y documentación técnica. |
-| **Product Owner / Dirección Académica de Documentación** | Dra. Beatriz Eugenia Florián Gaviria, Ph.D. *(lineamientos metodológicos y rúbrica de documentación final)* | Definición de estándares de calidad documental, criterios de rigor científico y estructura obligatoria de la memoria de maestría. |
-| **Asesoría y Evaluación de Seguimiento TI3** | Mg. Luis Yovany Romo Portilla *(docente evaluador TI3)* | Revisión de avances periódicos, evaluación de prácticas ágiles Scrum (45 %), integración de servicios (50 %) y calidad de sustentación (5 %). |
+| **Investigador Principal / Arquitecto / Full-Stack Developer / QA** | Ing. Leonardo Javier Bastidas Moreno *(código estudiantil: por diligenciar en formato institucional)* | Diseño arquitectónico, desarrollo Backend (Flask/SQLAlchemy), Frontend (React/TypeScript), Motor IA (FastAPI/ChromaDB/CAG), automatización de pruebas (Pytest/Vitest), gestión de ramas Git, mantenimiento operativo del backlog y documentación técnica. |
+| **Docente Oficial de Trabajo Integrador III** | **Luis Yovany Romo Portilla** *(Universidad del Valle)* | Dirección y evaluación académica de Trabajo Integrador III conforme a los criterios oficiales vigentes (integración de servicios 50 %, prácticas ágiles 45 % y calidad de presentación 5 %, semanas 4 a 6). |
 | **Validadores Operativos (Stakeholders Caso de Estudio)** | Stiven Fernández, Kevin Coca *(Operadores SGSI)* y equipo de Secretaría General — Secretaría de Educación del Cauca | Evaluación operativa en campo de la línea base TI2 (noviembre de 2026), generación de los 30 hallazgos oficiales que estructuran el Product Backlog de TI3 y validación funcional programada para el cierre de la versión V4.0. |
 
-> **Nota sobre roles Scrum en equipos individuales de posgrado:** En el tablero Jira Cloud (`smartauditoria.atlassian.net`), las responsabilidades técnicas de *Scrum Master* (mantenimiento de tablero, higiene de backlog, control de impedimentos) y *Development Team* (Front-End, Back-End, IA y QA) recaen operativamente sobre el investigador principal bajo revisión externa periódica de los docentes asesores y de los operadores institucionales.
+> **Nota sobre roles Scrum en equipos individuales de posgrado:** En el tablero Jira Cloud (`smartauditoria.atlassian.net`), las responsabilidades técnicas de gestión del *Product Backlog*, facilitación *Scrum Master* (higiene de tablero y control de impedimentos) y ejecución del *Development Team* (Front-End, Back-End, IA y QA) recaen operativamente sobre el investigador principal, guiadas por la evaluación periódica del docente oficial de TI3 (**Luis Yovany Romo Portilla**) y la retroalimentación funcional de los operadores institucionales del Cauca.
 
 ### 1.3 Resumen Ejecutivo
 
@@ -716,7 +716,7 @@ El cálculo de riesgo inherente implementado como tabla de decisión canónica c
 
 ### 9.5 Lecciones Aprendidas, Consideraciones Éticas y Mejora Continua
 
-En cumplimiento explícito del Capítulo 9 de la guía académica de la profesora Florián, se sintetiza la reflexión crítica del proceso:
+En articulación con los criterios de mejora continua de Trabajo Integrador III y la estructura de referencia documental del Capítulo 9, se sintetiza la reflexión crítica del proceso:
 
 1. **Dificultades técnicas y organizativas enfrentadas:**
    * *Fallo silencioso enmascarado por fallback:* La arquitectura resiliente de `RAGClientV2` ocultaba un `TypeError` real en `suggest_controls(trd, ley_1712)` al devolver controles de contingencia con `HTTP 200`. La lección clave fue que **todo patrón de fallback debe emitir un marcador explícito de origen (`service_origin`) y probarse sin mocks** en integración vertical.
@@ -769,7 +769,7 @@ En cumplimiento explícito del Capítulo 9 de la guía académica de la profesor
   * `smartauditoria_engine/app/data/iso_27002_2022_catalog.json` (catálogo taxonómico estructurado de 93 controles ISO/IEC 27002:2022 para uso académico).
   * Lotes sintéticos generados en memoria durante `test_bulk_upload_xlsm_cauca.py` (500 activos sintéticos replicando las 27 cabeceras reales de la Gobernación del Cauca, sin datos personales reales).
 * **Anexos complementarios del paquete `docs/ti3/entrega_final/`:**
-  * `MATRIZ_CUMPLIMIENTO_GUIA_FLORIAN.md` (verificación punto por punto de cada requisito obligatorio `[$]` de la guía académica).
+  * `MATRIZ_CUMPLIMIENTO_GUIA_FLORIAN.md` (verificación prioritaria frente a los criterios de evaluación de TI3 del docente Luis Yovany Romo Portilla y chequeo estructural de la guía de documentación utilizada como referencia).
   * `CATALOGO_DIAGRAMAS_Y_FUENTES.md` (inventario completo de los 12 diagramas vectoriales, archivo BPMN 2.0 XML y 6 capturas reales).
   * `REFERENCIAS_BIBLIOGRAFICAS.md` (bibliografía formal completa en formato APA 7.ª edición).
   * `INDICE_DOCUMENTAL_CONFLUENCE.md` y carpeta `confluence/` (página de inicio + 15 páginas técnicas jerarquizadas listas para importación).

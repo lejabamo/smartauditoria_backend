@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | `SCRUM-46`, `SCRUM-47`, `SCRUM-57`, `SCRUM-60` |
 | **Evidencias Asociadas** | `evidencias/benchmark_rag_cag_2026_12_15.json`, `evidencias/vertical_integration_2026_12_15.json` |
@@ -27,7 +28,7 @@
 
 ### 9.5 Lecciones Aprendidas, Consideraciones Éticas y Mejora Continua
 
-En cumplimiento explícito del Capítulo 9 de la guía académica de la profesora Florián, se sintetiza la reflexión crítica del proceso:
+En articulación con los criterios de mejora continua de Trabajo Integrador III y la estructura de referencia documental del Capítulo 9, se sintetiza la reflexión crítica del proceso:
 
 1. **Dificultades técnicas y organizativas enfrentadas:**
    * *Fallo silencioso enmascarado por fallback:* La arquitectura resiliente de `RAGClientV2` ocultaba un `TypeError` real en `suggest_controls(trd, ley_1712)` al devolver controles de contingencia con `HTTP 200`. La lección clave fue que **todo patrón de fallback debe emitir un marcador explícito de origen (`service_origin`) y probarse sin mocks** en integración vertical.

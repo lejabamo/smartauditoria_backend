@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | Tablero Jira `SCRUM` (`ID 1`), Release `V4.0-TI3` (`ID 10037`), Sprints `112, 145..148` |
 | **Evidencias Asociadas** | `diagramas/scrum_roadmap_ti2_ti3.svg`, `evidencias/jira_doc_links_2026_12_15.json` |

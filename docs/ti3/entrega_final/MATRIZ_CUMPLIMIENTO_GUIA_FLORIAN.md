@@ -1,17 +1,32 @@
-# Matriz de Cumplimiento Académico — Guía de Documentación Final (Dra. Beatriz Eugenia Florián Gaviria)
+# Matriz de Cumplimiento Académico — Criterios TI3 (Prof. Luis Yovany Romo Portilla) y Estructura de Referencia Documental
 
-**Proyecto:** SmartAuditorIA V4.0 — Trabajo Integrador II y III (`750128` / `750129`, Grupo `01`)  
+**Proyecto:** SmartAuditorIA V4.0 — Trabajo Integrador III (`750129`, Grupo `01`)  
+**Docente Oficial de Trabajo Integrador III:** **Luis Yovany Romo Portilla** — Universidad del Valle  
 **Documento Canónico Evaluado:** [`SMARTAUDITORIA_MEMORIA_TECNICA_FINAL.md`](SMARTAUDITORIA_MEMORIA_TECNICA_FINAL.md)  
-**Fuente Académica Oficial:** `GuíaParaDocumentaciónDelTrabajoIntegrador_Prof_Bflorian (1).pdf` (Periodo Agosto – Diciembre 2026)  
+**Referencia Metodológica de Estructura:** Guía de documentación final de autoría de Beatriz Eugenia Florián Gaviria (`GuíaParaDocumentaciónDelTrabajoIntegrador_Prof_Bflorian (1).pdf`), utilizada exclusivamente como referencia estructural y bibliográfica *(no ejerce rol de docente, asesora ni evaluadora en este proyecto)*.  
 **Fecha de Verificación:** 15 de diciembre de 2026
 
-> **Convención de la guía:** Los elementos marcados con **`[$]`** son obligatorios para la evaluación académica de posgrado.
+---
 
-| Cap. | Requisito de la Guía (Dra. B. E. Florián) | Carácter | Ubicación en Memoria Canónica | Estado de Cumplimiento | Observación / Evidencia Verificable |
+## 1. Prioridad Principal: Cumplimiento de los Criterios de Evaluación de Trabajo Integrador III (Luis Yovany Romo Portilla — Semanas 4 a 6)
+
+| Criterio Oficial TI3 | Ponderación | Evidencia Verificable en la Memoria y Repositorios | Ubicación en Memoria | Estado |
+|---|---:|---|---|:---:|
+| **Avance en la integración de servicios** *(funcionamiento integrado real, interacción entre componentes, pruebas, métricas IA y decisiones técnicas)* | **50 %** | Flujo vertical vivo Flask ↔ FastAPI Engine (`:18001`) ↔ BD (`6/6` pasos, `vertical_integration_2026_12_15.json`), bug `suggest_controls(trd, ley_1712)` corregido (`1d4546c`), fallback `:19999`, ETL `.xlsm` 27 cabeceras / 500 filas (`833c7fd`), benchmark empírico RAG vs. CAG (`n = 10`, `benchmark_rag_cag_2026_12_15.json`) y 135 pruebas locales verdes. | Cap. 4 (§4.3–4.7), Cap. 5 (§5.1–5.5), Cap. 7 (§7.1–7.3) | ✅ Verificado (Local) |
+| **Aplicación eficiente y eficaz de las prácticas ágiles** *(ejecución de Sprints, Product Backlog, Release Plan, Smart BPMN, Reviews/Retrospectives, trazabilidad Jira–GitHub y DoD)* | **45 %** | Product Backlog TI3 oficial en Jira (`SCRUM-49..61`, 59 SP + 18 SP cond.), 8 Smart Commits en `feature/ti3-avance2-integracion`, 32 Remote Web Links sin comentarios duplicados (`jira_doc_links_2026_12_15.json`), BPMN 2.0 XML (`proceso_sgsi_operativo_v4.bpmn`), transparencia real sobre Sprint 7 / Sprints 8–11 y criterio DoD estricto (`0 SP Done` sin aceptación). | Cap. 4 (§4.2, §4.4), Cap. 6 (§6.1–6.3), Cap. 7 (§7.3) | ✅ Verificado (Honesto) |
+| **Calidad de la presentación y sustentación** *(claridad técnica, apoyo en evidencias reales de Jira/GitHub/aplicativo y síntesis ≤ 15 min)* | **5 %** | Portal interactivo Avance 2 en GitHub Pages (`ti3/avance2/presentacion.html`, 10 vistas, diagramas SVG vectoriales, enlaces en vivo `200 OK`) + Memoria Técnica en MD/DOCX/PDF y 16 páginas listas para Confluence. | Cap. 8 (§8.3), Cap. 10 (§10.1–10.3) | ✅ Verificado |
+
+---
+
+## 2. Verificación Estructural contra la Guía de Documentación Utilizada como Referencia
+
+> **Convención de la guía de referencia:** Los componentes marcados con **`[$]`** señalan elementos estructurales mínimos sugeridos para la memoria final.
+
+| Cap. | Componente Estructural de la Guía de Referencia | Carácter | Ubicación en Memoria Canónica | Estado de Cumplimiento | Observación / Evidencia Verificable |
 |---:|---|:---:|---|:---:|---|
 | 1 | Nombre del Proyecto | **`[$]`** | Portada y §1.1 | ✅ Cumplido | SmartAuditorIA V4.0 — SGSI. |
 | 1 | Nombres completos y códigos de integrantes | **`[$]`** | Portada y §1.2 | ⚠️ Parcial (Adm.) | Nombre completo verificado (`Ing. Leonardo Javier Bastidas Moreno`); código estudiantil marcado explícitamente como pendiente de diligenciamiento administrativo para no inventar datos. |
-| 1 | Profesor(es) asesor(es) | **`[$]`** | Portada y §1.2 | ✅ Cumplido | Dra. Beatriz Eugenia Florián Gaviria, Ph.D. y Mg. Luis Yovany Romo Portilla. |
+| 1 | Docente oficial de la asignatura | **`[$]`** | Portada y §1.2 | ✅ Cumplido | **Luis Yovany Romo Portilla** (Docente oficial de Trabajo Integrador III, Universidad del Valle). |
 | 1 | Asignación de roles SCRUM (PO, SM, Developers) | **`[$]`** | §1.2 | ✅ Cumplido | Roles reales documentados con transparencia para equipo individual de maestría y stakeholders del Cauca. |
 | 1 | Duración total del proyecto | Opcional | §1.4 | ✅ Cumplido | Línea de tiempo TI2 (May–15 Nov 2026) y TI3 (Nov–Dic 2026). |
 | 1 | Resumen (1 página máximo) | **`[$]`** | §1.3 | ✅ Cumplido | Resumen ejecutivo técnico de ~450 palabras (~0,8 páginas). |
@@ -47,6 +62,7 @@
 | 9 | Proyecciones de mejora y aprendizajes profesionales | **`[$]`** | §9.5 (numerales 3–4) | ✅ Cumplido | Hoja de ruta Avance 3 y mediano plazo + reflexión técnica de maestría. |
 | 10 | Anexos: repositorios, datasets, bibliografía, licencias, presentación | Opcional | Cap. 10 y anexos | ✅ Cumplido | Inventario completo en Cap. 10, `REFERENCIAS_BIBLIOGRAFICAS.md` y `CATALOGO_DIAGRAMAS_Y_FUENTES.md`. |
 
-### Resumen de Control de Calidad de la Guía Florián
-* **Requisitos obligatorios `[$]` verificados:** `26 / 26` abordados con rigor y transparencia.
+### Resumen de Control de Calidad Académica
+* **Criterios prioritarios del docente TI3 (Luis Yovany Romo Portilla):** Integración de servicios (`50 %`), prácticas ágiles (`45 %`) y calidad de presentación (`5 %`) trazados íntegramente a evidencias verificables en código, Jira y GitHub.
+* **Componentes estructurales de la guía de referencia verificados:** `26 / 26` cubiertos con rigor y transparencia.
 * **Observaciones administrativas abiertas (no fabricadas):** (1) Diligenciar código estudiantil oficial antes del depósito final en biblioteca; (2) incorporar actas de validación con operadores y cierre de Sprint 7 / CI remota durante el Avance 3.

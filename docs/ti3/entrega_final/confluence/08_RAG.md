@@ -6,6 +6,7 @@
 | **Versión** | `1.0.0-RC` |
 | **Fecha de Actualización** | `2026-12-15` |
 | **Responsable Técnico** | Ing. Leonardo Javier Bastidas Moreno |
+| **Docente Trabajo Integrador III** | Luis Yovany Romo Portilla (Universidad del Valle) |
 | **Estado de Publicación Confluence** | Lista para importación *(espacio `smartauditoria.atlassian.net/wiki` responde `HTTP 404` al corte)* |
 | **Referencias Jira / GitHub** | `SCRUM-46` (`HU-028`), `SCRUM-47` (`HU-029`) |
 | **Evidencias Asociadas** | `diagramas/arquitectura_ia_rag_cag.svg`, `rag_pipeline.py`, `sanitizer.py`, `validator.py` |
