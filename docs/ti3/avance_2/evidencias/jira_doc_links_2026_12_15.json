@@ -1,0 +1,154 @@
+{
+  "timestamp_utc": "2026-12-15T15:35:23.965236+00:00",
+  "confluence_status": "HTTP 404 (/wiki/api/v2/spaces not provisioned; Markdown ready for future import)",
+  "jira_issues": [
+    {
+      "key": "SCRUM-52",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-52",
+      "status_verified": "Testing",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10134",
+      "deleted_duplicate_comment_ids": [
+        "10124"
+      ],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 4
+    },
+    {
+      "key": "SCRUM-53",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-53",
+      "status_verified": "Testing",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10135",
+      "deleted_duplicate_comment_ids": [
+        "10125"
+      ],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 3
+    },
+    {
+      "key": "SCRUM-54",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-54",
+      "status_verified": "Testing",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10136",
+      "deleted_duplicate_comment_ids": [
+        "10126"
+      ],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 3
+    },
+    {
+      "key": "SCRUM-55",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-55",
+      "status_verified": "Testing",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10137",
+      "deleted_duplicate_comment_ids": [
+        "10127"
+      ],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 3
+    },
+    {
+      "key": "SCRUM-56",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-56",
+      "status_verified": "Testing",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10138",
+      "deleted_duplicate_comment_ids": [
+        "10128"
+      ],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 3
+    },
+    {
+      "key": "SCRUM-57",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-57",
+      "status_verified": "Code Review",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10139",
+      "deleted_duplicate_comment_ids": [
+        "10129"
+      ],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 3
+    },
+    {
+      "key": "SCRUM-58",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-58",
+      "status_verified": "Backlog",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10140",
+      "deleted_duplicate_comment_ids": [],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 3
+    },
+    {
+      "key": "SCRUM-59",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-59",
+      "status_verified": "Code Review",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10141",
+      "deleted_duplicate_comment_ids": [
+        "10130"
+      ],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 3
+    },
+    {
+      "key": "SCRUM-60",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-60",
+      "status_verified": "Code Review",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10142",
+      "deleted_duplicate_comment_ids": [
+        "10131"
+      ],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 4
+    },
+    {
+      "key": "SCRUM-61",
+      "jira_url": "https://smartauditoria.atlassian.net/browse/SCRUM-61",
+      "status_verified": "Backlog",
+      "total_comments": 1,
+      "av2_comments_count": 1,
+      "av2_comment_id": "10143",
+      "deleted_duplicate_comment_ids": [],
+      "has_doc_and_evidence_links": true,
+      "weblinks_attached": 3
+    }
+  ],
+  "url_checks": {
+    "https://lejabamo.github.io/smartauditoria_frontend/": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance1/presentacion.html": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/index.html": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/presentacion.html": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/trazabilidad.html": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/integracion_ia.html": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/scrum.html": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/diagramas/c4_nivel1_contexto.svg": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/diagramas/c4_nivel2_contenedores.svg": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/diagramas/secuencia_flujo_vertical.svg": 200,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/diagramas/secuencia_sesiones_rbac.svg": 200,
+    "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/INDICE_DOCUMENTACION_AVANCE2.md": 200,
+    "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/MATRIZ_TRAZABILIDAD_Y_PRUEBAS_AVANCE2.md": 200,
+    "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/ARQUITECTURA_Y_SERVICIOS_INTEGRADOS.md": 200,
+    "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/EVALUACION_RAG_CAG_AVANCE2.md": 200,
+    "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/GESTION_AGIL_SCRUM_Y_RELEASE_PLAN_AVANCE2.md": 200,
+    "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/vertical_integration_2026_12_15.json": 200,
+    "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/evidencias/benchmark_rag_cag_2026_12_15.json": 200,
+    "https://github.com/lejabamo/smartauditoria_backend/blob/feature/ti3-avance2-integracion/docs/ti3/avance_2/GUION_PRIVADO_SUSTENTACION_AVANCE2.md": 404,
+    "https://lejabamo.github.io/smartauditoria_frontend/ti3/avance2/GUION_PRIVADO_SUSTENTACION_AVANCE2.md": 404
+  }
+}
