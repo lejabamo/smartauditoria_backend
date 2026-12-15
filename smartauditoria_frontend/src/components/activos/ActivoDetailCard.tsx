@@ -44,7 +44,7 @@ const ActivoDetailCard: React.FC<ActivoDetailCardProps> = ({
 
   const getSeverityColor = (severity: string) => {
     switch (severity?.toLowerCase()) {
-      case 'critico':
+      case 'crítico':
       case 'critico':
         return '#DC2626';
       case 'alto':
@@ -60,7 +60,7 @@ const ActivoDetailCard: React.FC<ActivoDetailCardProps> = ({
 
   const getStatusColor = (status: string) => {
     switch (status?.toLowerCase()) {
-      case 'en produccion':
+      case 'en producción':
       case 'en produccion':
         return '#10B981';
       case 'planificado':
